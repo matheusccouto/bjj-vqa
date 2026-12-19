@@ -86,6 +86,7 @@ select = ["ALL"]
 ]
 
 [tool.pytest.ini_options]
+testpaths = ["tests"]
 markers = [
     "integration: requires a live model API key; run with -m integration",
     "evals: DeepEval quality gate tests; run with -m evals",
