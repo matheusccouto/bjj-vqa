@@ -15,7 +15,7 @@ classifiers = [
 urls = { Repository = "https://github.com/matheusccouto/bjj-vqa", Dataset = "https://huggingface.co/datasets/couto/bjj-vqa" }
 dependencies = [
     "inspect-ai>=0.3.0",
-    "openai>=1.0.0",
+    "openai>=3.4.0",
     "huggingface-hub>=0.20.0",
     "datasets>=2.14.0",
     "pillow>=10.0.0",
