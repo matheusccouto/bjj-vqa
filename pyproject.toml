@@ -36,6 +36,7 @@ dev = [
     {include-group = "test"},
     {include-group = "quality"},
     {include-group = "tools"},
+    {include-group = "evals"},
 ]
 test = [
     "pytest>=8.0.0",
