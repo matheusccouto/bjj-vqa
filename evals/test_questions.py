@@ -20,7 +20,7 @@ import os
 from pathlib import Path
 
 import pytest
-from deepeval import assert_test
+from deepeval.evaluate import assert_test
 from deepeval.metrics import GEval
 from deepeval.test_case import LLMTestCase, MLLMImage, SingleTurnParams
 

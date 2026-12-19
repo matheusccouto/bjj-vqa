@@ -11,7 +11,7 @@ weighting. This is acceptable for a 0/1 rubric.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from deepeval.models import OpenRouterModel
 from deepeval.models.llms.utils import trim_and_load_json
@@ -20,10 +20,11 @@ from deepeval.utils import check_if_multimodal, convert_to_multi_modal_array
 
 if TYPE_CHECKING:
     from openai import AsyncOpenAI
+    from openai.types.chat import ChatCompletionContentPartParam
     from pydantic import BaseModel
 
 
-def _to_content_blocks(prompt: str) -> str | list[dict[str, Any]]:
+def _to_content_blocks(prompt: str) -> str | list[ChatCompletionContentPartParam]:
     """Convert a prompt string with image slugs to OpenAI content blocks.
 
     Returns the original string unchanged if no slugs are present.
@@ -32,7 +33,7 @@ def _to_content_blocks(prompt: str) -> str | list[dict[str, Any]]:
         return prompt
 
     parsed = convert_to_multi_modal_array(input=prompt)
-    blocks: list[dict[str, Any]] = []
+    blocks: list[ChatCompletionContentPartParam] = []
     for element in parsed:
         if isinstance(element, str):
             blocks.append({"type": "text", "text": element})
@@ -67,25 +68,32 @@ class MultimodalOpenRouterModel(OpenRouterModel):
         self,
         client: AsyncOpenAI,
         prompt: str,
-        schema: type[BaseModel] | None = None,
+        schema: BaseModel | None = None,
     ) -> tuple[str | dict, float]:
         """Generate with multimodal content when image slugs are present."""
         content = _to_content_blocks(prompt)
-        if isinstance(content, list):
+        if isinstance(content, list) and self.name is not None:
             completion = await client.chat.completions.create(
                 model=self.name,
                 messages=[{"role": "user", "content": content}],
                 temperature=self.temperature,
-                **self.generation_kwargs,
+                extra_body=self.generation_kwargs or None,
             )
-            output = completion.choices[0].message.content
-            cost = self.calculate_cost(
-                completion.usage.prompt_tokens,
-                completion.usage.completion_tokens,
-                response=completion,
-            )
+            output = completion.choices[0].message.content or ""
+            usage = completion.usage
+            cost = (
+                self.calculate_cost(
+                    usage.prompt_tokens,
+                    usage.completion_tokens,
+                    response=completion,
+                )
+                if usage is not None
+                else None
+            ) or 0.0
             if schema is not None:
                 json_output = trim_and_load_json(output)
-                return schema.model_validate(json_output), cost
+                # deepeval declares Dict here but itself returns the validated
+                # BaseModel; callers expect the model, so match the behavior
+                return schema.model_validate(json_output), cost  # ty: ignore[invalid-return-type]
             return output, cost
         return await super()._generate_with_client(client, prompt, schema)

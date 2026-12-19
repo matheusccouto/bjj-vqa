@@ -15,7 +15,7 @@ classifiers = [
 urls = { Repository = "https://github.com/matheusccouto/bjj-vqa", Dataset = "https://huggingface.co/datasets/couto/bjj-vqa" }
 dependencies = [
     "inspect-ai>=0.3.0",
-    "openai>=1.0.0",
+    "openai>=3.4.0",
     "huggingface-hub>=0.20.0",
     "datasets>=2.14.0",
     "pillow>=10.0.0",
@@ -36,6 +36,7 @@ dev = [
     {include-group = "test"},
     {include-group = "quality"},
     {include-group = "tools"},
+    {include-group = "evals"},
 ]
 test = [
     "pytest>=8.0.0",
@@ -86,6 +87,7 @@ select = ["ALL"]
 ]
 
 [tool.pytest.ini_options]
+testpaths = ["tests"]
 markers = [
     "integration: requires a live model API key; run with -m integration",
     "evals: DeepEval quality gate tests; run with -m evals",
