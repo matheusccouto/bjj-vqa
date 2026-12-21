@@ -9,12 +9,19 @@ evaluation_framework: "inspect-ai"
 
 tasks:
   - id: "bjj_vqa"
+    config: "default"
     split: "test"
     field_spec:
       input: "question"
       input_image: "image"
       target: "answer"
       choices: "choices"
+      metadata:
+        - "experience_level"
+        - "category"
+        - "subject"
+        - "source"
+        - "timestamp"
     solvers:
       - name: multiple_choice
     scorers:

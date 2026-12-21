@@ -1,7 +1,6 @@
 ---
 pretty_name: BJJ-VQA
 license: cc-by-sa-4.0
-app_file: src/app/app.py
 tags:
   - vision-language-models
   - visual-question-answering
@@ -24,19 +23,11 @@ configs:
 
 # BJJ-VQA
 
-A Visual Question Answering benchmark that tests whether Vision-Language Models can reason about Brazilian Jiu-Jitsu mechanics, not just recognize technique names.
+A Visual Question Answering benchmark testing whether Vision-Language Models can reason about Brazilian Jiu-Jitsu mechanics from still frames, not just recognize technique names.
 
-Each question presents a still frame from a CC-licensed instructional video and asks *why* a specific visible detail matters. The correct answer cannot be identified from text alone.
+Each question pairs a frame from a Creative Commons instructional video with four choices. Answering correctly requires both reading the image and applying BJJ domain knowledge.
 
-## Methodology
-
-Questions are constructed using a structured methodology: source selection (CC-licensed videos), concept extraction, frame selection, question construction (two stem formats, four option types), and validation against seven quality criteria. The correct answer to every question requires both the image and BJJ domain knowledge.
-
-See [CONTEXT.md](CONTEXT.md) for the full construction methodology and quality criteria.
-
-## For agents
-
-AI coding agents should read [AGENTS.md](AGENTS.md) before starting work.
+Dataset: [huggingface.co/datasets/couto/bjj-vqa](https://huggingface.co/datasets/couto/bjj-vqa) · Task spec: [`eval.yaml`](eval.yaml)
 
 ## Setup
 
@@ -47,106 +38,48 @@ uv sync
 ## Run an evaluation
 
 ```bash
-export OPENROUTER_API_KEY=your-key
-uv run inspect eval src/bjj_vqa/task.py --model openrouter/anthropic/claude-opus-4-5
+uv run inspect eval src/bjj_vqa/task.py@bjj_vqa --model hf-inference-providers/google/gemma-4-31B-it
 uv run inspect view
 ```
 
-Any model supported by [inspect-ai](https://inspect.aisi.org.uk/providers.html)
-works. Evaluation results are stored in `.eval_results/` in the **model's** repository (not this dataset repo). See the [HuggingFace eval-results docs](https://huggingface.co/docs/hub/eval-results) for how to submit results.
-
-## Run the leaderboard app
+To run the text-only ablation (no images):
 
 ```bash
-# Install dependencies
-uv sync --extra spaces
-
-# Launch the Gradio app locally
-uv run src/app/app.py
+uv run inspect eval src/bjj_vqa/task.py@bjj_vqa_no_images --model hf-inference-providers/google/gemma-4-31B-it
 ```
 
-The app opens a local web UI with a leaderboard showing model accuracy from eval logs in `logs/`. To populate the leaderboard, copy `.eval` log files from HF Spaces (`.eval_results/` on the model card repo) into `logs/` at the repo root.
+Any provider supported by [inspect-ai](https://inspect.aisi.org.uk/providers.html) works (including `openrouter/<model>`).
 
-## Dataset
+## Leaderboard app
 
-Questions from CC-licensed BJJ instructional videos. Gi and no-gi positions across all experience levels.
-
-Images live in `data/images/` and are committed to this repo. The packaged dataset (images + metadata) is published to Hugging Face Hub on each GitHub release.
-
-→ [huggingface.co/datasets/couto/bjj-vqa](https://huggingface.co/datasets/couto/bjj-vqa)
-
-### HuggingFace Community Eval
-
-BJJ-VQA is being registered as a [HuggingFace Community Eval](https://huggingface.co/blog/community-evals). See [`eval.yaml`](eval.yaml) for the benchmark spec (format: [inspect-ai](https://inspect.aisi.org.uk/)) and the [HF Eval Results docs](https://huggingface.co/docs/hub/eval-results) for submission details.
-
-## Contributing
-
-Contributions are pairs of (image + question) submitted as a single PR.
-
-**Image requirements**
-- JPEG, extracted manually from a CC BY or CC BY-SA YouTube video
-- Max resolution: 720p (1280px width) - higher resolutions will be resized
-- Filename: short UUID hex (e.g. `a3f7b9c1.jpg`) — do not use sequential IDs
-- Commit the frame directly
-
-**Question requirements**
-- Question text must establish full situational context (position, what both athletes are doing) so no prior frame is needed
-- Ask *why* a visible detail matters, never ask *what* technique is shown
-- All 4 choices must be plausible to someone who trains
-- Correct answer must not be identifiable from text alone
-- Answers distributed across A/B/C/D (no letter more than twice, no repeats in consecutive questions)
-
-**JSON fields** (add to `data/samples.json`):
-
-```json
-{
-  "id": "00006",
-  "image": "images/00006.jpg",
-  "question": "...",
-  "choices": ["...", "...", "...", "..."],
-  "answer": "B",
-  "experience_level": "beginner",
-  "category": "gi",
-  "subject": "submissions",
-  "source": "https://www.youtube.com/watch?v=EXAMPLE&t=83s"
-}
+```bash
+uv run python -m bjj_vqa.app
 ```
 
-Allowed values: `experience_level` → `beginner / intermediate / advanced` · `category` → `gi / no_gi` · `subject` → `guard / passing / submissions / controls / escapes / takedowns`
+Reads `bjj_vqa` `.eval` logs from `logs/` (override with `BJJ_VQA_LOGS_DIR`) and lets you filter by `experience_level`, `category`, and `subject`.
 
-**Attribution** - add a line to the Sources section below for any new video.
+## Question quality backpressure
 
-**Generating candidates**
+Question quality checks combine deterministic format rules with calibrated System One (`JevEval`) checks via Hugging Face Inference (`hf auth login` / `HF_TOKEN`) or OpenRouter (`OPENROUTER_API_KEY`):
 
-1. Find a CC BY or CC BY-SA licensed BJJ instructional video on YouTube
-2. Open Gemini and paste the prompt from [prompts/generate.md](prompts/generate.md)
-3. Attach the video to Gemini and run the prompt
-4. Review the output — verify timestamps, check validation passes, spot-check options
-5. Paste the output to Claude Code with: "Implement these questions into `data/samples.json`"
-6. Manually extract frames at the given timestamps using a screenshot tool and save to `data/images/`
+```bash
+uv run --group evals pytest evals/
+```
 
-Review your draft against the criteria in `docs/methodology.md` before opening a PR.
+## Dataset validation & publishing
 
-## Sources
+```bash
+uv run bjj-vqa validate
+uv run bjj-vqa publish --repo couto/bjj-vqa --tag v0.2.0
+```
 
-All frames are extracted from Creative Commons licensed YouTube videos. See [ATTRIBUTIONS.md](ATTRIBUTIONS.md) for full source attribution following the TASL framework.
+Source attributions live in [`data/sources.json`](data/sources.json).
 
 ## Limitations
 
-**Single-frame only**: Questions are based on still frames, not video. Temporal context (motion, transitions, sequence) is not captured.
-
-**English only**: Questions and answers are in English. Non-English speakers or multilingual evaluation not supported.
-
-**Source diversity**: All questions currently come from Cobrinha BJJ videos. Other instructors/styles may have different technique preferences.
-
-**Dataset imbalance**:
-- 67% intermediate, 21% beginner, 12% advanced
-- 84% gi, 16% no_gi
-- Some subjects have few questions (escapes: 1, passing: 3)
-
-**Interpret accuracy carefully**: Categories with <5 questions are not statistically significant. Per-category accuracy should be interpreted with sample size in mind.
-
-**Methodology conformance**: Questions added before the methodology was formalized have not been audited against all criteria. Some may be revised or replaced as a result of future review.
+- **Single-frame only**: Still frames do not capture motion or transition timing.
+- **English only**: Questions and choices are in English.
+- **Small initial set**: Early questions come from a single channel and are being rebuilt with stricter quality checks; interpret small-bucket accuracy with care.
 
 ## Citation
 

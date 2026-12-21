@@ -1,50 +1,47 @@
-"""BJJ-VQA inspect-ai task definition."""
+"""BJJ-VQA inspect-ai benchmark tasks."""
 
-from pathlib import Path
+from __future__ import annotations
+
+from typing import TYPE_CHECKING, Any
 
 from inspect_ai import Task, task
 from inspect_ai.dataset import Sample, json_dataset
-from inspect_ai.model import ChatMessageUser, ContentImage, ContentText
+from inspect_ai.model import ChatMessageUser, Content, ContentImage, ContentText
 from inspect_ai.scorer import accuracy, choice, grouped
 from inspect_ai.solver import multiple_choice
 
-from bjj_vqa.schema import get_data_dir
+from bjj_vqa.schema import SampleRecord, get_data_dir
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def record_to_sample(
-    record: dict,
+    record: dict[str, Any],
     *,
     images: bool = True,
     data_dir: Path | None = None,
 ) -> Sample:
-    """Convert a JSON record to an inspect-ai Sample with multimodal input."""
-    if data_dir is None:
-        data_dir = get_data_dir()
-    image = record["image"]
+    """Convert a raw JSON record into an inspect-ai Sample."""
+    resolved_dir = get_data_dir(data_dir)
+    parsed = SampleRecord.model_validate(record)
 
-    if isinstance(image, list):
-        input_content: list[ContentImage | ContentText] = []
-        for letter, path in zip("ABCD", image, strict=False):
-            input_content.append(ContentText(text=f"Image {letter}:"))
-            if images:
-                input_content.append(ContentImage(image=str(data_dir / str(path))))
-        input_content.append(ContentText(text=record["question"]))
-    else:
-        input_content = []
-        if images:
-            input_content.append(ContentImage(image=str(data_dir / image)))
-        input_content.append(ContentText(text=record["question"]))
+    content: list[Content] = []
+    if images:
+        content.append(ContentImage(image=str(resolved_dir / parsed.image)))
+    content.append(ContentText(text=parsed.question))
 
     return Sample(
-        id=record["id"],
-        input=[ChatMessageUser(content=input_content)],  # ty: ignore[invalid-argument-type]
-        choices=record["choices"],
-        target=record["answer"],
+        id=parsed.id,
+        input=[ChatMessageUser(content=content)],
+        choices=parsed.choices,
+        target=parsed.answer,
         metadata={
-            "experience_level": record["experience_level"],
-            "category": record["category"],
-            "subject": record["subject"],
-            "source": record["source"],
+            "experience_level": parsed.experience_level,
+            "category": parsed.category,
+            "subject": parsed.subject,
+            "source": parsed.source,
+            "timestamp": parsed.timestamp,
         },
     )
 
@@ -70,14 +67,11 @@ def _make_task(*, images: bool) -> Task:
 
 @task
 def bjj_vqa() -> Task:
-    """BJJ-VQA benchmark task for evaluating vision-language models."""
+    """Evaluate vision-language models on BJJ-VQA."""
     return _make_task(images=True)
 
 
 @task
 def bjj_vqa_no_images() -> Task:
-    """Text-only baseline: same questions but no images.
-
-    Run alongside bjj_vqa to verify models use visual input rather than guessing.
-    """
+    """Text-only ablation baseline without images."""
     return _make_task(images=False)

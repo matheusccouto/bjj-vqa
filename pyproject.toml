@@ -1,9 +1,13 @@
+[build-system]
+requires = ["uv_build>=0.11.3,<0.12"]
+build-backend = "uv_build"
+
 [project]
 name = "bjj-vqa"
 version = "0.2.0"
-description = "Brazilian Jiu-Jitsu Visual Q&A Benchmark"
+description = "Brazilian Jiu-Jitsu Visual Question Answering Benchmark"
 readme = "README.md"
-requires-python = ">=3.13"
+requires-python = ">=3.15"
 license = "GPL-3.0-or-later"
 keywords = ["bjj", "jiu-jitsu", "vqa", "benchmark", "multimodal", "vision-language"]
 classifiers = [
@@ -14,88 +18,52 @@ classifiers = [
 ]
 urls = { Repository = "https://github.com/matheusccouto/bjj-vqa", Dataset = "https://huggingface.co/datasets/couto/bjj-vqa" }
 dependencies = [
-    "inspect-ai>=0.3.0",
-    "openai>=3.4.0",
-    "huggingface-hub>=0.20.0",
     "datasets>=2.14.0",
-    "pillow>=10.0.0",
+    "huggingface-hub>=0.20.0",
+    "inspect-ai>=0.3.0",
     "pydantic>=2.0.0",
-    "yt-dlp>=2025.1.0",
-    "instructor>=1.0.0",
-    "ffmpeg-python>=0.2.0",
 ]
 
 [project.optional-dependencies]
-spaces = ["gradio>=1.0.0"]
+spaces = ["gradio>=6.0.0"]
 
 [project.scripts]
 bjj-vqa = "bjj_vqa.cli:main"
 
 [dependency-groups]
 dev = [
-    {include-group = "test"},
-    {include-group = "quality"},
-    {include-group = "tools"},
-    {include-group = "evals"},
-]
-test = [
-    "pytest>=8.0.0",
-]
-quality = [
-    "ruff>=0.9.0",
+    "gradio>=6.0.0",
+    "pytest>=9.0.0",
+    "ruff>=0.15.0",
     "ty>=0.0.1",
 ]
-tools = [
-    "playwright>=1.59.0",
-]
 evals = [
-    "deepeval>=4.0.3",
+    "deepeval>=4.3.7",
+    "typesafe-sdk>=0.7.6",
 ]
 
-[build-system]
-requires = ["uv_build>=0.11.3,<0.12"]
-build-backend = "uv_build"
+[tool.pytest]
+minversion = "9.0"
+testpaths = ["tests"]
 
 [tool.ruff]
-target-version = "py313"
-line-length = 88
+target-version = "py315"
 
 [tool.ruff.lint]
 select = ["ALL"]
+ignore = [
+    "CPY001", # No required copyright headers
+    "COM812", # Conflicts with Ruff's formatter
+    "D203",   # Conflicts with D211 (and Ruff's formatter)
+    "D213",   # Conflicts with D212
+]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**/*.py" = [
-    "ANN",    # type annotations not required in tests
-    "S101",   # assert-used
-    "D100",   # missing docstring in public module
-    "D101",   # missing docstring in public class
-    "D102",   # missing docstring in public method
-    "D103",   # missing docstring in public function
-    "D401",   # docstring imperative mood - fixtures describe what they return
-    "PLR2004",# magic value comparison - acceptable in test assertions
-    "ARG001", # unused function argument - pytest fixture args
-    "ARG002", # unused method argument - pytest fixtures and @patch args
-]
-"src/bjj_vqa/cli.py" = [
-    "T201",   # print-used - CLI uses print for output
-    "PLC0415",# lazy import to avoid yt-dlp dep for validate/publish
-]
-"scripts/**/*.py" = [
-    "INP001", # implicit namespace package - scripts are standalone
-    "T201",   # print-used - scripts output to stdout
-    "PLR2004",# magic value comparison - acceptable for simple scripts
-]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]
-markers = [
-    "integration: requires a live model API key; run with -m integration",
-    "evals: DeepEval quality gate tests; run with -m evals",
-]
-
-[tool.ty.environment]
-python = ".venv"
-root = [".", "src"]
+"tests/**" = ["S101", "PLR2004"]
+"evals/**" = ["S101", "PLR2004"]
 
 [tool.ty.src]
-include = ["src", "tests", "evals"]
+include = ["src", "tests"]
+
+[tool.ty.rules]
+all = "error"

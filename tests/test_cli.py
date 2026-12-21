@@ -1,76 +1,138 @@
-"""Tests for BJJ-VQA CLI: validate and validate-sources."""
+"""Public contract tests for the bjj-vqa CLI."""
+
+from __future__ import annotations
+
+import json
+import shutil
+from pathlib import Path
+from typing import TYPE_CHECKING, Any
+from unittest.mock import MagicMock, patch
 
 import pytest
 
-from bjj_vqa.cli import validate, validate_sources
+from bjj_vqa.cli import main, publish, validate
 
-from .helpers import (
-    EMPTY_REGISTRY,
-    VALID_SAMPLE,
-    init_data_dir,
-    write_registry,
-    write_samples,
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from datasets import DatasetDict
+
+FIXTURES_DIR = Path(__file__).parent / "fixtures"
+
+
+def _copy_fixtures(tmp_path: Path) -> Path:
+    data_dir = tmp_path / "data"
+    shutil.copytree(FIXTURES_DIR, data_dir)
+    return data_dir
+
+
+def _mutate_first_sample(data_dir: Path, **updates: object) -> None:
+    path = data_dir / "samples.json"
+    samples = json.loads(path.read_text(encoding="utf-8"))
+    samples[0].update(updates)
+    path.write_text(json.dumps(samples), encoding="utf-8")
+
+
+def _duplicate_first_sample(data_dir: Path) -> None:
+    path = data_dir / "samples.json"
+    samples = json.loads(path.read_text(encoding="utf-8"))
+    samples.append(dict(samples[0]))
+    path.write_text(json.dumps(samples), encoding="utf-8")
+
+
+def _clear_samples(data_dir: Path) -> None:
+    (data_dir / "samples.json").write_text("[]", encoding="utf-8")
+
+
+def test_validate_cli_passes_on_valid_dataset(tmp_path: Path) -> None:
+    """`bjj-vqa validate` succeeds on valid data including youtu.be URLs."""
+    data_dir = _copy_fixtures(tmp_path)
+    _mutate_first_sample(data_dir, source="https://youtu.be/SzL_uObk8fk?t=70")
+    main(["validate", "--data-dir", str(data_dir)])
+
+
+@pytest.mark.parametrize(
+    "corrupt",
+    [
+        lambda d: _mutate_first_sample(d, subject="invalid"),
+        lambda d: _mutate_first_sample(d, choices=["A", "B"]),
+        lambda d: _mutate_first_sample(d, image="images/missing.jpg"),
+        lambda d: _mutate_first_sample(d, image="../outside.jpg"),
+        lambda d: _mutate_first_sample(
+            d,
+            source="https://youtube.com/watch?v=UNLISTED",
+        ),
+        _duplicate_first_sample,
+        _clear_samples,
+    ],
 )
-
-
-def test_validate_happy_path(env):
-    """Valid fixture data passes validation end-to-end."""
-    validate(data_dir=env)
-
-
-def test_validate_rejects_bad_data(empty_env):
-    """Invalid schema field causes validation failure."""
-    write_samples(empty_env, [{**VALID_SAMPLE, "subject": "invalid_subject"}])
-    write_registry(empty_env, EMPTY_REGISTRY)
-    with pytest.raises(SystemExit):
-        validate(data_dir=empty_env)
-
-
-def test_validate_rejects_missing_image(empty_env):
-    """Referencing a nonexistent image causes validation failure."""
-    write_samples(empty_env, [{**VALID_SAMPLE, "image": "images/nonexistent.jpg"}])
-    write_registry(empty_env, EMPTY_REGISTRY)
-    with pytest.raises(SystemExit):
-        validate(data_dir=empty_env)
-
-
-def test_validate_rejects_answer_beyond_choices(empty_env):
-    """Answer letter exceeding the number of choices causes failure."""
-    write_samples(
-        empty_env,
-        [{**VALID_SAMPLE, "choices": ["Only two", "Another"], "answer": "C"}],
-    )
-    write_registry(empty_env, EMPTY_REGISTRY)
-    with pytest.raises(SystemExit):
-        validate(data_dir=empty_env)
-
-
-def test_validate_rejects_missing_samples_json(tmp_path):
-    """Missing samples.json causes validation failure."""
-    data_dir = init_data_dir(tmp_path, with_fixtures=False)
-    # Remove what init_data_dir created (empty samples.json placeholder not needed)
-    (data_dir / "samples.json").unlink(missing_ok=True)
-    with pytest.raises(SystemExit):
+def test_validate_rejects_broken_dataset(
+    tmp_path: Path,
+    corrupt: Callable[[Path], None],
+) -> None:
+    """`validate` exits non-zero on schema, image, path, ID, or attribution errors."""
+    data_dir = _copy_fixtures(tmp_path)
+    corrupt(data_dir)
+    with pytest.raises(SystemExit) as exc_info:
         validate(data_dir=data_dir)
+    assert exc_info.value.code == 1
 
 
-def test_validate_sources_happy_path(env):
-    """Valid registry cross-references pass validation."""
-    validate_sources(data_dir=env)
+def test_publish_pushes_dataset_metadata_and_tag(tmp_path: Path) -> None:
+    """`publish` pushes data URI parquet, uploads eval.yaml + sources.json, and tags."""
+    data_dir = _copy_fixtures(tmp_path)
+    (tmp_path / "eval.yaml").write_text("name: BJJ-VQA\n", encoding="utf-8")
+    (tmp_path / "README.md").write_text("# BJJ-VQA\n", encoding="utf-8")
+    expected_auth = "hf-example-credential"
+    captured: dict[str, Any] = {}
 
+    def fake_push(
+        self: DatasetDict,
+        *,
+        repo_id: str,
+        token: str,
+        commit_message: str,
+    ) -> None:
+        captured["dataset"] = self["test"]
+        captured["repo_id"] = repo_id
+        captured["auth"] = token
+        captured["commit_message"] = commit_message
 
-def test_validate_sources_rejects_bad_crossrefs(empty_env):
-    """Registry referencing nonexistent question IDs causes failure."""
-    write_samples(empty_env, [VALID_SAMPLE])
-    write_registry(
-        empty_env,
-        {
-            "url": "https://youtube.com/watch?v=SzL_uObk8fk",
-            "title": "Test",
-            "creator": "Test",
-            "license_type": "cc_by",
-            "question_ids": ["00001", "99999"],
-        },
+    mock_api = MagicMock()
+    with (
+        patch("bjj_vqa.cli.get_token", return_value=expected_auth),
+        patch("bjj_vqa.cli.DatasetDict.push_to_hub", new=fake_push),
+        patch("bjj_vqa.cli.HfApi", return_value=mock_api),
+    ):
+        publish(repo="couto/bjj-vqa", tag="v0.2.0", data_dir=data_dir)
+
+    assert captured["repo_id"] == "couto/bjj-vqa"
+    assert captured["auth"] == expected_auth
+    assert captured["commit_message"] == "Release v0.2.0"
+    assert len(captured["dataset"]) == 2
+    assert captured["dataset"][0]["image"].startswith("data:image/jpeg;base64,")
+
+    commit_ops = mock_api.create_commit.call_args.kwargs["operations"]
+    uploaded_paths = {op.path_in_repo for op in commit_ops}
+    assert uploaded_paths == {"data/sources.json", "eval.yaml", "README.md"}
+    mock_api.create_tag.assert_called_once_with(
+        repo_id="couto/bjj-vqa",
+        tag="v0.2.0",
+        repo_type="dataset",
+        exist_ok=True,
     )
-    with pytest.raises(SystemExit):
-        validate_sources(data_dir=empty_env)
+
+
+def test_publish_requires_hf_token(tmp_path: Path) -> None:
+    """`publish` fails fast when no Hugging Face token is available."""
+    data_dir = _copy_fixtures(tmp_path)
+    mock_push = MagicMock()
+    with (
+        patch("bjj_vqa.cli.get_token", return_value=None),
+        patch("bjj_vqa.cli.DatasetDict.push_to_hub", mock_push),
+        pytest.raises(SystemExit) as exc_info,
+    ):
+        publish(repo="couto/bjj-vqa", tag="v0.2.0", data_dir=data_dir)
+
+    assert exc_info.value.code == 1
+    mock_push.assert_not_called()
