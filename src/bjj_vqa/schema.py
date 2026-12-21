@@ -6,12 +6,20 @@ import os
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 Answer = Literal["A", "B", "C", "D"]
-ExperienceLevel = Literal["beginner", "intermediate", "advanced"]
-Category = Literal["gi", "no_gi"]
-Subject = Literal["guard", "passing", "submissions", "controls", "escapes", "takedowns"]
+ExperienceLevel = Literal["beginner", "intermediate", "advanced", "unknown"]
+Category = Literal["gi", "no_gi", "unknown"]
+Subject = Literal[
+    "guard",
+    "passing",
+    "submissions",
+    "controls",
+    "escapes",
+    "takedowns",
+    "unknown",
+]
 SourceLicense = Literal["cc_by", "cc_by_sa", "permissioned"]
 
 DEFAULT_DATA_DIR = Path(__file__).resolve().parents[2] / "data"
@@ -24,13 +32,30 @@ def get_data_dir(path: Path | None = None) -> Path:
     return Path(os.environ.get("BJJ_VQA_DATA_DIR") or DEFAULT_DATA_DIR)
 
 
-class SampleRecord(BaseModel):
-    """Single-frame multiple-choice BJJ-VQA record."""
+class Choice(BaseModel):
+    """Text or image answer choice with its canonical correctness flag."""
 
     id: str = Field(min_length=1)
-    image: str = Field(min_length=1)
+    correct: bool
+    text: str | None = Field(default=None, min_length=1)
+    image: str | None = Field(default=None, min_length=1)
+
+    @model_validator(mode="after")
+    def validate_content(self) -> Choice:
+        """Require exactly one choice representation."""
+        if (self.text is None) == (self.image is None):
+            msg = "choice must contain exactly one of text or image"
+            raise ValueError(msg)
+        return self
+
+
+class SampleRecord(BaseModel):
+    """Multiple-choice BJJ-VQA record with optional visual content."""
+
+    id: str = Field(min_length=1)
+    image: str | None = Field(default=None, min_length=1)
     question: str = Field(min_length=1)
-    choices: list[str] = Field(min_length=4, max_length=4)
+    choices: list[str] | list[Choice] = Field(min_length=2, max_length=4)
     answer: Answer
     experience_level: ExperienceLevel
     category: Category
@@ -38,9 +63,25 @@ class SampleRecord(BaseModel):
     source: str = Field(min_length=1)
     timestamp: int = Field(ge=0)
 
+    @model_validator(mode="after")
+    def validate_answer(self) -> SampleRecord:
+        """Require structured choices to agree with the answer letter."""
+        structured = [choice for choice in self.choices if isinstance(choice, Choice)]
+        if structured and len(structured) != len(self.choices):
+            msg = "choices must be all text or all structured choices"
+            raise ValueError(msg)
+        if structured:
+            correct = [
+                index for index, choice in enumerate(structured) if choice.correct
+            ]
+            if correct != ["ABCD".index(self.answer)]:
+                msg = "answer must identify the only correct choice"
+                raise ValueError(msg)
+        return self
+
 
 class Source(BaseModel):
-    """Attribution metadata for a video source in data/sources.json."""
+    """Attribution metadata for a source in data/sources.json."""
 
     url: str = Field(min_length=1)
     title: str = Field(min_length=1)

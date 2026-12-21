@@ -10,7 +10,7 @@ from inspect_ai.model import ChatMessageUser, Content, ContentImage, ContentText
 from inspect_ai.scorer import accuracy, choice, grouped
 from inspect_ai.solver import multiple_choice
 
-from bjj_vqa.schema import SampleRecord, get_data_dir
+from bjj_vqa.schema import Choice, SampleRecord, get_data_dir
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -27,14 +27,27 @@ def record_to_sample(
     parsed = SampleRecord.model_validate(record)
 
     content: list[Content] = []
-    if images:
+    if images and parsed.image is not None:
         content.append(ContentImage(image=str(resolved_dir / parsed.image)))
     content.append(ContentText(text=parsed.question))
+
+    choices: list[str] = []
+    for index, answer_choice in enumerate(parsed.choices):
+        letter = "ABCD"[index]
+        if isinstance(answer_choice, Choice):
+            choices.append(answer_choice.text or f"Option {letter}")
+            if images and answer_choice.image is not None:
+                content.append(ContentText(text=f"{letter}:"))
+                content.append(
+                    ContentImage(image=str(resolved_dir / answer_choice.image)),
+                )
+        else:
+            choices.append(answer_choice)
 
     return Sample(
         id=parsed.id,
         input=[ChatMessageUser(content=content)],
-        choices=parsed.choices,
+        choices=choices,
         target=parsed.answer,
         metadata={
             "experience_level": parsed.experience_level,

@@ -51,13 +51,49 @@ def test_validate_cli_passes_on_valid_dataset(tmp_path: Path) -> None:
     main(["validate", "--data-dir", str(data_dir)])
 
 
+def test_validate_accepts_two_image_choices_without_main_image(
+    tmp_path: Path,
+) -> None:
+    """Validation checks choice images and permits text-only questions."""
+    data_dir = _copy_fixtures(tmp_path)
+    _mutate_first_sample(
+        data_dir,
+        image=None,
+        choices=[
+            {"id": "a", "correct": False, "image": "images/00001.jpg"},
+            {"id": "b", "correct": True, "image": "images/00002.jpg"},
+        ],
+        answer="B",
+        experience_level="unknown",
+        category="unknown",
+        subject="unknown",
+    )
+    main(["validate", "--data-dir", str(data_dir)])
+
+
 @pytest.mark.parametrize(
     "corrupt",
     [
         lambda d: _mutate_first_sample(d, subject="invalid"),
-        lambda d: _mutate_first_sample(d, choices=["A", "B"]),
+        lambda d: _mutate_first_sample(d, choices=["A"]),
         lambda d: _mutate_first_sample(d, image="images/missing.jpg"),
         lambda d: _mutate_first_sample(d, image="../outside.jpg"),
+        lambda d: _mutate_first_sample(
+            d,
+            choices=[
+                {"id": "a", "correct": True, "text": "A"},
+                {"id": "b", "correct": True, "text": "B"},
+            ],
+            answer="A",
+        ),
+        lambda d: _mutate_first_sample(
+            d,
+            choices=[
+                {"id": "a", "correct": False, "image": "images/missing.jpg"},
+                {"id": "b", "correct": True, "text": "B"},
+            ],
+            answer="B",
+        ),
         lambda d: _mutate_first_sample(
             d,
             source="https://youtube.com/watch?v=UNLISTED",

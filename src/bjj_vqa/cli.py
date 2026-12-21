@@ -96,9 +96,16 @@ def _validate_records(
             errors.append(f"  {record.id}: duplicate record id")
         seen_ids.add(record.id)
 
-        image_path = (root_dir / record.image).resolve()
-        if not image_path.is_relative_to(root_dir) or not image_path.is_file():
-            errors.append(f"  {record.id}: image file not found at {record.image}")
+        images = [record.image] if record.image is not None else []
+        images.extend(
+            choice.image
+            for choice in record.choices
+            if not isinstance(choice, str) and choice.image is not None
+        )
+        for image in images:
+            image_path = (root_dir / image).resolve()
+            if not image_path.is_relative_to(root_dir) or not image_path.is_file():
+                errors.append(f"  {record.id}: image file not found at {image}")
 
         records.append(record)
 
@@ -109,7 +116,7 @@ def _validate_sources(
     records: list[SampleRecord],
     data_dir: Path,
 ) -> tuple[list[Source], list[str]]:
-    """Validate data/sources.json and ensure every sample video is attributed."""
+    """Validate data/sources.json and ensure every sample is attributed."""
     raw_sources = _load_json_list(data_dir / "sources.json")
     sources: list[Source] = []
     errors: list[str] = []
@@ -172,7 +179,14 @@ def publish(repo: str, tag: str, data_dir: Path | None = None) -> None:
     records = validate(data_dir=resolved_dir)
 
     rows = [
-        {**r.model_dump(), "image": _image_to_data_uri(resolved_dir / r.image)}
+        {
+            **r.model_dump(),
+            "image": (
+                _image_to_data_uri(resolved_dir / r.image)
+                if r.image is not None
+                else None
+            ),
+        }
         for r in records
     ]
     dataset = Dataset.from_list(rows)
