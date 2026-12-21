@@ -1,169 +1,152 @@
-"""DeepEval quality gate for BJJ-VQA questions.
+"""On-demand question quality backpressure for BJJ-VQA.
 
-Each test evaluates one criterion against one question. Run the full
-suite with:
+Combines deterministic format checks with text-only System One (`JevEval`)
+anti-gaming checks via Hugging Face Inference (`hf auth login` / `HF_TOKEN`,
+preferred) or OpenRouter (`OPENROUTER_API_KEY`, fallback).
 
-    deepeval test run evals/ -m evals
+Run all checks:
+    uv run --group evals pytest evals/
 
-Filter locally with pytest expressions:
-
-    uv run pytest evals/ -m evals -k "STEM_LEAK"
-    uv run pytest evals/ -m evals -k "00001"
-
-Requires OPENROUTER_API_KEY to be set.
+Filter to a single question while authoring:
+    uv run --group evals pytest evals/ -k "00001"
 """
 
 from __future__ import annotations
 
 import json
 import os
-from pathlib import Path
+import re
 
 import pytest
-from deepeval.evaluate import assert_test
-from deepeval.metrics import GEval
-from deepeval.test_case import LLMTestCase, MLLMImage, SingleTurnParams
+from deepeval import assert_test
+from deepeval.metrics import JevEval
+from deepeval.metrics.jev_eval import Noul
+from deepeval.models.system_one import TypeSafeModel
+from deepeval.test_case import LLMTestCase, SingleTurnParams
+from huggingface_hub import get_token
 
-from .multimodal_model import MultimodalOpenRouterModel
+from bjj_vqa.schema import SampleRecord, get_data_dir
 
-_PROJECT_ROOT = Path(__file__).resolve().parent.parent
-_SAMPLES_PATH = _PROJECT_ROOT / "data" / "samples.json"
-_IMAGES_DIR = _PROJECT_ROOT / "data"
+HF_ROUTER_BASE_URL = "https://router.huggingface.co"
+HF_DEFAULT_MODEL = "Cloudflare/clef-2"
+OPENROUTER_BASE_URL = "https://openrouter.ai/api"
+OPENROUTER_DEFAULT_MODEL = "typesafe/jev-1.16"
 
-# ---------------------------------------------------------------------------
-# Quality criteria — descriptions from CONTEXT.md "Quality evals" section
-# ---------------------------------------------------------------------------
-
-CRITERIA: dict[str, str] = {
-    "STEM_LEAK": (
-        "Evaluate whether the question stem leaks the answer. "
-        "The stem must NOT name the scenario, position, or technique. "
-        "A practitioner reading only the stem and options (without seeing the image) "
-        "should be able to eliminate at most ONE option from stem text alone. "
-        "If they can eliminate two or more, the question FAILS. "
-        "Score 1 if the stem does not reveal the scenario. Score 0 if it does."
-    ),
-    "ROLE_COHERENCE": (
-        "Evaluate whether every option is internally consistent with the scenario. "
-        "Each of the four choices must be a plausible BJJ concept — not nonsense. "
-        "Score 1 if all options are coherent BJJ concepts. Score 0 if any are not."
-    ),
-    "SINGLE_CORRECT": (
-        "Evaluate whether the marked answer is the only defensible answer. "
-        "Given the question stem, options, and image, there should be exactly one "
-        "correct answer. Score 1 if only the marked answer is defensible. "
-        "Score 0 if multiple answers could work."
-    ),
-    "IMAGE_DEPENDENCY": (
-        "Evaluate whether answering requires the image. "
-        "The question must require a specific visual fact from the image. "
-        "If it can be answered from BJJ knowledge alone without the image, "
-        "it FAILS. Score 1 if the image is required. Score 0 if the question "
-        "is solvable from text alone."
-    ),
-    "IMAGE_CLARITY": (
-        "Evaluate whether a human BJJ practitioner could confirm what "
-        "the stem implies. Given the image, a practitioner should be able "
-        "to confirm the situation. Score 1 if visually confirmable. Score 0 if not."
-    ),
-    "BJJ_CORRECTNESS": (
-        "Evaluate whether the marked answer is BJJ-correct and distractors are "
-        "based on real concepts. The correct answer must be technically accurate "
-        "per Brazilian Jiu-Jitsu principles. Distractors must be plausible to "
-        "someone who trains (WRONG-CONTEXT, WRONG-MECHANISM, or WRONG-DIRECTION "
-        "types). Score 1 if BJJ-correct. Score 0 if technically wrong."
-    ),
-    "FORMAT_COMPLIANCE": (
-        "Evaluate format compliance: options must be similar in length, "
-        "the correct answer must not be the longest option, "
-        "and options must not contain hedge words (usually, sometimes) "
-        "or contrast words (but, although, however). "
-        "Score 1 if all format rules are met. Score 0 if any are violated."
-    ),
-}
+FORBIDDEN_WORDS_RE = re.compile(
+    r"\b(usually|sometimes|often|generally|typically|but|although|however|yet)\b",
+    re.IGNORECASE,
+)
+MAX_LENGTH_RATIO = 2.5
+DEFAULT_THRESHOLD = 0.7
 
 
-# ---------------------------------------------------------------------------
-# Helpers
-# ---------------------------------------------------------------------------
+def _load_questions() -> list[SampleRecord]:
+    samples_path = get_data_dir() / "samples.json"
+    raw = json.loads(samples_path.read_text(encoding="utf-8"))
+    return [SampleRecord.model_validate(item) for item in raw]
 
 
-def _load_questions() -> list[dict]:
-    """Load questions from the dataset."""
-    with _SAMPLES_PATH.open() as f:
-        return json.load(f)
-
-
-def _format_question(q: dict) -> str:
-    """Format a question for evaluation, including full answer text."""
-    pairs = zip("ABCD", q["choices"], strict=False)
-    choices = "\n".join(f"{ltr}) {ch}" for ltr, ch in pairs)
-    answer_index = "ABCD".index(q["answer"])
-    answer_text = q["choices"][answer_index]
-    return f"Question: {q['question']}\nOptions:\n{choices}\nAnswer: {answer_text}"
-
-
-def _image_for(q: dict) -> MLLMImage:
-    """Resolve the image for a question as a local MLLMImage."""
-    return MLLMImage(url=str(_IMAGES_DIR / q["image"]), local=True)
-
-
-def _make_metric(criterion: str, model: MultimodalOpenRouterModel) -> GEval:
-    """Create a GEval metric for the given criterion."""
-    return GEval(
-        name=criterion,
-        criteria=CRITERIA[criterion],
-        evaluation_params=[
-            SingleTurnParams.INPUT,
-            SingleTurnParams.ACTUAL_OUTPUT,
-        ],
-        model=model,
-        threshold=0.5,
+def _format_question(record: SampleRecord) -> str:
+    choices = "\n".join(
+        f"{letter}) {text}" for letter, text in zip("ABCD", record.choices, strict=True)
+    )
+    answer_text = record.choices["ABCD".index(record.answer)]
+    return (
+        f"Question: {record.question}\n"
+        f"Choices:\n{choices}\n"
+        f"Marked answer ({record.answer}): {answer_text}"
     )
 
 
-def _make_test_case(q: dict, criterion: str) -> LLMTestCase:
-    """Create a multimodal LLMTestCase for a question and criterion."""
-    text = _format_question(q)
-    img = _image_for(q)
-    return LLMTestCase(
-        input=f"Criterion: {criterion}\n{text}\n{img}",
-        actual_output=text,
-        multimodal=True,
+def _build_system_one_model() -> TypeSafeModel:
+    """Create a DeepEval TypeSafeModel pointed at HF Router or OpenRouter."""
+    model_override = os.environ.get("BJJ_VQA_EVAL_MODEL")
+    base_url_override = os.environ.get("BJJ_VQA_EVAL_BASE_URL")
+
+    if hf_token := get_token():
+        return TypeSafeModel(
+            model=model_override or HF_DEFAULT_MODEL,
+            api_key=hf_token,
+            base_url=base_url_override or HF_ROUTER_BASE_URL,
+            compression=False,
+        )
+
+    if or_key := os.environ.get("OPENROUTER_API_KEY"):
+        return TypeSafeModel(
+            model=model_override or OPENROUTER_DEFAULT_MODEL,
+            api_key=or_key,
+            base_url=base_url_override or OPENROUTER_BASE_URL,
+            compression=False,
+        )
+
+    pytest.fail(
+        "Authenticate with `hf auth login` (or set HF_TOKEN / OPENROUTER_API_KEY) "
+        "to run System One quality evals",
     )
 
 
-# ---------------------------------------------------------------------------
-# Fixtures
-# ---------------------------------------------------------------------------
-
-_QUESTIONS = _load_questions()
-_QUESTION_IDS = [q["id"] for q in _QUESTIONS]
+_QUESTION_BY_ID = {q.id: q for q in _load_questions()}
 
 
 @pytest.fixture(scope="session")
-def judge() -> MultimodalOpenRouterModel:
-    """Create the multimodal OpenRouter judge model."""
-    if "OPENROUTER_API_KEY" not in os.environ:
-        pytest.fail("OPENROUTER_API_KEY is not set")
-    return MultimodalOpenRouterModel(model="google/gemma-4-31b-it")
+def quality_metric() -> JevEval:
+    """Build the calibrated System One anti-gaming metric once per session."""
+    threshold = float(os.environ.get("BJJ_VQA_EVAL_THRESHOLD") or DEFAULT_THRESHOLD)
+    return JevEval(
+        name="QuestionQuality",
+        evaluation_params=[SingleTurnParams.INPUT],
+        questions=[
+            Noul(
+                "Reading only the question text without seeing any image, a BJJ "
+                "practitioner cannot eliminate two or more choices based on hints "
+                "or technique names leaked in the stem.",
+            ),
+            Noul(
+                "Answering this question reliably requires seeing the accompanying "
+                "image; BJJ domain knowledge plus the text alone is not enough.",
+            ),
+            Noul(
+                "All four choices are coherent, plausible BJJ coaching cues with "
+                "no grammatical mismatch or obvious nonsense distractor.",
+            ),
+            Noul(
+                "The marked answer does not stand out from the distractors through "
+                "extra specificity, hedging, or giveaway phrasing.",
+            ),
+        ],
+        system_one_model=_build_system_one_model(),
+        threshold=threshold,
+    )
 
 
-# ---------------------------------------------------------------------------
-# Parametrized tests — one test per criterion x question
-# ---------------------------------------------------------------------------
+@pytest.mark.parametrize("question_id", list(_QUESTION_BY_ID))
+def test_format_compliance(question_id: str) -> None:
+    """Enforce deterministic anti-bias formatting rules on every question."""
+    record = _QUESTION_BY_ID[question_id]
+    lengths = [len(c.strip()) for c in record.choices]
+    answer_idx = "ABCD".index(record.answer)
+    other_lengths = [length for i, length in enumerate(lengths) if i != answer_idx]
+
+    assert lengths[answer_idx] <= max(other_lengths), (
+        f"{question_id}: correct answer ({record.answer}) is strictly the longest"
+    )
+    assert min(lengths) > 0, f"{question_id}: empty choice text"
+    assert max(lengths) / min(lengths) <= MAX_LENGTH_RATIO, (
+        f"{question_id}: choice lengths too unbalanced ({min(lengths)}..{max(lengths)})"
+    )
+
+    for letter, choice in zip("ABCD", record.choices, strict=True):
+        match = FORBIDDEN_WORDS_RE.search(choice)
+        assert match is None, (
+            f"{question_id}: choice {letter} contains forbidden word '{match.group(0)}'"
+        )
 
 
-@pytest.mark.evals
-@pytest.mark.parametrize("criterion", list(CRITERIA))
-@pytest.mark.parametrize("question_id", _QUESTION_IDS)
-def test_question_quality(
-    criterion: str,
+@pytest.mark.parametrize("question_id", list(_QUESTION_BY_ID))
+def test_unbiased_question(
     question_id: str,
-    judge: MultimodalOpenRouterModel,
+    quality_metric: JevEval,
 ) -> None:
-    """Evaluate one criterion against one question."""
-    q = next(q for q in _QUESTIONS if q["id"] == question_id)
-    metric = _make_metric(criterion, judge)
-    test_case = _make_test_case(q, criterion)
-    assert_test(test_case, [metric])
+    """Verify via calibrated System One probabilities that text alone cannot game it."""
+    formatted = _format_question(_QUESTION_BY_ID[question_id])
+    assert_test(LLMTestCase(input=formatted), [quality_metric])

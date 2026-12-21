@@ -1,48 +1,36 @@
-BJJ Visual Question Answering benchmark. HuggingFace datasets, inspect-ai eval harness, DeepEval question quality evals.
+# AGENTS.md
 
-## Stack
-Python 3.13+, uv, HuggingFace datasets, inspect-ai, DeepEval, yt-dlp, ffmpeg, Gradio.
-Tests: `uv run pytest -x`. Lint: `uv run ruff check .`. Format: `uv run ruff format --check .`. Type: `uv run ty check src`.
-Validate: `uv run bjj-vqa validate`.
+## Verification
 
-## Hard rules
-1. Never modify gold answers without documenting in `CONTEXT.md`.
-2. Schema changes must be backward-compatible. New required fields need migration of all existing records.
-3. Never delete a failing test.
-4. `uv run bjj-vqa validate` must pass on every commit that touches `data/`.
+Run before finishing any change:
 
-<important if="you are adding or modifying a question">
-Read `CONTEXT.md`. Update `sources/registry.jsonl`. Run `uv run bjj-vqa validate`.
-</important>
+```bash
+uv run ruff format --check
+uv run ruff check
+uv run ty check
+uv run pytest
+uv run bjj-vqa validate
+```
 
-<important if="you are modifying the schema">
-Backward-compatible only. New required fields need migration of all existing records. Update `tests/test_schema.py`. Add an ADR in `docs/adr/`.
-</important>
+## Commands
 
-<important if="you are writing tests">
-Tests in `tests/`. API-key tests marked `@pytest.mark.integration`. No API calls in unmarked tests (CI has no keys). Use TDD: write failing tests first.
-</important>
+- Run benchmark eval: `uv run inspect eval src/bjj_vqa/task.py@bjj_vqa --model hf-inference-providers/<model>`
+- Run question quality evals: `uv run --group evals pytest evals/`
+- Run leaderboard app: `uv run python -m bjj_vqa.app`
 
-<important if="you are touching HuggingFace integration">
-`eval.yaml` must stay valid. README frontmatter must stay conformant. Do not modify without checking HF Community Evals spec.
-</important>
+## Rules
 
-## Agent skills
+- Do not weaken `ruff` or `ty` rules in `pyproject.toml` or add `# noqa` / `# ty: ignore` suppressions without a specific reason.
+- Keep `eval.yaml` and `README.md` YAML frontmatter valid for HuggingFace Community Evals.
+- When adding or editing benchmark questions, follow `.agents/skills/create-questions/SKILL.md`.
+- Keep `data/sources.json` updated with attribution for every video referenced in `data/samples.json`.
 
-### Issue tracker
-GitHub Issues on matheusccouto/bjj-vqa (via `gh` CLI). See `docs/agents/issue-tracker.md`.
+## Docs
 
-### Triage labels
-Default vocabulary: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
-
-### Domain docs
-Single-context layout. `CONTEXT.md` at root, ADRs in `docs/adr/`. See `docs/agents/domain.md`.
-
-## References
+- inspect-ai: https://inspect.aisi.org.uk/llms.txt
 - uv: https://docs.astral.sh/uv/llms.txt
 - ruff: https://docs.astral.sh/ruff/llms.txt
 - ty: https://docs.astral.sh/ty/llms.txt
-- Pydantic: https://docs.pydantic.dev/latest/llms.txt
-- inspect-ai: https://inspect.aisi.org.uk/llms.txt
+- pytest: https://docs.pytest.org/en/stable/_sources/index.rst.txt
 - DeepEval: https://docs.confident-ai.com/llms.txt
-- HuggingFace: https://huggingface.co/docs/hub/llms.txt
+- HuggingFace Hub: https://huggingface.co/docs/hub/llms.txt

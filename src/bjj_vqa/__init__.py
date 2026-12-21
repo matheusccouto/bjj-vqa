@@ -1,1 +1,1 @@
-"""BJJ-VQA: Brazilian Jiu-Jitsu Visual Q&A Benchmark."""
+"""Brazilian Jiu-Jitsu Visual Question Answering benchmark."""
