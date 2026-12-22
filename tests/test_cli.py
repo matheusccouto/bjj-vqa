@@ -11,6 +11,8 @@ from unittest.mock import MagicMock, patch
 import pytest
 
 from bjj_vqa.cli import main, publish, validate
+from bjj_vqa.schema import SampleRecord
+from bjj_vqa.task import format_question
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -65,8 +67,9 @@ def test_validate_accepts_two_image_choices_without_main_image(
         ],
         answer="B",
         experience_level="unknown",
-        category="unknown",
+        category="both",
         subject="unknown",
+        types=["offense", "leg_entanglement"],
     )
     main(["validate", "--data-dir", str(data_dir)])
 
@@ -146,6 +149,10 @@ def test_publish_pushes_dataset_metadata_and_tag(tmp_path: Path) -> None:
     assert captured["auth"] == expected_auth
     assert captured["commit_message"] == "Release v0.2.0"
     assert len(captured["dataset"]) == 2
+    first_raw = json.loads((data_dir / "samples.json").read_text(encoding="utf-8"))[0]
+    assert captured["dataset"][0]["question"] == format_question(
+        SampleRecord.model_validate(first_raw),
+    )
     assert captured["dataset"][0]["image"].startswith("data:image/jpeg;base64,")
 
     commit_ops = mock_api.create_commit.call_args.kwargs["operations"]
@@ -157,6 +164,30 @@ def test_publish_pushes_dataset_metadata_and_tag(tmp_path: Path) -> None:
         repo_type="dataset",
         exist_ok=True,
     )
+
+
+def test_publish_rejects_structured_choices(tmp_path: Path) -> None:
+    """`publish` rejects records its official export format cannot represent."""
+    data_dir = _copy_fixtures(tmp_path)
+    _mutate_first_sample(
+        data_dir,
+        image=None,
+        choices=[
+            {"id": "a", "correct": False, "image": "images/00001.jpg"},
+            {"id": "b", "correct": True, "image": "images/00002.jpg"},
+        ],
+        answer="B",
+    )
+    mock_push = MagicMock()
+    with (
+        patch("bjj_vqa.cli.get_token", return_value="hf-example-credential"),
+        patch("bjj_vqa.cli.DatasetDict.push_to_hub", mock_push),
+        pytest.raises(SystemExit) as exc_info,
+    ):
+        publish(repo="couto/bjj-vqa", tag="v0.2.0", data_dir=data_dir)
+
+    assert exc_info.value.code == 1
+    mock_push.assert_not_called()
 
 
 def test_publish_requires_hf_token(tmp_path: Path) -> None:

@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field, model_validator
 
 Answer = Literal["A", "B", "C", "D"]
 ExperienceLevel = Literal["beginner", "intermediate", "advanced", "unknown"]
-Category = Literal["gi", "no_gi", "unknown"]
+Category = Literal["gi", "no_gi", "both", "unknown"]
 Subject = Literal[
     "guard",
     "passing",
@@ -60,6 +60,7 @@ class SampleRecord(BaseModel):
     experience_level: ExperienceLevel
     category: Category
     subject: Subject
+    types: list[str] = Field(default_factory=list)
     source: str = Field(min_length=1)
     timestamp: int = Field(ge=0)
 

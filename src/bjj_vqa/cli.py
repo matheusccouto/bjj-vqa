@@ -16,6 +16,7 @@ from huggingface_hub.utils import HfHubHTTPError
 from pydantic import TypeAdapter, ValidationError
 
 from bjj_vqa.schema import SampleRecord, Source, get_data_dir
+from bjj_vqa.task import format_question
 
 
 def _youtube_video_id(url: str) -> str | None:
@@ -177,10 +178,18 @@ def publish(repo: str, tag: str, data_dir: Path | None = None) -> None:
 
     resolved_dir = get_data_dir(data_dir)
     records = validate(data_dir=resolved_dir)
+    if any(
+        not isinstance(answer_choice, str)
+        for record in records
+        for answer_choice in record.choices
+    ):
+        sys.stderr.write("ERROR: publishing structured choices is not supported\n")
+        sys.exit(1)
 
     rows = [
         {
             **r.model_dump(),
+            "question": format_question(r),
             "image": (
                 _image_to_data_uri(resolved_dir / r.image)
                 if r.image is not None

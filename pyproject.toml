@@ -21,6 +21,7 @@ dependencies = [
     "datasets>=2.14.0",
     "huggingface-hub>=0.20.0",
     "inspect-ai>=0.3.0",
+    "openai>=3.74.1",
     "pydantic>=2.0.0",
 ]
 

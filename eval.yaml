@@ -20,9 +20,12 @@ tasks:
         - "experience_level"
         - "category"
         - "subject"
+        - "types"
         - "source"
         - "timestamp"
     solvers:
       - name: multiple_choice
+        args:
+          max_tokens: 2048
     scorers:
       - name: choice
