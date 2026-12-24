@@ -1,971 +1,1623 @@
 [
   {
-    "id": "00001",
-    "image": "images/00001.jpg",
-    "question": "When your opponent reacts to your armlock setup like this, you make space to pass your leg by",
+    "id": "c9a180c7",
+    "image": "images/c9a180c7.jpg",
+    "question": "Based on how the athlete on the right is positioned here, the primary goal of this setup is to",
     "choices": [
-      "pulling them closer to your chest so you have room",
-      "pushing with your legs and your collar hand",
-      "bridging your hips to effectively off-balance their strong base",
-      "framing against their bicep to prevent the guard pass"
-    ],
-    "answer": "B",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "submissions",
-    "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=70s",
-    "timestamp": 70
-  },
-  {
-    "id": "00002",
-    "image": "images/00002.jpg",
-    "question": "When your opponent defends the armlock from this position, you point your left heel down and",
-    "choices": [
-      "lifting your heel up to reduce pressure on their neck",
-      "grabbing their far leg to initiate a pendulum sweep",
-      "pulling your collar to apply a lapel choke",
-      "bridging your hips high to hyper-extend their trapped arm"
-    ],
-    "answer": "C",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "submissions",
-    "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=90s",
-    "timestamp": 90
-  },
-  {
-    "id": "00003",
-    "image": "images/00003.jpg",
-    "question": "When transitioning to the triangle from here, grabbing their head to control posture is",
-    "choices": [
-      "the essential first step before crossing their trapped arm",
-      "an alternative control to use if you lose the wrist",
-      "effective because it directly compresses the arteries in their neck",
-      "a mistake because pulling them close makes their posture stronger"
+      "snap the head with the collar tie to draw a posture-up reaction",
+      "drag the opponent's near elbow across to reach a back body lock",
+      "dig an inside underhook to elevate the shoulder for a hip throw",
+      "clear the inside tie by framing the chest to push the opponent back"
     ],
     "answer": "A",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "submissions",
-    "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=158s",
-    "timestamp": 158
-  },
-  {
-    "id": "00004",
-    "image": "images/00004.jpg",
-    "question": "When they defend the triangle by placing their arm in this position, you bring your knees to your chest and",
-    "choices": [
-      "opening your knees wide to relieve pressure on their neck",
-      "pulling their head to effectively hyper-extend their trapped elbow joint",
-      "securing a deep overhook on their arm to sweep them",
-      "passing both hands under their legs with a C-grip"
-    ],
-    "answer": "D",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "submissions",
-    "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=218s",
-    "timestamp": 218
-  },
-  {
-    "id": "00005",
-    "image": "images/00005.jpg",
-    "question": "Based on how the top player is manipulating their lapel here, the primary goal of this specific placement is to",
-    "choices": [
-      "block the vision to hide your grip feed",
-      "cover the mouth to restrict their breathing",
-      "frame the face to prevent them turning in",
-      "draw their focus toward your feeding hand"
-    ],
-    "answer": "A",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "submissions",
-    "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=61s",
-    "timestamp": 61
-  },
-  {
-    "id": "00006",
-    "image": "images/00006.jpg",
-    "question": "In the instructor's sequence, the leg position shown here is",
-    "choices": [
-      "an intermediate step to transition into a mounted triangle",
-      "the primary action to secure the choke by crushing the face",
-      "the primary action to secure the choke by trapping the head",
-      "a deliberate action to abandon the choke by freeing the head"
-    ],
-    "answer": "C",
-    "experience_level": "advanced",
-    "category": "gi",
-    "subject": "submissions",
-    "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=271s",
-    "timestamp": 271
-  },
-  {
-    "id": "00007",
-    "image": "images/00007.jpg",
-    "question": "If the first submission is blocked, you should use the knee placement shown here to",
-    "choices": [
-      "staple the far arm down to set up the kimura lock",
-      "lift the head off the mat to loosen the lapel choke",
-      "finish the lapel choke by grinding across the jaw",
-      "pin the head to the mat to finish the lapel choke"
-    ],
-    "answer": "D",
-    "experience_level": "advanced",
-    "category": "gi",
-    "subject": "submissions",
-    "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=296s",
-    "timestamp": 296
-  },
-  {
-    "id": "00008",
-    "image": "images/00008.jpg",
-    "question": "When the bottom player attempts the defensive movement shown here, your immediate response should be to",
-    "choices": [
-      "drop your hips back to pull them into closed guard",
-      "switch your hips and step over to secure the mount",
-      "secure the mount by forcefully pulling the far arm",
-      "switch your hips and step away to abandon the mount"
-    ],
-    "answer": "B",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "submissions",
-    "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=315s",
-    "timestamp": 315
-  },
-  {
-    "id": "00009",
-    "image": "images/00009.jpg",
-    "question": "Based on the passer's grip and pressure in this frame, you should continue your defense by",
-    "choices": [
-      "bringing your bottom knee up to replace the shield",
-      "replacing the shield by firmly locking both of your hands",
-      "bringing your bottom knee up to intentionally concede the pass",
-      "grabbing their lapel to quickly pull them into a tight triangle"
-    ],
-    "answer": "A",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "guard",
-    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=94s",
-    "timestamp": 94
-  },
-  {
-    "id": "00010",
-    "image": "images/00010.jpg",
-    "question": "To counter the specific passing movement shown here, the instructor advises you to",
-    "choices": [
-      "lock a tight closed guard to completely stall the passing pace",
-      "pull their grips and spin to follow their movement",
-      "follow their passing attempt by extending your legs totally flat",
-      "pull their grips and spin in order to concede the side control"
-    ],
-    "answer": "B",
-    "experience_level": "advanced",
-    "category": "gi",
-    "subject": "guard",
-    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=147s",
-    "timestamp": 147
-  },
-  {
-    "id": "00011",
-    "image": "images/00011.jpg",
-    "question": "In the exact position shown, the bottom player absorbs the passer's dropping pressure in order to",
-    "choices": [
-      "push them to the opposite side by firmly bench pressing the chest",
-      "underhook their far leg to transition to a deep half guard sweep",
-      "use the loaded knee shield to push them to the opposite side",
-      "use the loaded knee shield to securely pull them into a smash pass"
-    ],
-    "answer": "C",
-    "experience_level": "advanced",
-    "category": "gi",
-    "subject": "guard",
-    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=190s",
-    "timestamp": 190
-  },
-  {
-    "id": "00012",
-    "image": "images/00012.jpg",
-    "question": "The instructor emphasizes that finishing the defensive exchange in the posture shown is",
-    "choices": [
-      "a method to recover your guard by stretching your legs flat onto the mat",
-      "the appropriate way to intentionally open your defenses so they can pass",
-      "a baiting strategy designed specifically to set up a tight triangle choke",
-      "the proper way to ensure you can reliably re-establish your guard and grips"
-    ],
-    "answer": "D",
-    "experience_level": "beginner",
-    "category": "gi",
-    "subject": "guard",
-    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=221s",
-    "timestamp": 221
-  },
-  {
-    "id": "00013",
-    "image": "images/00013.jpg",
-    "question": "Using your free hand to push down on the back of their head in this setup is",
-    "choices": [
-      "an early frame to defend against an explosive takedown attempt",
-      "a mandatory setup to force their posture down before looping",
-      "a critical error because the downward pressure helps them stand",
-      "the primary mechanism to apply finishing pressure to the artery"
-    ],
-    "answer": "B",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "submissions",
-    "source": "https://www.youtube.com/watch?v=9pt9nMWSeeQ&t=45s",
-    "timestamp": 45
-  },
-  {
-    "id": "00014",
-    "image": "images/00014.jpg",
-    "question": "When the opponent defends against your collar grip with the forward pressure shown here, your immediate response should be",
-    "choices": [
-      "sprawling your hips back heavily to flatten them on the mat",
-      "rolling underneath their body toward the side of your free arm",
-      "squeezing the collar tightly to force the submission from the top",
-      "rolling underneath their body toward the side of your choking arm"
-    ],
-    "answer": "D",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "submissions",
-    "source": "https://www.youtube.com/watch?v=9pt9nMWSeeQ&t=85s",
-    "timestamp": 85
-  },
-  {
-    "id": "00015",
-    "image": "images/00015.jpg",
-    "question": "To prevent the opponent from escaping the choke from the position shown here, you must immediately",
-    "choices": [
-      "step your free leg over their shoulder to block rotation",
-      "lock your legs into a closed guard to secure hips",
-      "step your free leg onto the mat to create space",
-      "cross your ankles tightly over their back to apply pressure"
-    ],
-    "answer": "A",
-    "experience_level": "advanced",
-    "category": "gi",
-    "subject": "submissions",
-    "source": "https://www.youtube.com/watch?v=9pt9nMWSeeQ&t=130s",
-    "timestamp": 130
-  },
-  {
-    "id": "00016",
-    "image": "images/00016.jpg",
-    "question": "To shut down the opponent's specific defense shown in this frame, you must",
-    "choices": [
-      "drive your top shoulder forward to crush their structural posture",
-      "squeeze your hands together tightly to crush their windpipe directly",
-      "drop your looping elbow heavily to the mat to trap them",
-      "flare your looping elbow upward toward the ceiling to open space"
-    ],
-    "answer": "C",
-    "experience_level": "beginner",
-    "category": "gi",
-    "subject": "submissions",
-    "source": "https://www.youtube.com/watch?v=9pt9nMWSeeQ&t=185s",
-    "timestamp": 185
-  },
-  {
-    "id": "00017",
-    "image": "images/00017.jpg",
-    "question": "The defensive positioning shown here serves as",
-    "choices": [
-      "a resting position to recover energy during pummeling",
-      "the first line of defense because it restricts their breathing",
-      "the first and preferred line of defense against a leg attack",
-      "the last line of defense before committing to a full sprawl"
-    ],
-    "answer": "C",
     "experience_level": "beginner",
     "category": "no_gi",
     "subject": "takedowns",
-    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=115s",
-    "timestamp": 115
+    "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=46s",
+    "timestamp": 46
   },
   {
-    "id": "00018",
-    "image": "images/00018.jpg",
-    "question": "The specific hand placement shown by the instructor is used",
+    "id": "7e35504c",
+    "image": "images/7e35504c.jpg",
+    "question": "In this position, the athlete on the left applies pressure with their upper body here to",
     "choices": [
-      "to prevent the opponent from easily lifting the trapped leg",
-      "to secure an overhook for an upper body throwing counter",
-      "to prevent the lift by pushing your own body weight downward",
-      "to help the opponent lift the leg so you can easily jump to guard"
+      "lift the trapped thigh upward to elevate the opponent's hips",
+      "drive the head across the outside hip to cut a double-leg angle",
+      "drive downward shoulder weight into the thigh to break base",
+      "clamp the leg tightly to the ribs to pull the foot off the mat"
     ],
-    "answer": "A",
+    "answer": "C",
     "experience_level": "intermediate",
     "category": "no_gi",
     "subject": "takedowns",
-    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=235s",
-    "timestamp": 235
+    "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=74s",
+    "timestamp": 74
   },
   {
-    "id": "00019",
-    "image": "images/00019.jpg",
-    "question": "The defensive frame being applied to the opponent's face is necessary when",
+    "id": "f3895215",
+    "image": "images/f3895215.jpg",
+    "question": "In this frame, what is the primary purpose of the athlete on the left's upper-body alignment?",
     "choices": [
-      "you need to create space to pull directly into a closed guard",
-      "their head is too high, so pushing it restricts their vision",
-      "their head is too low for you to safely apply a heavy crossface",
-      "their head is too high for you to easily push it downward"
-    ],
-    "answer": "D",
-    "experience_level": "intermediate",
-    "category": "no_gi",
-    "subject": "takedowns",
-    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=368s",
-    "timestamp": 368
-  },
-  {
-    "id": "00020",
-    "image": "images/00020.jpg",
-    "question": "Advancing into the upper body connection shown here allows you to",
-    "choices": [
-      "secure a tight body lock to initiate an upper body throw",
-      "drive heavy pressure under the chin before you fully sprawl",
-      "drive heavy pressure by compressing the opponent's windpipe",
-      "pull the opponent's weight forward to relieve the chin pressure"
+      "Blocking the opponent's hips from sprawling back by staying tight chest-to-chest",
+      "Avoiding guillotine and kimura counters by keeping clear upper-body distance",
+      "Stopping a crossface frame by burying the forehead deeply into the near ribs",
+      "Denying an inside underhook by pinning both elbows tightly to the opponent's hips"
     ],
     "answer": "B",
     "experience_level": "intermediate",
     "category": "no_gi",
     "subject": "takedowns",
-    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=374s",
-    "timestamp": 374
+    "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=131s",
+    "timestamp": 131
   },
   {
-    "id": "00021",
-    "image": "images/00021.jpg",
-    "question": "During this phase of the sprawl, the practitioner's hip",
+    "id": "72023c65",
+    "image": "images/72023c65.jpg",
+    "question": "In this frame, what is the primary objective of the top player's body position?",
     "choices": [
-      "shifts to the side to create an angle for a front choke setup",
-      "replaces the framing hand by heavily squeezing the shoulders",
-      "replaces the framing hand to keep the opponent's head down",
-      "retreats from the head to encourage the opponent to stand up"
+      "Driving chest weight forward over the hips to pin the opponent's shoulders",
+      "Placing a shin across the midsection to lock in knee-on-belly pressure",
+      "Stacking weight onto both thighs to elevate the opponent's hips off the mat",
+      "Anchoring a wide squared base so the bottom player cannot off-balance them"
     ],
-    "answer": "C",
-    "experience_level": "beginner",
+    "answer": "D",
+    "experience_level": "intermediate",
     "category": "no_gi",
     "subject": "takedowns",
-    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=511s",
-    "timestamp": 511
+    "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=227s",
+    "timestamp": 227
   },
   {
-    "id": "00022",
-    "image": "images/00022.jpg",
-    "question": "Based on the opponent's strong upward posture shown here, the next action to advance the sweep is",
+    "id": "537ca1b6",
+    "image": "images/537ca1b6.jpg",
+    "question": "Based on how the athlete facing the camera grips here, the main goal of this adjustment is to",
     "choices": [
-      "offset your hips and insert the knee shield",
-      "transition to a high closed guard on the shoulders",
-      "secure the sweep by breaking their grip first",
-      "flatten your back completely to block the posture"
-    ],
-    "answer": "A",
-    "experience_level": "beginner",
-    "category": "gi",
-    "subject": "guard",
-    "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=51s",
-    "timestamp": 51
-  },
-  {
-    "id": "00023",
-    "image": "images/00023.jpg",
-    "question": "The forward pushing pressure applied with the grips in this frame is",
-    "choices": [
-      "a method to force them to stand up into your guard",
-      "a way to time the sweep for when they pull back",
-      "effective because it exhausts their lower back muscles",
-      "used to intentionally collapse their posture downward"
-    ],
-    "answer": "B",
-    "experience_level": "beginner",
-    "category": "gi",
-    "subject": "guard",
-    "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=104s",
-    "timestamp": 104
-  },
-  {
-    "id": "00024",
-    "image": "images/00024.jpg",
-    "question": "Because the opponent is defending as shown here, before attempting to secure the leg hook you must",
-    "choices": [
-      "drive them even further backward to break their balance",
-      "abandon the grip and transition to an overhook setup",
-      "bring them forward to your chest using your legs",
-      "elevate your hips off the mat to generate sweeping power"
-    ],
-    "answer": "C",
-    "experience_level": "beginner",
-    "category": "gi",
-    "subject": "guard",
-    "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=143s",
-    "timestamp": 143
-  },
-  {
-    "id": "00025",
-    "image": "images/00025.jpg",
-    "question": "Executing the lifting motion exactly at the moment shown here is",
-    "choices": [
-      "a fallback option if the traditional scissor fails",
-      "correct because lifting them upward creates more space",
-      "incorrect because you must wait for their foot to plant",
-      "the proper timing to hit the sweep before they post"
-    ],
-    "answer": "D",
-    "experience_level": "beginner",
-    "category": "gi",
-    "subject": "guard",
-    "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=163s",
-    "timestamp": 163
-  },
-  {
-    "id": "00026",
-    "image": "images/00026.jpg",
-    "question": "In the stage of the roll shown, the instructor's head placement is",
-    "choices": [
-      "a mistake that will get your head crushed",
-      "an alternate grip to set up the crucifix",
-      "an error because it traps your choking arm",
-      "the proper angle to crush the opponent's defensive posture"
-    ],
-    "answer": "A",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "submissions",
-    "source": "https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=151s",
-    "timestamp": 151
-  },
-  {
-    "id": "00027",
-    "image": "images/00027.jpg",
-    "question": "When finishing the choke, the lower body posture demonstrated here makes it",
-    "choices": [
-      "easier to finish because it drives weight into the choke",
-      "a strong base to transition toward taking the back",
-      "harder to finish than dropping flat to the mat",
-      "an error because it loosens your grip on the lapel"
-    ],
-    "answer": "C",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "submissions",
-    "source": "https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=242s",
-    "timestamp": 242
-  },
-  {
-    "id": "00028",
-    "image": "images/00028.jpg",
-    "question": "With the opponent reacting to the grip as shown, their body positioning means",
-    "choices": [
-      "you should transition to a butterfly sweep since they are off balance",
-      "it will be easier to finish because their neck is fully exposed",
-      "it will be harder to finish the choke because their weight flattens you",
-      "it will be easier to finish the choke using their forward momentum"
-    ],
-    "answer": "D",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "submissions",
-    "source": "https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=138s",
-    "timestamp": 138
-  },
-  {
-    "id": "00029",
-    "image": "images/00029.jpg",
-    "question": "Because the opponent rolled with the choke to the position shown without tapping, you must now",
-    "choices": [
-      "pull your head out and bridge your hips straight up",
-      "get under his head and scissor your legs flat",
-      "insert your hooks to take the back from this angle",
-      "get under his head to compress his windpipe directly"
-    ],
-    "answer": "B",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "submissions",
-    "source": "https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=232s",
-    "timestamp": 232
-  },
-  {
-    "id": "00030",
-    "image": "images/00030.jpg",
-    "question": "Based on the specific grip established here, the opponent will begin standing up by",
-    "choices": [
-      "stepping up with their right leg to build base",
-      "jumping to both feet to pass the guard quickly",
-      "stepping up with their left leg to build base",
-      "stepping up with their right leg to block hips"
-    ],
-    "answer": "A",
-    "experience_level": "beginner",
-    "category": "gi",
-    "subject": "guard",
-    "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=50s",
-    "timestamp": 50
-  },
-  {
-    "id": "00031",
-    "image": "images/00031.jpg",
-    "question": "Given the opponent's defensive grip on the leg, the grip strip is completed here by",
-    "choices": [
-      "kicking the leg completely straight outward",
-      "pulling strongly behind their elbow joint",
-      "pushing strongly behind their elbow joint",
-      "pulling the elbow to secure a triangle choke"
-    ],
-    "answer": "B",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "submissions",
-    "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=136s",
-    "timestamp": 136
-  },
-  {
-    "id": "00032",
-    "image": "images/00032.jpg",
-    "question": "Transitioning to the omoplata in response to this specific escape attempt is",
-    "choices": [
-      "a secondary option used to secure a sweep",
-      "a last resort when the guard is fully passed",
-      "the immediate secondary submission option",
-      "a mistake that exposes your back to the top"
-    ],
-    "answer": "C",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "submissions",
-    "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=146s",
-    "timestamp": 146
-  },
-  {
-    "id": "00033",
-    "image": "images/00033.jpg",
-    "question": "In this specific guard configuration, the grip on the opponent's collar is prioritized to",
-    "choices": [
-      "push their posture far away from your hips",
-      "lift their chin upward to expose the neck",
-      "break their posture down to set up a loop choke",
-      "break their posture to maintain leg pressure"
-    ],
-    "answer": "D",
-    "experience_level": "beginner",
-    "category": "gi",
-    "subject": "controls",
-    "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=107s",
-    "timestamp": 107
-  },
-  {
-    "id": "00034",
-    "image": "images/00034.jpg",
-    "question": "Choosing to sweep by rolling forward rather than driving backward here is",
-    "choices": [
-      "the correct read of their forward pressure",
-      "a standard response to them posturing up",
-      "only done when you lose the waist control",
-      "the correct read to set up a leg lock entry"
-    ],
-    "answer": "A",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "guard",
-    "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=306s",
-    "timestamp": 306
-  },
-  {
-    "id": "00035",
-    "image": "images/00035.jpg",
-    "question": "Reacting to the opponent's specific posture in this finishing sequence, you should",
-    "choices": [
-      "slide your knee across the belly line",
-      "drive your weight backward to flatten them",
-      "pull their upper body forward to the mat",
-      "drive your weight backward to free your leg"
-    ],
-    "answer": "B",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "guard",
-    "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=358s",
-    "timestamp": 358
-  },
-  {
-    "id": "00036",
-    "image": "images/00036.jpg",
-    "question": "Based on the grips established here, to start pulling into X-guard you must place your first hook",
-    "choices": [
-      "behind his right leg to use the collar grip's leverage",
-      "against his hip to maintain distance before attacking",
-      "behind his left leg to pull his base over you",
-      "behind his left leg to trap his ankle for a submission"
-    ],
-    "answer": "C",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "guard",
-    "source": "https://www.youtube.com/watch?v=b4Khpj4Hxg0&t=75s",
-    "timestamp": 75
-  },
-  {
-    "id": "00037",
-    "image": "images/00037.jpg",
-    "question": "In the situation shown, using your hooks to push the opponent away is",
-    "choices": [
-      "the necessary step to force his back knee to the mat",
-      "a tactic used to disengage and stand back up safely",
-      "the necessary step to stretch his ankles for a leg lock",
-      "an error, because you should pull him directly over your head"
-    ],
-    "answer": "A",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "guard",
-    "source": "https://www.youtube.com/watch?v=b4Khpj4Hxg0&t=81s",
-    "timestamp": 81
-  },
-  {
-    "id": "00038",
-    "image": "images/00038.jpg",
-    "question": "As you complete the sweep and come to the top position shown, your immediate goal is to",
-    "choices": [
-      "place your left knee on his belly to face toward his legs",
-      "drop back onto your hips to attack a straight ankle lock",
-      "place your right knee on his belly to stretch out his legs",
-      "place your right knee on his belly to secure the top"
-    ],
-    "answer": "D",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "controls",
-    "source": "https://www.youtube.com/watch?v=b4Khpj4Hxg0&t=84s",
-    "timestamp": 84
-  },
-  {
-    "id": "00039",
-    "image": "images/00039.jpg",
-    "question": "Using your right shin to trap the shoulder in the position shown is",
-    "choices": [
-      "a mistake, because you should use your left shin against that arm",
-      "a crucial detail to secure his posture before stepping over",
-      "a secondary option if you cannot pull his arm across your body",
-      "a setup to pry his elbow open so you can attack his wrist"
-    ],
-    "answer": "B",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "submissions",
-    "source": "https://www.youtube.com/watch?v=b4Khpj4Hxg0&t=90s",
-    "timestamp": 90
-  },
-  {
-    "id": "00040",
-    "image": "images/00040.jpg",
-    "question": "To counter the specific defensive grip the opponent is establishing here, the instructor's immediate solution is to",
-    "choices": [
-      "switch your grip to maintain control of the position",
-      "drive your shoulder into their jaw to force a release",
-      "keep the hold by overpowering them with your back muscles",
-      "pull your trapped arm deeper into their defensive grip"
-    ],
-    "answer": "A",
-    "experience_level": "intermediate",
-    "category": "no_gi",
-    "subject": "submissions",
-    "source": "https://www.youtube.com/watch?v=7fEGY0YnlQs&t=40s",
-    "timestamp": 40
-  },
-  {
-    "id": "00041",
-    "image": "images/00041.jpg",
-    "question": "The instructor classifies the leg position demonstrated here as",
-    "choices": [
-      "a transition point to take the back if the choke fails",
-      "the very first barrier to stop them from jumping to the side",
-      "the primary way to place your body weight onto their neck",
-      "a deliberate setup to encourage them to jump into a reversal"
-    ],
-    "answer": "B",
-    "experience_level": "beginner",
-    "category": "no_gi",
-    "subject": "controls",
-    "source": "https://www.youtube.com/watch?v=7fEGY0YnlQs&t=86s",
-    "timestamp": 86
-  },
-  {
-    "id": "00042",
-    "image": "images/00042.jpg",
-    "question": "When finishing the choke from this bottom position, the physical mechanics involve",
-    "choices": [
-      "pushing with your arms while pulling them in with your legs",
-      "squeezing your knees together while elevating your hips",
-      "pulling with your arms while pushing away with your legs",
-      "securing the submission by twisting their cervical spine"
-    ],
-    "answer": "C",
-    "experience_level": "intermediate",
-    "category": "no_gi",
-    "subject": "submissions",
-    "source": "https://www.youtube.com/watch?v=7fEGY0YnlQs&t=145s",
-    "timestamp": 145
-  },
-  {
-    "id": "00043",
-    "image": "images/00043.jpg",
-    "question": "If the opponent manages to pry your elbow open in this scenario, the instructor explains that the choke is",
-    "choices": [
-      "compromised, requiring you to transition immediately to the back",
-      "successful because their defensive pulling actually tightens it",
-      "ineffective because the blade of your forearm slips off the neck",
-      "effective since the blade of your forearm stays deep on the neck"
+      "control the opponent's wrists to break their upper-body posture",
+      "pull the near ankle upward to force the opponent to post a hand",
+      "lock hands around one thigh to turn the corner on a single leg",
+      "cup behind both knees to finish a double leg past the guard"
     ],
     "answer": "D",
     "experience_level": "advanced",
     "category": "no_gi",
-    "subject": "submissions",
-    "source": "https://www.youtube.com/watch?v=7fEGY0YnlQs&t=260s",
-    "timestamp": 260
+    "subject": "escapes",
+    "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=417s",
+    "timestamp": 417
   },
   {
-    "id": "00044",
-    "image": "images/00044.jpg",
-    "question": "The specific grip configuration established here is",
+    "id": "99dec474",
+    "image": "images/99dec474.jpg",
+    "question": "In this ground position, what is the primary effect of the top player's body alignment?",
     "choices": [
-      "necessary because holding the fabric quickly tires their grips",
-      "an optional tie-up that is primarily used for judo takedowns",
-      "a defensive frame intended to keep the opponent away from you",
-      "the proper fighting base to pull directly into the X-guard"
+      "Clearing the choke angle and driving cross-side pressure to break the lock",
+      "Centering weight between the knees to flatten the hips and control the guard",
+      "Building tall upright posture over the torso to pull clear from the neck wrap",
+      "Pinning both hips flat to the mat to step smoothly into a high mount position"
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "no_gi",
+    "subject": "escapes",
+    "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=507s",
+    "timestamp": 507
+  },
+  {
+    "id": "9fbb4473",
+    "image": "images/9fbb4473.jpg",
+    "question": "For the bottom player in the white gi, positioning the left arm here primarily serves to",
+    "choices": [
+      "pull the opponent's upper body closer in to collapse their upright posture",
+      "take pressure off the neck by anchoring the opponent's shoulder down",
+      "create breathing room by wedging the forearm across the opponent's jaw",
+      "frame against the opponent's hip to open space for a knee-shield guard"
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "escapes",
+    "source": "https://www.youtube.com/watch?v=zlKUG8Afb6A&t=179s",
+    "timestamp": 179
+  },
+  {
+    "id": "7f6ea6ef",
+    "image": "images/7f6ea6ef.jpg",
+    "question": "In this position, the bottom player's right-hand placement against the opponent is",
+    "choices": [
+      "a defensive mistake that invites the top player to settle heavier chest pressure",
+      "a deep collar grip used to break the top player's posture for a loop choke finish",
+      "effective because it traps the top player's far arm to prevent them from posting",
+      "a key frame that deters forward pressure and keeps the top player's weight away"
     ],
     "answer": "D",
     "experience_level": "beginner",
     "category": "gi",
-    "subject": "guard",
-    "source": "https://www.youtube.com/watch?v=AybfgO8HO6o&t=23s",
-    "timestamp": 23
+    "subject": "escapes",
+    "source": "https://www.youtube.com/watch?v=zlKUG8Afb6A&t=391s",
+    "timestamp": 391
   },
   {
-    "id": "00045",
-    "image": "images/00045.jpg",
-    "question": "By applying pressure exactly as shown here, the instructor expects the opponent to",
+    "id": "5f29356a",
+    "image": "images/5f29356a.jpg",
+    "question": "For the bottom player in the white gi, placing the top-leg foot in this position primarily serves to",
     "choices": [
-      "push back, which gives you the momentum to execute the sweep",
-      "stand up, which gives you the space to safely escape the guard",
-      "freeze, because extending the leg tires out their core muscles",
-      "pull away, which lets you drag their base directly over you"
-    ],
-    "answer": "A",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "guard",
-    "source": "https://www.youtube.com/watch?v=AybfgO8HO6o&t=37s",
-    "timestamp": 37
-  },
-  {
-    "id": "00046",
-    "image": "images/00046.jpg",
-    "question": "The specific leg positioning being demonstrated right now is",
-    "choices": [
-      "a mistake that invites the bottom player to lock the choke",
-      "a crucial adjustment designed to avoid the triangle choke",
-      "the standard entry point to transition into the 50/50 guard",
-      "effective primarily because it cramps the opponent's hamstring"
-    ],
-    "answer": "B",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "passing",
-    "source": "https://www.youtube.com/watch?v=AybfgO8HO6o&t=55s",
-    "timestamp": 55
-  },
-  {
-    "id": "00047",
-    "image": "images/00047.jpg",
-    "question": "To finish the guard pass from this exact stage, your left hand must",
-    "choices": [
-      "block their vision to completely shut down their frames",
-      "grab the far collar to set up an immediate submission",
-      "isolate their near hip so you can stabilize side control",
-      "push their leg away so they return back into your guard"
-    ],
-    "answer": "C",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "passing",
-    "source": "https://www.youtube.com/watch?v=AybfgO8HO6o&t=72s",
-    "timestamp": 72
-  },
-  {
-    "id": "00048",
-    "image": "images/00048.jpg",
-    "question": "The leg configuration shown here is",
-    "choices": [
-      "a mistake that lets them slide their hips out",
-      "a temporary control to stretch a tight opponent",
-      "a scoring position if held for three seconds",
-      "effective because it hooks inside their thighs"
-    ],
-    "answer": "B",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "controls",
-    "source": "https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=255s",
-    "timestamp": 255
-  },
-  {
-    "id": "00049",
-    "image": "images/00049.jpg",
-    "question": "Regarding the specific leg positioning demonstrated here, the instructor emphasizes that it provides",
-    "choices": [
-      "the connection to establish your first hooking leg",
-      "the downward pressure to pin their far side arm",
-      "the necessary angle to execute the shoulder roll",
-      "a sturdy frame to stop them from rolling forward"
-    ],
-    "answer": "C",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "controls",
-    "source": "https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=228s",
-    "timestamp": 228
-  },
-  {
-    "id": "00050",
-    "image": "images/00050.jpg",
-    "question": "In the specific rolling stage shown here, the instructor's key detail is that",
-    "choices": [
-      "your hip touches before your left foot posts",
-      "your left hook is inserted as you fall back",
-      "your right leg kicks over to force the sweep",
-      "your left foot posts before your hip touches"
-    ],
-    "answer": "D",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "controls",
-    "source": "https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=242s",
-    "timestamp": 242
-  },
-  {
-    "id": "00051",
-    "image": "images/00051.jpg",
-    "question": "The specific head positioning demonstrated in this image is",
-    "choices": [
-      "critical to prevent them from escaping the back",
-      "a mistake that creates space for them to escape",
-      "effective mainly because it isolates their arm",
-      "a common setup to lock the bow and arrow choke"
-    ],
-    "answer": "A",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "controls",
-    "source": "https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=295s",
-    "timestamp": 295
-  },
-  {
-    "id": "00052",
-    "image": "images/00052.jpg",
-    "question": "From this specific control shown after falling to the left, the instructor highlights that",
-    "choices": [
-      "you must cross your feet to fully secure their hips",
-      "you have the dual option to attack the arm or neck",
-      "your immediate priority is to switch to a body lock",
-      "you should release the wrist grip to grab the collar"
-    ],
-    "answer": "B",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "submissions",
-    "source": "https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=275s",
-    "timestamp": 275
-  },
-  {
-    "id": "00053",
-    "image": "images/00053.jpg",
-    "question": "The specific connection made with the left leg in this starting position is",
-    "choices": [
-      "effective only after you secure the collar grip",
-      "a mistake that prevents you from stepping around",
-      "the first detail required to safely open the base",
-      "used to clamp their near leg so they cannot post"
-    ],
-    "answer": "C",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "controls",
-    "source": "https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=221s",
-    "timestamp": 221
-  },
-  {
-    "id": "00054",
-    "image": "images/00054.jpg",
-    "question": "In the passing sequence shown, releasing your grip on their lower body to hug the head early will result in",
-    "choices": [
-      "them pinning their hips down so firmly that you get stuck",
-      "leaving your neck exposed to a loop choke from the bottom",
-      "them hip escaping away and bringing their knee back in",
-      "them recovering guard by bench pressing your chest away"
-    ],
-    "answer": "C",
-    "experience_level": "intermediate",
-    "category": "gi",
-    "subject": "passing",
-    "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=147s",
-    "timestamp": 147
-  },
-  {
-    "id": "00055",
-    "image": "images/00055.jpg",
-    "question": "When the opponent secures the traps shown and forces a forward roll, the action of posting your forehead on the mat is",
-    "choices": [
-      "the first thing to do to stop their rolling momentum",
-      "an effective way to break their posture inside the closed guard",
-      "a method to stop the roll by creating a fulcrum on their shoulder",
-      "a mistake that accelerates their roll by throwing your weight forward"
+      "cap the trapped leg so the top player cannot slice their shin into mount",
+      "hook behind the opponent's near ankle to recover full closed guard quickly",
+      "stop the mount pass by bracing against the top player's hips from below",
+      "push the opponent's knee outward to open space for turning to the knees"
     ],
     "answer": "A",
     "experience_level": "intermediate",
     "category": "gi",
     "subject": "escapes",
-    "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=223s",
-    "timestamp": 223
+    "source": "https://www.youtube.com/watch?v=zlKUG8Afb6A&t=319s",
+    "timestamp": 319
   },
   {
-    "id": "00056",
-    "image": "images/00056.jpg",
-    "question": "When the opponent adopts the defensive posture shown to block your second hook, the correct method to create space is",
+    "id": "bd8be6a6",
+    "image": "images/bd8be6a6.jpg",
+    "question": "In the position shown, the bottom player maintains the left-hand grip primarily to",
     "choices": [
-      "making space for the hook by pushing their knee with your hand",
-      "curling yourself into a tight ball so they are forced to open up",
-      "pummeling your frames inside to win the inside space control",
-      "bridging and stretching your body out to lengthen them"
+      "control the opponent's near sleeve to open space for an arm-drag recovery",
+      "prevent the mount by holding the opponent's jacket skirt at the near hip",
+      "stop the top player from using the free leg to pry the trapped leg to mount",
+      "lift the opponent's free ankle upward to rock their hips back over the heels"
+    ],
+    "answer": "C",
+    "experience_level": "advanced",
+    "category": "gi",
+    "subject": "escapes",
+    "source": "https://www.youtube.com/watch?v=zlKUG8Afb6A&t=335s",
+    "timestamp": 335
+  },
+  {
+    "id": "b9f6cd3d",
+    "image": "images/b9f6cd3d.jpg",
+    "question": "In this frame, the weight distribution the bottom player has established is",
+    "choices": [
+      "a defensive error that leaves the bottom player pinned flat under heavy base",
+      "effective because loading the opponent overhead unloads base for a reversal",
+      "effective because stretching the opponent's hips back stalls forward pressure",
+      "a bottom-guard alignment used to angle the hips into a tight triangle choke"
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "escapes",
+    "source": "https://www.youtube.com/watch?v=zlKUG8Afb6A&t=405s",
+    "timestamp": 405
+  },
+  {
+    "id": "3d54413f",
+    "image": "images/3d54413f.jpg",
+    "question": "From the perspective of the player in blue, the hand configuration in this grip is",
+    "choices": [
+      "the preferred grip because the outer hand protects the choking wrist",
+      "a mistake that leaves the choking wrist open to defensive stripping",
+      "a mistake that collapses the underhook elbow and lets the hips escape",
+      "the preferred grip for compressing the upper torso in a body-lock pin"
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "controls",
+    "source": "https://www.youtube.com/watch?v=NZInR7zw9A4&t=34s",
+    "timestamp": 34
+  },
+  {
+    "id": "41502134",
+    "image": "images/41502134.jpg",
+    "question": "By establishing the shoulder contact shown here, the top player is able to",
+    "choices": [
+      "pin the opponent's head to the mat and avoid rolling over the top",
+      "turn the opponent's chin away to shut down their hip-escape angle",
+      "flatten the opponent's far shoulder so they cannot turn onto a side",
+      "wedge under the opponent's chest to lift their weight off the mat"
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "controls",
+    "source": "https://www.youtube.com/watch?v=NZInR7zw9A4&t=160s",
+    "timestamp": 160
+  },
+  {
+    "id": "3bb1d14c",
+    "image": "images/3bb1d14c.jpg",
+    "question": "In this position, the top player's rear leg placement serves as",
+    "choices": [
+      "a wide base post that blocks the opponent from turning to guard",
+      "a heavy anchor that drives downward hip weight through the torso",
+      "a counterweight lever to pull the opponent across onto the hips",
+      "a forward-driving post to force the opponent's chest flat ahead"
+    ],
+    "answer": "C",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "controls",
+    "source": "https://www.youtube.com/watch?v=NZInR7zw9A4&t=104s",
+    "timestamp": 104
+  },
+  {
+    "id": "dd8383cb",
+    "image": "images/dd8383cb.jpg",
+    "question": "In the position shown, the knee placement used by the player in blue serves to",
+    "choices": [
+      "wedge behind the opponent's knees to collapse their base forward",
+      "pinch the opponent's ribs tightly to maintain high mount control",
+      "frame against the opponent's hips to keep distance from pressure",
+      "stabilize the opponent's hips before establishing inside hooks"
     ],
     "answer": "D",
     "experience_level": "intermediate",
     "category": "gi",
     "subject": "controls",
-    "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=287s",
-    "timestamp": 287
+    "source": "https://www.youtube.com/watch?v=NZInR7zw9A4&t=169s",
+    "timestamp": 169
   },
   {
-    "id": "00057",
-    "image": "images/00057.jpg",
-    "question": "In the specific back-take transition shown, maintaining your head in its current position serves as",
+    "id": "75896196",
+    "image": "images/75896196.jpg",
+    "question": "For the player in blue, controlling the opponent on this side relative to the arm grips shown is",
     "choices": [
-      "a way to stop them from escaping by hooking their jaw with your chin",
-      "a constant monitor to block them from falling to the escape side",
-      "an anchor point to apply heavy shoulder pressure from top half guard",
-      "a mistake because it opens up space for them to pummel back inside"
+      "the weak side because the choking arm is pinned against the mat",
+      "the strong side because the top choking arm stays unobstructed",
+      "the strong side because the mat wedges the choking arm tighter",
+      "a transitional side used to step over into high technical mount"
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "controls",
+    "source": "https://www.youtube.com/watch?v=NZInR7zw9A4&t=311s",
+    "timestamp": 311
+  },
+  {
+    "id": "1e0c806c",
+    "image": "images/1e0c806c.jpg",
+    "question": "From the top player's passing perspective, what passing obstacle is created by the bottom player's upper-body posture here?",
+    "choices": [
+      "The bottom player's collar grip breaks posture and threatens a loop choke",
+      "The bottom player's tucked arms block access to win a far-side underhook",
+      "The bottom player's stiff forearm frames push the passer's chest back away",
+      "The bottom player's extended arm digs underneath to claim an inside underhook"
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "passing",
+    "source": "https://www.youtube.com/watch?v=jH06hsViwI4&t=29s",
+    "timestamp": 29
+  },
+  {
+    "id": "e7b85dba",
+    "image": "images/e7b85dba.jpg",
+    "question": "In this position, the top player's current weight placement creates a major risk because it",
+    "choices": [
+      "shifts their weight too far onto the posted arm into a bottom kimura trap",
+      "keeps their hips too far back toward the legs so the opponent can hip escape",
+      "drops their chest too low to the mat so they lose leverage over the trapped leg",
+      "stacks their mass centered on top where the opponent can scoop and roll them"
+    ],
+    "answer": "D",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "passing",
+    "source": "https://www.youtube.com/watch?v=jH06hsViwI4&t=45s",
+    "timestamp": 45
+  },
+  {
+    "id": "0420c8d3",
+    "image": "images/0420c8d3.jpg",
+    "question": "What is the primary mechanical purpose of how the top player distributes their body weight here?",
+    "choices": [
+      "Anchoring their hips low off-center so the opponent cannot scoop and flip them",
+      "Driving their shoulder directly across the jaw to force the opponent's head flat",
+      "Pinning the opponent's knees together with their chest to kill the hip mobility",
+      "Elevating their center of mass over the chest to lighten the trapped passing leg"
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "passing",
+    "source": "https://www.youtube.com/watch?v=jH06hsViwI4&t=65s",
+    "timestamp": 65
+  },
+  {
+    "id": "1ccd60e6",
+    "image": "images/1ccd60e6.jpg",
+    "question": "In this position, maintaining the right-hand grip shown here primarily serves to",
+    "choices": [
+      "secure the far collar to flatten the opponent's shoulders down",
+      "hold the sleeve cuff down to pin the opponent's forearm flat",
+      "pull the sleeve upward so the opponent cannot drive underneath",
+      "grip the opponent's belt knot tightly to keep their hips pinned"
+    ],
+    "answer": "C",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "passing",
+    "source": "https://www.youtube.com/watch?v=jH06hsViwI4&t=75s",
+    "timestamp": 75
+  },
+  {
+    "id": "002b95b9",
+    "image": "images/002b95b9.jpg",
+    "question": "From this top position, the grip and body position shown here primarily set up the top player to",
+    "choices": [
+      "use the deep collar grip and low chest pressure to finish a gi choke",
+      "use the elevated sleeve grip and back lean to attack a top armbar",
+      "use the two-on-one wrist grip and hip angle to finish a kimura lock",
+      "use the head-and-arm grip and forward pressure to finish a choke"
     ],
     "answer": "B",
     "experience_level": "advanced",
     "category": "gi",
+    "subject": "submissions",
+    "source": "https://www.youtube.com/watch?v=jH06hsViwI4&t=120s",
+    "timestamp": 120
+  },
+  {
+    "id": "8275ffce",
+    "image": "images/8275ffce.jpg",
+    "question": "What mechanical role does the top athlete's right-arm placement serve in this frame?",
+    "choices": [
+      "It collapses the opponent's far knee across the belly to establish a cross-face before settling.",
+      "It wedges against the opponent's near leg to block their foot from hooking the lead thigh.",
+      "It drives weight through the opponent's sternum to pin both shoulders flat during a stack.",
+      "It frames inside the opponent's hip pocket to clear space for a knee-slice entry to mount."
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=88s",
+    "timestamp": 88
+  },
+  {
+    "id": "8f1c7fb5",
+    "image": "images/8f1c7fb5.jpg",
+    "question": "In this frame, the top athlete's head placement primarily serves to",
+    "choices": [
+      "drive the bottom athlete's rotation faster to beat their hip escape while freeing both hands.",
+      "anchor the bottom athlete's ankles to the mat so their feet cannot recover inside the torso.",
+      "slow the bottom athlete's rotation so the top athlete dictates the timing of the transition.",
+      "pry the bottom athlete's chin upward to open space for a front-facing choke from the knees."
+    ],
+    "answer": "C",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "completion"
+    ],
+    "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=378s",
+    "timestamp": 378
+  },
+  {
+    "id": "fa1e2fdc",
+    "image": "images/fa1e2fdc.jpg",
+    "question": "Why is the top athlete planting the forehead directly on the mat in this exact configuration?",
+    "choices": [
+      "It supplies a temporary posting base on the trapped-arm side to stop a rollover.",
+      "It transfers chest weight onto the opponent's heels to prevent a knee-shield recovery.",
+      "It shifts balance toward the open hip so the top athlete can step straight into mount.",
+      "It drops the head under the opponent's chin to seal the angle for a guillotine choke."
+    ],
+    "answer": "A",
+    "experience_level": "advanced",
+    "category": "gi",
     "subject": "controls",
-    "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=503s",
-    "timestamp": 503
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=227s",
+    "timestamp": 227
+  },
+  {
+    "id": "8b34f47c",
+    "image": "images/8b34f47c.jpg",
+    "question": "In this frame, the position of the rear athlete's outside leg primarily serves to",
+    "choices": [
+      "wedge under the front athlete's far arm to isolate it for an immediate shoulder-lock entry.",
+      "trap both of the front athlete's ankles together to seal a body-triangle lock on the waist.",
+      "guide the front athlete onto the opposite shoulder to expose their chest for a mount entry.",
+      "block the front athlete from rotating away toward the escape side to free their shoulders."
+    ],
+    "answer": "D",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "controls",
+    "types": [
+      "completion"
+    ],
+    "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=515s",
+    "timestamp": 515
+  },
+  {
+    "id": "75bd4327",
+    "image": "images/75bd4327.jpg",
+    "question": "What defensive problem does the bottom athlete's leg configuration create for the attacker in this frame?",
+    "choices": [
+      "It frames against the attacker's chest to force a knee-shield recovery toward closed guard.",
+      "It seals the hip space tightly shut to deny the attacker from dropping a second hook inside.",
+      "It traps the attacker's upper arm across the sternum to set up an immediate wrist-lock counter.",
+      "It exposes the attacker's far shoulder blade to force a direct reversal straight into top mount."
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "controls",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=534s",
+    "timestamp": 534
+  },
+  {
+    "id": "c4eab531",
+    "image": "images/c4eab531.jpg",
+    "question": "With the lower-body positioning shown, the top athlete keeps this contact to",
+    "choices": [
+      "deny hip-line space and anchor top-side control",
+      "block the far hip to prevent a quick guard recovery",
+      "wedge the near thigh to drive the opponent onto flat back",
+      "keep weight high on the chest to steer the base forward"
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "controls",
+    "source": "https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=91s",
+    "timestamp": 91
+  },
+  {
+    "id": "28f5ca9c",
+    "image": "images/28f5ca9c.jpg",
+    "question": "From this position, the top athlete's current leg alignment matters most because it",
+    "choices": [
+      "pins the near hip flat to shut down a half-guard recovery",
+      "keeps the hips square behind the spine to drive straight forward",
+      "sets a diagonal angle to rotate a tight opponent onto one side",
+      "raises the center of gravity to drop chest weight onto the hips"
+    ],
+    "answer": "C",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "controls",
+    "source": "https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=103s",
+    "timestamp": 103
+  },
+  {
+    "id": "f385bc28",
+    "image": "images/f385bc28.jpg",
+    "question": "What is the main tactical goal of the top athlete's current weight distribution in this frame?",
+    "choices": [
+      "Centering weight over the hips to block a knee-cut pass recovery",
+      "Loading downward pressure over the head to pin posture early",
+      "Driving weight behind the hips to flatten the opponent straight back",
+      "Keeping weight over the far hip to steer the opponent straight forward"
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "controls",
+    "source": "https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=175s",
+    "timestamp": 175
+  },
+  {
+    "id": "b64537db",
+    "image": "images/b64537db.jpg",
+    "question": "With the lower-body configuration shown, the athlete behind relies on this leg clamp to",
+    "choices": [
+      "pin the defender's shoulders flat on the mat to transition directly to top mount",
+      "press straight into the knees to force the opponent backward into seated guard",
+      "curl the defender's knees tighter toward the chest to stop any leg extension",
+      "stretch out a tightly curled defender and open space for better hip control"
+    ],
+    "answer": "D",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "controls",
+    "source": "https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=256s",
+    "timestamp": 256
+  },
+  {
+    "id": "49cb0561",
+    "image": "images/49cb0561.jpg",
+    "question": "What primary tactical role does the attacker's foreground grip serve in this frame?",
+    "choices": [
+      "It threatens the trapped arm so defenses expose the neck",
+      "It anchors the lapel slack to stall a seated guard sweep",
+      "It frames across the chest to pry both shoulders flat down",
+      "It pins the far shoulder downward to finish a top-side hold"
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "source": "https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=272s",
+    "timestamp": 272
+  },
+  {
+    "id": "2b0d0fa7",
+    "image": "images/2b0d0fa7.jpg",
+    "question": "In this configuration, the attacker relies on close upper-body alignment here to",
+    "choices": [
+      "drive the far shoulder flat to finish a top-side chest pin",
+      "push the defender's hips back to stall a seated guard entry",
+      "track the defender's posture and prevent a shoulder escape",
+      "create room around the collar to switch straight into mount"
+    ],
+    "answer": "C",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "controls",
+    "source": "https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=294s",
+    "timestamp": 294
+  },
+  {
+    "id": "ad65d097",
+    "image": "images/ad65d097.jpg",
+    "question": "The bottom player positions the upper leg as shown in this frame to",
+    "choices": [
+      "hook behind the passer's hip to finish a sweep from underneath.",
+      "pull the passer's weight forward to load an overhead sweep.",
+      "maintain shoulder distance so the passer cannot flatten the hips.",
+      "trap the passer's gripping wrist against the bottom player's torso."
+    ],
+    "answer": "C",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "completion"
+    ],
+    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=60s",
+    "timestamp": 60
+  },
+  {
+    "id": "bb6f9f80",
+    "image": "images/bb6f9f80.jpg",
+    "question": "What is the main purpose of the bottom player's lower hand in this position?",
+    "choices": [
+      "Block the passer's grip from returning to the bottom leg.",
+      "Secure a cross-sleeve grip to prepare a scissor sweep.",
+      "Pull the passer's posted arm inside to clear the center line.",
+      "Anchor the passer's elbow so the collar frame gains leverage."
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=114s",
+    "timestamp": 114
+  },
+  {
+    "id": "dfc669cf",
+    "image": "images/dfc669cf.jpg",
+    "question": "How do the bottom player's grips work with the upper leg visible in this exchange?",
+    "choices": [
+      "They pull the passer's posture down to lock a closed guard.",
+      "They create full separation to reset completely to standing.",
+      "They clamp the passer's far shoulder to stop head rotation.",
+      "They tether the guard so the hips follow lateral movement."
+    ],
+    "answer": "D",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=155s",
+    "timestamp": 155
+  },
+  {
+    "id": "f9ea4e86",
+    "image": "images/f9ea4e86.jpg",
+    "question": "How does the bottom player use the upper leg shown in this frame?",
+    "choices": [
+      "It threads behind the passer's knee to lift the hips.",
+      "It wedges against the torso to redirect the pass.",
+      "It wraps over the shoulder to lock an omoplata angle.",
+      "It hooks around the hip to keep the passer square."
+    ],
+    "answer": "B",
+    "experience_level": "advanced",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=194s",
+    "timestamp": 194
+  },
+  {
+    "id": "0af166ef",
+    "image": "images/0af166ef.jpg",
+    "question": "What tactical advantage does this leg arrangement provide while facing the passer?",
+    "choices": [
+      "It threads a hook inside to elevate the passer's weight.",
+      "It extends the legs out to intercept grips at long range.",
+      "It keeps compact frames ready to absorb forward pressure.",
+      "It creates angled hip space for a technical stand-up."
+    ],
+    "answer": "C",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=223s",
+    "timestamp": 223
+  },
+  {
+    "id": "21d89890",
+    "image": "images/21d89890.jpg",
+    "question": "In this position, the athlete underneath uses the grip near the head to achieve what immediate outcome?",
+    "choices": [
+      "Tightens the encirclement around the neck to accelerate the finishing pressure.",
+      "Pulls the near elbow down to open space for turning into a chest-to-chest pin.",
+      "Blocks the attacking wrist at the jawline to stop the lock from deepening.",
+      "Pushes the chin away with the forearm to create leverage against the shoulder."
+    ],
+    "answer": "C",
+    "experience_level": "beginner",
+    "category": "no_gi",
+    "subject": "submissions",
+    "types": [],
+    "source": "https://www.youtube.com/watch?v=7fEGY0YnlQs&t=58s",
+    "timestamp": 58
+  },
+  {
+    "id": "914f0aa3",
+    "image": "images/914f0aa3.jpg",
+    "question": "What primary purpose does the bottom athlete's highest leg serve in the configuration shown?",
+    "choices": [
+      "Prevents the top athlete from clearing the body to relieve neck pressure.",
+      "Drives across the far shoulder to finish a neck compression from below.",
+      "Squeezes the far hip inward to force blood flow restriction at the neck.",
+      "Steers the top athlete's hips overhead to tighten the angle at the throat."
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "no_gi",
+    "subject": "submissions",
+    "types": [],
+    "source": "https://www.youtube.com/watch?v=7fEGY0YnlQs&t=84s",
+    "timestamp": 84
+  },
+  {
+    "id": "b5b17cdf",
+    "image": "images/b5b17cdf.jpg",
+    "question": "In the alignment shown here, the bottom athlete controls the opponent primarily by ____",
+    "choices": [
+      "elevating the top knee sharply to fold the opponent across the chest.",
+      "squeezing both knees inward while keeping the arms bent rigidly in place.",
+      "extending both elbows outward while pulling the opponent's hips closer.",
+      "pulling the head inward while driving the hips away with the legs."
+    ],
+    "answer": "D",
+    "experience_level": "intermediate",
+    "category": "no_gi",
+    "subject": "submissions",
+    "types": [],
+    "source": "https://www.youtube.com/watch?v=7fEGY0YnlQs&t=168s",
+    "timestamp": 168
+  },
+  {
+    "id": "f9e2908a",
+    "image": "images/f9e2908a.jpg",
+    "question": "Maintaining the hand-to-forearm lock shown here serves primarily to ____",
+    "choices": [
+      "clamp the raised elbow flat against the ribs to cut off a neck crank.",
+      "keep the forearm sealed against the neck despite the raised elbow.",
+      "wedge the top knee downward to generate choking force at the throat.",
+      "rotate the opponent's jawline outward to release pressure on the arm."
+    ],
+    "answer": "B",
+    "experience_level": "advanced",
+    "category": "no_gi",
+    "subject": "submissions",
+    "types": [],
+    "source": "https://www.youtube.com/watch?v=7fEGY0YnlQs&t=264s",
+    "timestamp": 264
+  },
+  {
+    "id": "e13bce46",
+    "image": "images/e13bce46.jpg",
+    "question": "In this frame, what is the primary purpose of keeping the upper body low across the partner's head while the near hand adjusts near the hip?",
+    "choices": [
+      "hiding the hand setup from the partner's vision",
+      "opening the far elbow to attack a shoulder lock",
+      "driving breath out of the partner with chest weight",
+      "pulling the partner's knees flat toward the mat"
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "controls",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=65s",
+    "timestamp": 65
+  },
+  {
+    "id": "41355e13",
+    "image": "images/41355e13.jpg",
+    "question": "In this frame, once the blue cloth is already anchored across the partner's neck, what role does the top player's lower arm play on the far side?",
+    "choices": [
+      "clearing the partner's feet to transition directly to mount",
+      "wedging underneath the jaw to deepen the front-side grip",
+      "limiting hip movement while the anchored grip stays set",
+      "pinning the far shoulder flat to keep the chest squared"
+    ],
+    "answer": "C",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "controls",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=115s",
+    "timestamp": 115
+  },
+  {
+    "id": "ecc0609c",
+    "image": "images/ecc0609c.jpg",
+    "question": "The top player switches hip orientation to face toward the partner's legs in this frame in order to",
+    "choices": [
+      "isolate the near arm for a straight elbow lock against the hip",
+      "slip past the upper-body frame and open space around the head",
+      "drive direct downward weight through the center of the sternum",
+      "drive the hip across the thighs to kill the bottom hip bridge"
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "controls",
+    "types": [
+      "completion"
+    ],
+    "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=265s",
+    "timestamp": 265
+  },
+  {
+    "id": "38c5e246",
+    "image": "images/38c5e246.jpg",
+    "question": "What role does the top player's left leg serve in this posture?",
+    "choices": [
+      "securing the far arm to attack a straight shoulder lock",
+      "pinning the bottom ribs flat to fatigue the breathing",
+      "anchoring the hips back to create room for the shoulders",
+      "keeping the head from turning while tension stays locked"
+    ],
+    "answer": "D",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=140s",
+    "timestamp": 140
+  },
+  {
+    "id": "240495ed",
+    "image": "images/240495ed.jpg",
+    "question": "In this frame, what is the primary effect of placing the near knee tightly beside the partner?",
+    "choices": [
+      "trapping the far wrist to build an elbow attack",
+      "centering pelvis weight straight onto the chest",
+      "anchoring the head downward against the hand grip",
+      "lifting the far shoulder to turn the chest upward"
+    ],
+    "answer": "C",
+    "experience_level": "advanced",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=165s",
+    "timestamp": 165
+  },
+  {
+    "id": "c20bd395",
+    "image": "images/c20bd395.jpg",
+    "question": "In this frame, why does the top player angle weight to the far side while keeping the free arm wide on the mat?",
+    "choices": [
+      "stabilizing the top base while keeping pressure on the grip",
+      "clearing the near elbow to step into a straight arm lock",
+      "lining weight straight over the spine for vertical compression",
+      "sliding the hips backward to clear the trapped bottom knee"
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=178s",
+    "timestamp": 178
+  },
+  {
+    "id": "0479f936",
+    "image": "images/0479f936.jpg",
+    "question": "What role does the standing player's stepped-up leg serve in the position shown?",
+    "choices": [
+      "It wedges between the knees to split the ankles apart",
+      "It stops the bottom player from hooking the leg to sweep",
+      "It shifts weight forward to flatten the bottom shoulders",
+      "It frees the far hip to step around the guard frame"
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "guard",
+    "types": [],
+    "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=84s",
+    "timestamp": 84
+  },
+  {
+    "id": "e3b867a7",
+    "image": "images/e3b867a7.jpg",
+    "question": "What role does the bottom player's upper hand serve in the position shown?",
+    "choices": [
+      "It frames across the throat to create room for recovering both knees",
+      "It pulls the shoulders upright to open space under the far ankle",
+      "It isolates the near wrist against the mat to clear the sleeve",
+      "It keeps posture broken down so the elevated leg stays connected"
+    ],
+    "answer": "D",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [],
+    "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=124s",
+    "timestamp": 124
+  },
+  {
+    "id": "957fe3ae",
+    "image": "images/957fe3ae.jpg",
+    "question": "In this close-up, the standing player's left-hand contact primarily works to ___.",
+    "choices": [
+      "prevent the bottom leg from clearing over the shoulder",
+      "drive the raised knee inward to consolidate a side pass",
+      "pull the shin straight up to flatten the bottom hips",
+      "lock the ankle inside to fold the knee across the chest"
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [],
+    "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=130s",
+    "timestamp": 130
+  },
+  {
+    "id": "29725421",
+    "image": "images/29725421.jpg",
+    "question": "What role does the bottom player's left arm serve in the position shown?",
+    "choices": [
+      "It hooks the sleeve high to load weight for an overhead tilt",
+      "It twists the wrist outward to isolate the opposite shoulder",
+      "It pins the elbow tight to strip the grip on the pant leg",
+      "It presses the elbow outward to widen space at the chest"
+    ],
+    "answer": "C",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [],
+    "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=214s",
+    "timestamp": 214
+  },
+  {
+    "id": "c152bcc9",
+    "image": "images/c152bcc9.jpg",
+    "question": "What does the bottom player's leg-and-hip alignment achieve in the position shown?",
+    "choices": [
+      "It hooks the inside knee to pull the opponent into a sweep",
+      "It checks posture down while lifting hips under the elbow",
+      "It wraps across the throat to squeeze the neck toward the chest",
+      "It presses the ankles away to create distance at the collar"
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [],
+    "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=222s",
+    "timestamp": 222
+  },
+  {
+    "id": "93536fe1",
+    "image": "images/93536fe1.jpg",
+    "question": "In this frame, what primary problem is solved by the contact the seated athlete is making behind the opponent's right leg?",
+    "choices": [
+      "It stops the standing athlete from dropping into a knee-cut pass toward the far side.",
+      "It keeps the standing athlete's weight connected so they cannot step back free.",
+      "It drives the standing athlete backward onto their heels to create standing distance.",
+      "It forces the standing athlete's hip outward to open an immediate ankle-lock entry."
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [],
+    "source": "https://www.youtube.com/watch?v=b4Khpj4Hxg0&t=75s",
+    "timestamp": 75
+  },
+  {
+    "id": "f7838b7e",
+    "image": "images/f7838b7e.jpg",
+    "question": "The bottom athlete's leg entanglement shown here is designed primarily to",
+    "choices": [
+      "flatten the opponent's shoulders onto the mat to kill upper-body bridging.",
+      "create a wide frame that pushes the opponent far away to stand up freely.",
+      "isolate the opponent's ankle joint to force a quick rotational tap.",
+      "carry the opponent's weight over the hips to disrupt their standing base."
+    ],
+    "answer": "D",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [],
+    "source": "https://www.youtube.com/watch?v=b4Khpj4Hxg0&t=44s",
+    "timestamp": 44
+  },
+  {
+    "id": "4327ee69",
+    "image": "images/4327ee69.jpg",
+    "question": "In this frame, why is the athlete in blue maintaining the grip shown with their right hand?",
+    "choices": [
+      "It stops the bottom athlete from planting that foot to bridge and hip-escape.",
+      "It pulls the far shoulder downward to tighten pressure along the carotid line.",
+      "It drives the near thigh down so the top athlete can step directly into mount.",
+      "It compresses the ribcage laterally to flatten the lower spine against the mat."
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "controls",
+    "types": [],
+    "source": "https://www.youtube.com/watch?v=b4Khpj4Hxg0&t=64s",
+    "timestamp": 64
+  },
+  {
+    "id": "f50a3d85",
+    "image": "images/f50a3d85.jpg",
+    "question": "The contact made by the top athlete's right shin in this frame allows them to",
+    "choices": [
+      "push the near hip backward along the mat to open space for switching straight to mount.",
+      "scoop under the far hip to roll the bottom athlete face-down into turtle.",
+      "wedge the near shoulder in place and block the bottom athlete from pushing back in.",
+      "pin the far shoulder flat on the mat to set up heavy downward pressure across the neck."
+    ],
+    "answer": "C",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [],
+    "source": "https://www.youtube.com/watch?v=b4Khpj4Hxg0&t=90s",
+    "timestamp": 90
+  },
+  {
+    "id": "9a4a1fa1",
+    "image": "images/9a4a1fa1.jpg",
+    "question": "In this frame, the placement of the athlete in blue's left leg specifically prevents which defensive response?",
+    "choices": [
+      "Rotating the wrist inward to take tension off the trapped shoulder joint.",
+      "Sitting up toward the trapped limb to relieve extension across the joint.",
+      "Hooking behind the far knee to drive upward and come straight on top.",
+      "Clearing the chin down to tuck both elbows tightly across the centerline."
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [],
+    "source": "https://www.youtube.com/watch?v=b4Khpj4Hxg0&t=95s",
+    "timestamp": 95
+  },
+  {
+    "id": "94a8e5d7",
+    "image": "images/94a8e5d7.jpg",
+    "question": "What primary purpose does the bottom player's grip on the near arm serve here?",
+    "choices": [
+      "It frames the forearm outward to push the chest back",
+      "It pins the wrist low to keep the posture collapsed",
+      "It feeds the elbow across to take the opponent's back",
+      "It locks the elbow straight to threaten an extension"
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "no_gi",
+    "subject": "guard",
+    "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=46s",
+    "timestamp": 46
+  },
+  {
+    "id": "f1a1a126",
+    "image": "images/f1a1a126.jpg",
+    "question": "What primary role does the bottom player's bent top leg serve in this position?",
+    "choices": [
+      "It drives the opponent's chest upward away from the mat",
+      "It traps the opponent's far knee down to stall footwork",
+      "It hooks the opponent's far shoulder to climb to the back",
+      "It manages torso space and angles the opponent off base"
+    ],
+    "answer": "D",
+    "experience_level": "beginner",
+    "category": "no_gi",
+    "subject": "guard",
+    "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=55s",
+    "timestamp": 55
+  },
+  {
+    "id": "858c7bc9",
+    "image": "images/858c7bc9.jpg",
+    "question": "In this exchange, the bottom player's torso positioning primarily serves to",
+    "choices": [
+      "stay connected and pull the opponent off base",
+      "open room to invert underneath for a leg entry",
+      "push back with straight arms to frame the hips",
+      "drive the opponent's head low for a neck clamp"
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "no_gi",
+    "subject": "guard",
+    "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=80s",
+    "timestamp": 80
+  },
+  {
+    "id": "ec2aa8f6",
+    "image": "images/ec2aa8f6.jpg",
+    "question": "What primary tactical purpose does the bottom player's outer leg serve here?",
+    "choices": [
+      "It posts on the mat to build base for a technical stand-up",
+      "It squares both hips flat to shut down lateral turning room",
+      "It opens a hip angle for the lower leg to work inside",
+      "It clamps the ribs inward to break the opponent's posture"
+    ],
+    "answer": "C",
+    "experience_level": "intermediate",
+    "category": "no_gi",
+    "subject": "guard",
+    "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=155s",
+    "timestamp": 155
+  },
+  {
+    "id": "a7a07955",
+    "image": "images/a7a07955.jpg",
+    "question": "What positional problem does the top player's posted left foot create for the bottom player here?",
+    "choices": [
+      "It traps the bottom player's ankle flat and blocks hip movement",
+      "It strengthens the top player's base and blocks the bottom hook",
+      "It drops the top player's center low and crushes the guard flat",
+      "It clears the bottom player's knee line for an immediate knee cut"
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "no_gi",
+    "subject": "guard",
+    "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=162s",
+    "timestamp": 162
+  },
+  {
+    "id": "c2304c11",
+    "image": "images/c2304c11.jpg",
+    "question": "In this standing stance, the white-gi player's left-hand placement primarily serves to",
+    "choices": [
+      "frame across the collar line to keep the opponent outside shooting range",
+      "scoop under the near elbow to clear the path toward an outside angle",
+      "guard the lead leg against low shots while staying ready to sprawl",
+      "control the opponent's lead wrist to block their collar tie entry"
+    ],
+    "answer": "C",
+    "experience_level": "beginner",
+    "category": "both",
+    "subject": "takedowns",
+    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=50s",
+    "timestamp": 50
+  },
+  {
+    "id": "b2a18728",
+    "image": "images/b2a18728.jpg",
+    "question": "In this standing exchange, keeping the free arm in the position shown while making head contact allows the white-gi player to",
+    "choices": [
+      "shield the lead leg against shots until the upper-body control settles",
+      "frame the hips away to create enough angle to drop into closed guard",
+      "generate pulling torque across the neck to break posture straight down",
+      "invite a single-leg grip to jump straight into a triangle choke"
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "both",
+    "subject": "takedowns",
+    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=90s",
+    "timestamp": 90
+  },
+  {
+    "id": "b161d28b",
+    "image": "images/b161d28b.jpg",
+    "question": "In this standing exchange, the upper-body contact shown by the white-gi player primarily serves to",
+    "choices": [
+      "scoop under the near elbow to clear the shoulder line for a back take",
+      "wedge beneath the chin to pry the attacker's posture upright and back",
+      "lock the attacker's hands against the knee to cut off the lifting lever",
+      "press the attacker's head down to block them from lifting straight up"
+    ],
+    "answer": "D",
+    "experience_level": "intermediate",
+    "category": "both",
+    "subject": "takedowns",
+    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=258s",
+    "timestamp": 258
+  },
+  {
+    "id": "af300f3d",
+    "image": "images/af300f3d.jpg",
+    "question": "In this close-range exchange, what is the primary tactical purpose of the upper-body contact shown by the white-gi player?",
+    "choices": [
+      "Looping the forearm under the neck to secure a tight front headlock",
+      "Pushing up on the chin to tilt the head back and disrupt the lift",
+      "Pressing the palm down on the crown to keep the attacker's head low",
+      "Clamping across the triceps to steer the attacker past the near hip"
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "both",
+    "subject": "takedowns",
+    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=368s",
+    "timestamp": 368
+  },
+  {
+    "id": "38f4ea97",
+    "image": "images/38f4ea97.jpg",
+    "question": "In this low grappling exchange, the white-gi player's hip-and-body alignment shown here primarily serves to",
+    "choices": [
+      "angle off the shoulder line to circle behind the opponent's near hip",
+      "settle chest weight behind the knees to drive the opponent onto a hip",
+      "cover the head straight back to stop the opponent from lifting up",
+      "wedge the near shoulder across the jaw to force the head to the mat"
+    ],
+    "answer": "C",
+    "experience_level": "intermediate",
+    "category": "both",
+    "subject": "takedowns",
+    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=575s",
+    "timestamp": 575
+  },
+  {
+    "id": "addc3e56",
+    "image": "images/addc3e56.jpg",
+    "question": "In this position, the athlete in white places the right-hand grip at the exact depth shown here so that:",
+    "choices": [
+      "The knuckles can dig into the side of the jaw to finish a cross-collar choke from the front.",
+      "The wrist and forearm can bend into a pocket with room to wrap around the opponent's head.",
+      "Pulling the slack straight upward drives the lapel tight across the collarbone before rolling.",
+      "The forearm stays aligned straight behind the neck to drive the opponent's head down to the mat."
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "completion"
+    ],
+    "source": "https://www.youtube.com/watch?v=9pt9nMWSeeQ&t=63s",
+    "timestamp": 63
+  },
+  {
+    "id": "11a3f6af",
+    "image": "images/11a3f6af.jpg",
+    "question": "Why is the athlete in white using the free left hand on the opponent's sleeve cuff near the mat in this moment?",
+    "choices": [
+      "To trap the forearm against the chest and launch a straight armbar attack from the top kneeling position.",
+      "To drive the opponent's elbow tighter beneath their ribs and collapse their kneeling posture flat.",
+      "To pull the closed elbow outward and open space underneath the torso for the attacker's head to enter.",
+      "To generate torque across the collar grip by rotating the opponent's shoulder blade straight backward."
+    ],
+    "answer": "C",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=9pt9nMWSeeQ&t=26s",
+    "timestamp": 26
+  },
+  {
+    "id": "4ba5fa16",
+    "image": "images/4ba5fa16.jpg",
+    "question": "In the position shown, what primary role do the attacker's left hand placement and leg alignment perform together?",
+    "choices": [
+      "They anchor the base on the mat so pulling the collar concentrates finishing pressure.",
+      "They elevate the opponent's hips off the mat to launch a transition to the back mount.",
+      "They shift weight straight backward away from the head to flatten the opponent's hips.",
+      "They compress the far shoulder flat onto the mat to prevent any forearm frame inside."
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=9pt9nMWSeeQ&t=52s",
+    "timestamp": 52
+  },
+  {
+    "id": "a3637be7",
+    "image": "images/a3637be7.jpg",
+    "question": "In the position shown, what is the primary function of the athlete in white's left hand?",
+    "choices": [
+      "To post the forearm behind the skull and shift weight forward into a mounted guillotine.",
+      "To push the far arm outward across the chest and widen the angle on the shoulder joint.",
+      "To turn the elbow behind the back for a shoulder lock before adjusting the upper grip.",
+      "To pull the far arm inward alongside the collar grip to tighten pressure on the neck."
+    ],
+    "answer": "D",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=9pt9nMWSeeQ&t=111s",
+    "timestamp": 111
+  },
+  {
+    "id": "b9c247c7",
+    "image": "images/b9c247c7.jpg",
+    "question": "What is the main function of the athlete in white's free left hand grip in this position?",
+    "choices": [
+      "It isolates the trapped foot away from the mat to enter a straight ankle lock finish.",
+      "It tethers the leg so shifting toward the hips keeps posture broken to finish tight.",
+      "It drives the knee back toward the centerline to stack the opponent's weight forward.",
+      "It anchors the far ankle to lift the hips and create rotational force on the shoulder."
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=9pt9nMWSeeQ&t=153s",
+    "timestamp": 153
+  },
+  {
+    "id": "6dfe9013",
+    "image": "images/6dfe9013.jpg",
+    "question": "What is the main mechanical purpose of the seated player's right-hand grip shown here?",
+    "choices": [
+      "It pins the near shoulder to block the opponent's inside elbow frame.",
+      "It pulls the opponent tight inside to collapse space along the neck.",
+      "It keeps framing distance and leaves slack for wrapping leverage.",
+      "It anchors the upper lapel to drive the opponent's head to the mat."
+    ],
+    "answer": "C",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=30s",
+    "timestamp": 30
+  },
+  {
+    "id": "3bd9b6f4",
+    "image": "images/3bd9b6f4.jpg",
+    "question": "The primary function of the bottom player's planted left hand shown in this frame is to",
+    "choices": [
+      "keep upright base and hip mobility against lateral passing pressure.",
+      "anchor the hip line firmly before locking into a closed guard setup.",
+      "build lateral leverage to redirect the opponent's standing weight.",
+      "settle the shoulders flat to compress the space inside the guard."
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "completion"
+    ],
+    "source": "https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=50s",
+    "timestamp": 50
+  },
+  {
+    "id": "4a7ed309",
+    "image": "images/4a7ed309.jpg",
+    "question": "What defensive function does the bottom player's raised near-side leg serve in this frame?",
+    "choices": [
+      "It creates upward leverage inside the knee line to elevate the torso.",
+      "It blocks the near lane around the hip to keep the opponent aligned.",
+      "It drives the opponent's knees downward to collapse their tall stance.",
+      "It clamps the opponent's near thigh to secure a locked closed guard."
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=90s",
+    "timestamp": 90
+  },
+  {
+    "id": "3f8275c2",
+    "image": "images/3f8275c2.jpg",
+    "question": "Keeping the bottom player's head positioned outside the opponent's torso as shown here",
+    "choices": [
+      "leaves the lower hips disconnected from the opponent's driving base.",
+      "opens the far elbow to easy isolation for a straight shoulder lock.",
+      "surrenders inside thigh control to a quick kneeling knee-cut pass.",
+      "exposes the head and neck to heavy crushing pressure from above."
+    ],
+    "answer": "D",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "completion"
+    ],
+    "source": "https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=154s",
+    "timestamp": 154
+  },
+  {
+    "id": "1f2cc00d",
+    "image": "images/1f2cc00d.jpg",
+    "question": "Why does the attacker orient the torso and legs in the position shown in this frame?",
+    "choices": [
+      "It anchors base low to drive opposing force across the opponent's neck.",
+      "It seals the near hip tight to isolate the far arm for a joint lock.",
+      "It shifts chest weight backward to isolate pressure over the far shoulder.",
+      "It aligns the chest higher upward to drive pressure straight down the jaw."
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=246s",
+    "timestamp": 246
+  },
+  {
+    "id": "0e61c3c1",
+    "image": "images/0e61c3c1.jpg",
+    "question": "What is the main purpose of the bottom player's right-hand placement shown in this frame?",
+    "choices": [
+      "To frame against the near hip and create space for guard recovery",
+      "To stop the opponent from pulling the trapped arm free early",
+      "To anchor the cross collar down and break the opponent's posture",
+      "To push the opponent's sleeve outward to open up an off-balance"
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=54s",
+    "timestamp": 54
+  },
+  {
+    "id": "361a233d",
+    "image": "images/361a233d.jpg",
+    "question": "When the top player drives forward against the leg blocking their face, the bottom player uses the upper-body control shown here to",
+    "choices": [
+      "keep the opponent's spine stacked upright to lock in a wrist lock.",
+      "isolate the opponent's far shoulder to lock up a classic omoplata.",
+      "threaten a collar choke with the leg pressing down on the neck.",
+      "flare the opponent's elbow wide to extend a straight armbar finish."
+    ],
+    "answer": "C",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "completion"
+    ],
+    "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=92s",
+    "timestamp": 92
+  },
+  {
+    "id": "a3148b9e",
+    "image": "images/a3148b9e.jpg",
+    "question": "With the top player defending the primary attack, what problem does the bottom player's left-hand placement shown here address?",
+    "choices": [
+      "It tracks the far arm to tighten the trap as the opponent moves it",
+      "It anchors the near collar to keep the opponent's weight broken down",
+      "It controls the near hip to block the opponent from stepping around",
+      "It pulls the opponent's sleeve out to extend the primary arm attack"
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=118s",
+    "timestamp": 118
+  },
+  {
+    "id": "e5f068b0",
+    "image": "images/e5f068b0.jpg",
+    "question": "Before adjusting the legs to finish from this position, the bottom player prioritizes the left-hand control shown here in order to",
+    "choices": [
+      "pull the trapped elbow diagonally across the center of the torso.",
+      "keep the opponent's hips elevated to open space for a back take.",
+      "feed the lapel deeper behind the neck to set up a sliding choke.",
+      "stop the opponent from posturing up and slipping out of the trap."
+    ],
+    "answer": "D",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "completion"
+    ],
+    "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=166s",
+    "timestamp": 166
+  },
+  {
+    "id": "6dcfcedf",
+    "image": "images/6dcfcedf.jpg",
+    "question": "What immediate function does the bottom player's right-hand grip serve at this stage of the setup?",
+    "choices": [
+      "It pulls the opponent's collar deeper to tighten the choke entry",
+      "It holds the top leg secure while adjusting the finishing angle",
+      "It blocks the opponent's far wrist from peeling off the top leg",
+      "It guides the opponent's elbow closer to the midline for control"
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=182s",
+    "timestamp": 182
+  },
+  {
+    "id": "f1ff85c9",
+    "image": "images/f1ff85c9.jpg",
+    "question": "When the opponent's defensive shift disrupts the standard finishing angle, the bottom player adopts the arm placement shown here to",
+    "choices": [
+      "trap the opponent's far wrist and extend upward for an arm lock.",
+      "scoop under the opponent's far leg to attack a tight straight kneebar.",
+      "grip the top ankle and extend both legs to squeeze the choke.",
+      "pull the opponent's lapel across the throat to finish a gi choke."
+    ],
+    "answer": "C",
+    "experience_level": "advanced",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "completion"
+    ],
+    "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=224s",
+    "timestamp": 224
+  },
+  {
+    "id": "aa4256f1",
+    "image": "images/aa4256f1.jpg",
+    "question": "In this position, the bottom player maintains this placement with his upper leg so that",
+    "choices": [
+      "he can close space beneath his hips and prevent the opponent from clearing the leg",
+      "he can stretch the opponent's base out and offload weight from the far side",
+      "he can pull the opponent's chest straight down to break posture for a collar choke",
+      "he can rotate his knees inward to bring the opponent's ankles closer together"
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "mechanical"
+    ],
+    "source": "https://www.youtube.com/watch?v=AybfgO8HO6o&t=34s",
+    "timestamp": 34
+  },
+  {
+    "id": "14f78c0a",
+    "image": "images/14f78c0a.jpg",
+    "question": "What mechanical role does the bottom player's lower foot perform in this contact?",
+    "choices": [
+      "It guides the opponent's near hip inward to set up an overhead elevation",
+      "It frames across the kneecap to stop the opponent from dropping into a pass",
+      "It pulls the opponent's far heel forward to drive weight over the toes",
+      "It blocks the far lower leg to limit how far the opponent can step back"
+    ],
+    "answer": "D",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "mechanical"
+    ],
+    "source": "https://www.youtube.com/watch?v=AybfgO8HO6o&t=40s",
+    "timestamp": 40
+  },
+  {
+    "id": "f7d65eec",
+    "image": "images/f7d65eec.jpg",
+    "question": "What does the bottom player's torso angle on the mat achieve in this exchange?",
+    "choices": [
+      "It drives steady upward leverage through the legs against the opponent's base",
+      "It anchors the upper back flat so the opponent stays loaded directly overhead",
+      "It rotates the ribs sideways to create an angle for a knee-shield recovery",
+      "It closes the elbow to the ribs to defend against an immediate collar grip"
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "mechanical"
+    ],
+    "source": "https://www.youtube.com/watch?v=AybfgO8HO6o&t=37s",
+    "timestamp": 37
+  },
+  {
+    "id": "5dc13603",
+    "image": "images/5dc13603.jpg",
+    "question": "In this frame, the contact beneath the top player's hips allows him to",
+    "choices": [
+      "lift the bottom player's far leg higher to clear space for a knee slice",
+      "drive backward through both hips to straighten the bottom player's knee",
+      "restrict hip movement on the near side while holding upper-body control",
+      "angle his weight sideways across the ribs to keep the far hip pinned down"
+    ],
+    "answer": "C",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "mechanical"
+    ],
+    "source": "https://www.youtube.com/watch?v=AybfgO8HO6o&t=60s",
+    "timestamp": 60
+  },
+  {
+    "id": "7cbde59c",
+    "image": "images/7cbde59c.jpg",
+    "question": "What is the main purpose of the top player's lower hand placement in this frame?",
+    "choices": [
+      "It lifts the bottom player's hips off the mat to clear the bent knee line",
+      "It anchors the hips flat to stop the bottom player from turning sideways",
+      "It pulls the far lapel across the torso to tighten an upper-body choke",
+      "It traps the near forearm against the ribs to isolate an arm attack"
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "mechanical"
+    ],
+    "source": "https://www.youtube.com/watch?v=AybfgO8HO6o&t=73s",
+    "timestamp": 73
   }
 ]
