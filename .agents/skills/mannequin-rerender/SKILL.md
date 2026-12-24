@@ -1,0 +1,76 @@
+---
+name: mannequin-rerender
+description: Re-render a BJJ photo as color-coded featureless mannequins in a white cyclorama, preserving pose, grips, and limb ownership, with overlay verification. Use when converting a dataset frame to the mannequin style, creating a synthetic counterpart of a BJJ image, or checking a mannequin render against its source photo.
+---
+
+# Mannequin re-render
+
+Re-render a real BJJ photo as a simulation scene, keeping the pose.
+Two color-coded featureless humanoid mannequins stand in a white cyclorama over a smooth infinite light-gray ground plane, hero entirely solid red and opponent entirely solid blue, skin and clothing included.
+This is domain canonicalization: identity, background, and clothing color go away, while pose, grips, occlusion, and relative position stay.
+
+## Steps
+
+### 1. Read the source photo
+
+Identify the hero, meaning the athlete the question or instruction is about, and the opponent.
+Choose `assets/template-gi.webp` for gi and `assets/template-nogi.webp` for no-gi, going by the clothing in the photo.
+Inventory every limb before generating: owner, position, grip, and occlusion, including where occluded limbs stay hidden.
+Decide ambiguous ownership by the function of the grip in the technique, since a hand clasped to another hand is usually the same athlete locking their own hands together.
+Keep hidden limbs hidden, and give every ambiguous shape an owner before generating.
+Done when every limb segment, visible or occluded, has an owner and an occlusion order.
+
+### 2. Generate
+
+Pass the template image and the source photo to the image generation tool, template first.
+Adapt this prompt, filling the bracketed parts from the inventory in step 1:
+
+```text
+Use the first image as the exact style and character reference, and the second image as the exact pose, camera angle, and composition reference.
+Recreate the pose from the second image as two super realistic featureless humanoid mannequins with smooth bald heads, no face, no eyes, no nose, no mouth, no ears, and no hair, with smooth matte surfaces and a low level of detail.
+The hero is [who and where in the photo] and becomes entirely solid red head to toe, including skin and [gi jacket, gi pants, and belt / rashguard and shorts].
+The opponent is [who and where in the photo] and becomes entirely solid blue head to toe, including skin and [gi jacket, gi pants, and belt / rashguard and shorts].
+Preserve the pose faithfully: [head positions, each arm and its grip, each leg and where it passes, occlusion order].
+Set the scene in a white cyclorama with a completely smooth seamless light-gray infinite ground plane, soft shadows, and tight framing with both bodies large in frame.
+Clean 3D physics simulation render, with only red and blue on the mannequins and no text or logos.
+```
+
+Done when a render exists that shows both mannequins in the source pose.
+
+### 3. Inspect the render
+
+View the render at full size, then zoom into heads, hands, and feet with ffmpeg crops, for example `ffmpeg -y -i render.webp -vf "crop=W:H:X:Y,scale=2*W:2*H" zoom.png`.
+Check each inventory item against the render on the dimensions it was recorded: presence, owner and color, position and orientation, grip contact, and occlusion order.
+Check the style separately: featureless mannequins in solid red and blue, white cyclorama, smooth ground plane, tight framing.
+
+Done when every inventory item is marked as matching or as a named mismatch.
+
+### 4. Overlay against the source
+
+Measure the bounding box of the two figures in the render (`RW:RH:RX:RY`) and in the source photo (`OW:OH:OX:OY`).
+Compare the aspect ratios first, since a large difference already signals a framing or proportion error.
+Blend the render over the source with ffmpeg, which is installed in the environment:
+
+```bash
+ffmpeg -y -i "$ORIGINAL" -i "$RENDER" -filter_complex \
+  "[1]crop=$RW:$RH:$RX:$RY,scale=$OW:$OH,format=rgba,colorchannelmixer=aa=0.55[fg];[0][fg]overlay=$OX:$OY" \
+  overlay.png
+```
+
+Done when the overlay has been viewed and every divergence in silhouette, heads, grips, hands, and feet is named.
+
+### 5. Fix and repeat
+
+Regenerate with the overlay as an additional reference image and the named mismatches as explicit corrections, keeping everything that already matches.
+Fix a single color-ownership error by recoloring only that region and preserving its shading, instead of regenerating the whole image.
+Repeat steps 3 and 4 after every fix, since a fix can move a limb that previously matched.
+Done when the acceptance criteria below all hold, or the remaining mismatches are reported as residual.
+
+## Acceptance and delivery
+
+- Every limb from the inventory is present with the correct owner and color, and hidden limbs stay hidden.
+- Grips, occlusion order, and head positions match the source photo.
+- Both mannequins are featureless and hairless, hero entirely red and opponent entirely blue, clothing included.
+- The background is a white cyclorama over a smooth infinite light-gray ground plane, and framing is tight.
+
+Deliver the final render and the overlay, reporting any residual mismatch the overlay still shows.
