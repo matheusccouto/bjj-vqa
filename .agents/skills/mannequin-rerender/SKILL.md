@@ -41,9 +41,15 @@ Done when a render exists that shows both mannequins in the source pose.
 
 View the render at full size, then zoom into heads, hands, and feet with ffmpeg crops, for example `ffmpeg -y -i render.webp -vf "crop=W:H:X:Y,scale=2*W:2*H" zoom.png`.
 Check each inventory item against the render on the dimensions it was recorded: presence, owner and color, position and orientation, grip contact, and occlusion order.
+Audit the anatomy as a skeleton chain, athlete by athlete, counting body parts and clothing segments alike.
+Each athlete accounts for exactly one head, two arms, two hands, two legs, and two feet, and in a gi exactly two sleeves and two pant legs.
+Trace every visible segment from its parent joint to its end: shoulder to elbow to wrist to hand, hip to knee to ankle to foot.
+A segment passes when it connects to its parent joint, bends at each joint in the direction that joint bends, and ends in the hand or foot it leads to.
+An occluded segment passes when the shape occluding it is named and the segment re-emerges on the side and in the direction the chain predicts.
+Every visible segment, sleeve, pant leg, hand, and foot belongs to exactly one chain, so an unaccounted, duplicated, disconnected, or backward-bending part is a mismatch that sends the render back to step 5.
 Check the style separately: featureless mannequins in solid red and blue, white cyclorama, smooth ground plane, tight framing.
 
-Done when every inventory item is marked as matching or as a named mismatch.
+Done when every inventory item is marked as matching or as a named mismatch, and every visible body part is accounted for in exactly one athlete's skeleton chain.
 
 ### 4. Overlay against the source
 
@@ -69,6 +75,7 @@ Done when the acceptance criteria below all hold, or the remaining mismatches ar
 ## Acceptance and delivery
 
 - Every limb from the inventory is present with the correct owner and color, and hidden limbs stay hidden.
+- Each athlete's skeleton chain accounts for every visible segment, sleeve, pant leg, hand, and foot exactly once, with each joint bending in its anatomical direction.
 - Grips, occlusion order, and head positions match the source photo.
 - Both mannequins are featureless and hairless, hero entirely red and opponent entirely blue, clothing included.
 - The background is a white cyclorama over a smooth infinite light-gray ground plane, and framing is tight.

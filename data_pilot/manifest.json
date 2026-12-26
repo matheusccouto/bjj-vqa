@@ -197,7 +197,7 @@
       "opponent": "White-gi athlete kneeling on the right leaning over hero (blue)",
       "limb_grip_inventory": "Red on side/back, top shin framed diagonally across blue torso, lower leg extended along mat, upper hand gripping blue collar/shoulder, lower arm bent with hand raised near chest, index pointing up (as in source). Blue kneeling on both knees, head bowed toward red shin, one hand gripping red lower pant leg, other arm tucked behind red torso.",
       "concept": "Collar/shoulder grip holding posture down behind a shin frame",
-      "changed_feature": "Red athlete's upper hand: gripping the blue athlete's collar/shoulder (correct) vs released, arm relaxed with hand palm-down on the mat beside the red athlete's hip (incorrect); shin frame and everything else unchanged.",
+      "changed_feature": "Red athlete's upper hand: gripping the blue athlete's collar/shoulder (correct) vs released, arm lowered with hand palm-down on the mat beside the red athlete's body (incorrect); shin frame and everything else unchanged.",
       "why_incorrect_is_worse": "Without the collar/shoulder grip nothing pulls the blue athlete's upper body down, so the blue athlete can posture up over the shin frame; the grip anchors the broken posture.",
       "shadow_review": {
         "method": "Fresh text-only worker, choices=['Image A','Image B'], criterion missing_standalone_context, curated context; no images shown. Substitute for the missing evals/semantic_quality.py semantic_issues() check (file does not exist in this checkout).",
@@ -206,7 +206,7 @@
       "residual_mismatches": [
         "Mannequin heads larger/rounder than source; shin-frame mass slightly bulkier and higher across blue chest, position and occlusion correct.",
         "Framing looser than source.",
-        "Incorrect variant regenerated 2026-12-26 after an anatomy audit found three red hands in the first version; current version has exactly two red hands (raised index-finger hand and palm-down hand on the mat, verified at full size and zoom). Remaining unintended difference: blue far arm more visible (sleeve diagonal behind blue head/shin) and small red belt tail on ground absent."
+        "Incorrect variant regenerated twice on 2026-12-26: first version had three red hands, second read as three red arms (leftover sleeve mass plus raised hand plus palm-down hand). Current version passes the skeleton-chain anatomy audit now in the mannequin-rerender skill: exactly two red sleeves and two red hands (raised index-finger hand; lowered arm occluded by torso/head, palm-down hand emerging beside the body), two red pant legs, every visible segment traced to its parent joint at full size and zoom. Remaining unintended difference: blue far arm more visible (sleeve diagonal behind blue head/shin)."
       ]
     },
     {

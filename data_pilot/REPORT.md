@@ -52,7 +52,7 @@ different mechanical feature than that frame's original question.
 | --- | --- | --- | --- |
 | `c2304c11-choice` | Staggered stance base | A | Feet squared side by side at the same depth |
 | `7e35504c-choice` | Hands clasped around captured leg | B | Hands unclasped; one hand hangs at the hero's side |
-| `ad65d097-choice` | Collar grip holding posture down | A | Gripping hand released to the mat beside the hip |
+| `ad65d097-choice` | Collar grip holding posture down | A | Gripping hand released, palm-down on the mat beside the body |
 | `858c7bc9-choice` | Shin across abdomen as distance frame | B | Top leg lowered flat on the mat |
 | `e3b867a7-choice` | Both legs hooked over the back | A | One raised leg lowered flat on the mat |
 
@@ -113,8 +113,13 @@ this change.
   unintended tells: a more visible blue far arm in `ad65d097-choice` B, and the
   lowered leg occluding part of the blue knee in `858c7bc9-choice` A. An anatomy
   audit of all five incorrect variants (2026-12-26) found the first
-  `ad65d097-choice` B render anatomically wrong (three red hands); it was
-  regenerated and verified at full size and zoom with exactly two red hands.
+  `ad65d097-choice` B render anatomically wrong (three red hands) and the
+  second reading as three red arms (leftover sleeve mass). The
+  mannequin-rerender skill now carries a skeleton-chain anatomy audit: count
+  heads, arms, hands, legs, feet, sleeves, and pant legs per athlete, trace
+  every visible segment from parent joint to hand or foot, and send any
+  unaccounted, duplicated, disconnected, or backward-bending part back for
+  regeneration. The current B render passes that audit at full size and zoom.
   The other four incorrect poses are anatomically possible as rendered.
 - No calibrated semantic or anti-gaming eval has judged these records; the
   shadow review only checked that the text stands alone. Binary image choice is
