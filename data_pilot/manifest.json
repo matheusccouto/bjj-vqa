@@ -1,0 +1,106 @@
+{
+  "pilot_id": "mannequin-pilot-001",
+  "branch": "agent/mannequin-pilot-001",
+  "image_generator": "native image_gen:generate_image (no paid external API)",
+  "total_records": 10,
+  "group_a": {
+    "count": 5,
+    "description": "Existing-question mannequin conversions preserving question, choices, answer, and metadata verbatim.",
+    "replacements": [
+      {
+        "replaced_id": "af300f3d",
+        "replacement_id": "6dfe9013",
+        "reason": "Original stem explicitly references 'the white-gi player', which cannot be resolved on red/blue mannequins without modifying question text."
+      }
+    ],
+    "items": [
+      {
+        "id": "bb6f9f80-mnq",
+        "original_id": "bb6f9f80",
+        "template": "gi",
+        "overlay": "overlays/bb6f9f80-mnq.png",
+        "status": "pass",
+        "residuals": "None"
+      },
+      {
+        "id": "0479f936-mnq",
+        "original_id": "0479f936",
+        "template": "gi",
+        "overlay": "overlays/0479f936-mnq.png",
+        "status": "pass",
+        "residuals": "Blue right hand slightly visible past red wrist grip (tucked inside sleeve in source); does not affect stepped-up leg target."
+      },
+      {
+        "id": "f9ea4e86-mnq",
+        "original_id": "f9ea4e86",
+        "template": "gi",
+        "overlay": "overlays/f9ea4e86-mnq.png",
+        "status": "pass",
+        "residuals": "None"
+      },
+      {
+        "id": "7e35504c-mnq",
+        "original_id": "7e35504c",
+        "template": "nogi",
+        "overlay": "overlays/7e35504c-mnq.png",
+        "status": "pass",
+        "residuals": "Blue trapped shin passes slightly in front of red clasped hands rather than tucked behind forearms; upper-body downward shoulder pressure into thigh is fully preserved."
+      },
+      {
+        "id": "6dfe9013-mnq",
+        "original_id": "6dfe9013",
+        "template": "gi",
+        "overlay": "overlays/6dfe9013-mnq.png",
+        "status": "pass",
+        "residuals": "None"
+      }
+    ]
+  },
+  "group_b": {
+    "count": 5,
+    "description": "New binary image-choice questions with single-feature biomechanical contrast edits from five distinct CC-BY source videos.",
+    "semantic_check_note": "evals/semantic_quality.py and src/bjj_vqa/quality.py were absent from origin/main; standalone-context audit was performed manually on shadow records with choices=['Image A', 'Image B'].",
+    "items": [
+      {
+        "id": "pilot-b01",
+        "source_frame": "data/images/7f6ea6ef.jpg",
+        "template": "gi",
+        "correct_choice": "A",
+        "overlay": "overlays/pilot-b01-a.png",
+        "single_feature_contrast": "Red right hand framing on Blue near shoulder (A) vs. Red right arm resting flat palm-up on mat overhead beside head (B). Pass-2 color-ownership fix applied to Blue hand and two Blue feet on (A); anatomical right-hand handedness fix applied to (B)."
+      },
+      {
+        "id": "pilot-b02",
+        "source_frame": "data/images/72023c65.jpg",
+        "template": "nogi",
+        "correct_choice": "B",
+        "overlay": "overlays/pilot-b02-b.png",
+        "single_feature_contrast": "Red wide squared standing base (B) vs. Red narrow feet-together stance (A)."
+      },
+      {
+        "id": "pilot-b03",
+        "source_frame": "data/images/f1a1a126.jpg",
+        "template": "nogi",
+        "correct_choice": "A",
+        "overlay": "overlays/pilot-b03-a.png",
+        "single_feature_contrast": "Red bent upper knee-shield wedge across Blue torso (A) vs. Red upper leg dropped flat onto mat (B)."
+      },
+      {
+        "id": "pilot-b04",
+        "source_frame": "data/images/0420c8d3.jpg",
+        "template": "gi",
+        "correct_choice": "B",
+        "overlay": "overlays/pilot-b04-b.png",
+        "single_feature_contrast": "Red right hand gripping Blue near wrist/forearm (B) vs. Red right hand resting passively on floor to the left (A)."
+      },
+      {
+        "id": "pilot-b05",
+        "source_frame": "data/images/f50a3d85.jpg",
+        "template": "gi",
+        "correct_choice": "A",
+        "overlay": "overlays/pilot-b05-a.png",
+        "single_feature_contrast": "Red left hand gripping Blue raised left wrist (A) vs. Red left hand resting on Red belt/hip leaving Blue wrist free (B)."
+      }
+    ]
+  }
+}
