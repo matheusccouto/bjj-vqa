@@ -237,31 +237,30 @@ def reveal_markdown(
 
 
 def _filter_row() -> tuple[gr.Dropdown, gr.Dropdown, gr.Dropdown]:
-    with gr.Accordion("Filters", open=False), gr.Row():
+    with gr.Row():
         experience = gr.Dropdown(
             choices=EXPERIENCE_CHOICES,
             value=ALL_OPTION,
             label="Experience Level",
-            container=False,
         )
         category = gr.Dropdown(
             choices=CATEGORY_CHOICES,
             value=ALL_OPTION,
             label="Category",
-            container=False,
         )
         subject = gr.Dropdown(
             choices=SUBJECT_CHOICES,
             value=ALL_OPTION,
             label="Subject",
-            container=False,
         )
     return experience, category, subject
 
 
-def _tags(question: SampleRecord) -> str:
-    values = (question.experience_level, question.category, question.subject)
-    return " ".join(f"`{value.replace('_', ' ')}`" for value in values)
+def _tags(question: SampleRecord) -> list[str]:
+    return [
+        value.replace("_", " ")
+        for value in (question.experience_level, question.category, question.subject)
+    ]
 
 
 def _leaderboard_tab(logs_dir: Path) -> None:
@@ -293,30 +292,30 @@ def _questions_tab(data_dir: Path, runs: list[EvalRun]) -> None:
 
     filters = _filter_row()
     first = questions[0] if questions else None
-    with gr.Row():
-        position = gr.Markdown(f"1 / {len(questions)}" if first is not None else "")
-        tags = gr.Markdown(_tags(first) if first is not None else "")
+    position = gr.Markdown(f"1 / {len(questions)}" if first is not None else "")
+    tags = gr.CheckboxGroup(
+        choices=_tags(first) if first is not None else [],
+        value=_tags(first) if first is not None else [],
+        label="Tags",
+        interactive=False,
+    )
     image = gr.Image(
         value=str(data_dir / first.image)
         if first is not None and first.image is not None
         else None,
-        show_label=False,
-        container=False,
-        buttons=[],
-        height=480,
+        label="Frame",
         interactive=False,
     )
-    prompt = gr.Markdown(f"## {first.question}" if first is not None else "")
+    prompt = gr.Markdown(first.question if first is not None else "")
     choices = gr.Radio(
         choices=choice_labels(first) if first is not None else [],
-        show_label=False,
-        container=False,
+        label="Your answer",
     )
     reveal = gr.Markdown()
     score = gr.Markdown()
     with gr.Row():
-        previous = gr.Button("Previous", size="sm")
-        next_button = gr.Button("Next", size="sm")
+        previous = gr.Button("Previous")
+        next_button = gr.Button("Next")
     state = gr.State({"index": 0, "answers": {}})
 
     def render(
@@ -341,7 +340,7 @@ def _questions_tab(data_dir: Path, runs: list[EvalRun]) -> None:
         if not matched:
             return (
                 "",
-                "",
+                gr.CheckboxGroup(choices=[], value=[]),
                 None,
                 "No questions match these filters.",
                 gr.Radio(choices=[], value=None),
@@ -354,9 +353,9 @@ def _questions_tab(data_dir: Path, runs: list[EvalRun]) -> None:
         picked = answered.get(question.id)
         return (
             f"{current + 1} / {len(matched)}",
-            _tags(question),
+            gr.CheckboxGroup(choices=_tags(question), value=_tags(question)),
             str(data_dir / question.image) if question.image is not None else None,
-            f"## {question.question}",
+            question.question,
             gr.Radio(choices=choice_labels(question), value=picked),
             reveal_markdown(question, picked, runs) if picked is not None else "",
             score_text,
