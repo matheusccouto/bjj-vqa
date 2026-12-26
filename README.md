@@ -56,7 +56,7 @@ Any provider supported by [inspect-ai](https://inspect.aisi.org.uk/providers.htm
 uv run python -m bjj_vqa.app
 ```
 
-Two tabs. Leaderboard reads `bjj_vqa` `.eval` logs from `logs/` (override with `BJJ_VQA_LOGS_DIR`) and filters by `experience_level`, `category`, and `subject`. Questions is a human quiz over the dataset: answer a question to reveal the correct choice and each model's outcome on it.
+Two tabs. Leaderboard reads `bjj_vqa` `.eval` logs from `logs/` (override with `BJJ_VQA_LOGS_DIR`) and filters by `experience_level`, `category`, and `subject`. Questions is a human quiz over the dataset: answer a question to reveal the correct choice and each model's outcome on it. The first answer counts; image-choice questions are skipped.
 
 ## Question quality backpressure
 

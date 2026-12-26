@@ -64,6 +64,16 @@ class SampleRecord(BaseModel):
     source: str = Field(min_length=1)
     timestamp: int = Field(ge=0)
 
+    def choice_texts(self) -> list[str]:
+        """Return choice texts, naming image choices by letter."""
+        texts = []
+        for index, choice in enumerate(self.choices):
+            if isinstance(choice, Choice):
+                texts.append(choice.text or f"Option {'ABCD'[index]}")
+            else:
+                texts.append(choice)
+        return texts
+
     @model_validator(mode="after")
     def validate_answer(self) -> SampleRecord:
         """Require structured choices to agree with the answer letter."""

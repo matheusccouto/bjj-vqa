@@ -55,18 +55,18 @@ def record_to_sample(
         content.append(ContentImage(image=str(resolved_dir / parsed.image)))
     content.append(ContentText(text=format_question(parsed)))
 
-    choices: list[str] = []
+    choices = parsed.choice_texts()
     for index, answer_choice in enumerate(parsed.choices):
         letter = "ABCD"[index]
-        if isinstance(answer_choice, Choice):
-            choices.append(answer_choice.text or f"Option {letter}")
-            if images and answer_choice.image is not None:
-                content.append(ContentText(text=f"{letter}:"))
-                content.append(
-                    ContentImage(image=str(resolved_dir / answer_choice.image)),
-                )
-        else:
-            choices.append(answer_choice)
+        if (
+            isinstance(answer_choice, Choice)
+            and images
+            and answer_choice.image is not None
+        ):
+            content.append(ContentText(text=f"{letter}:"))
+            content.append(
+                ContentImage(image=str(resolved_dir / answer_choice.image)),
+            )
 
     return Sample(
         id=parsed.id,
