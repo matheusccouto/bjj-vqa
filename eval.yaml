@@ -26,6 +26,6 @@ tasks:
     solvers:
       - name: multiple_choice
         args:
-          max_tokens: 2048
+          max_tokens: 8192
     scorers:
       - name: choice

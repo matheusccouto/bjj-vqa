@@ -23,7 +23,7 @@ def test_bjj_vqa_task_builds_multimodal_samples(
     task = bjj_vqa()
     samples = list(task.dataset)
 
-    assert task.config.max_tokens == 2048
+    assert task.config.max_tokens == 8192
     assert len(samples) == 2
     first = samples[0]
     assert first.id == "00001"
