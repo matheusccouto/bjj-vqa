@@ -94,7 +94,7 @@ def _make_task(*, images: bool) -> Task:
         dataset=dataset,
         solver=multiple_choice(),
         scorer=choice(),
-        config=GenerateConfig(max_tokens=2048),
+        config=GenerateConfig(max_tokens=8192),
         metrics=[
             accuracy(),
             grouped(accuracy(), "experience_level"),
