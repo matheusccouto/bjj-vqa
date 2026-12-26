@@ -232,7 +232,7 @@ def reveal_markdown(
         outcome = run.outcome_for(question.id)
         if outcome is not None:
             lines.append(f"- {run.model}: {_OUTCOME_LABELS[outcome]}")
-    lines.append(f"[Source video]({question.source})")
+    lines.extend(["", f"[Source video]({question.source})"])
     return "\n".join(lines)
 
 
