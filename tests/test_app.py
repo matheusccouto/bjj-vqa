@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from datetime import UTC, datetime
 from typing import TYPE_CHECKING
 
 from inspect_ai.log import (
@@ -17,7 +18,15 @@ from inspect_ai.log import (
 )
 from inspect_ai.scorer import Score
 
-from bjj_vqa.app import leaderboard_rows, load_runs
+from bjj_vqa.app import (
+    EvalRun,
+    SampleResult,
+    filter_questions,
+    leaderboard_rows,
+    load_runs,
+    reveal_markdown,
+)
+from bjj_vqa.schema import SampleRecord
 
 if TYPE_CHECKING:
     from pathlib import Path
@@ -144,3 +153,40 @@ def test_load_runs_ignores_ablations_failed_and_corrupt_logs(tmp_path: Path) -> 
     assert leaderboard_rows(load_runs(tmp_path)) == [
         ["vendor/model-a", "100.0%", "1"],
     ]
+
+
+def test_questions_filter_and_reveal_model_outcomes() -> None:
+    """Quiz helpers filter questions and reveal answer plus model outcomes."""
+    question = SampleRecord(
+        id="q1",
+        image="images/q1.jpg",
+        question="Why does this grip matter?",
+        choices=["a", "b", "c", "d"],
+        answer="B",
+        experience_level="beginner",
+        category="gi",
+        subject="guard",
+        source="https://example.com/video",
+        timestamp=10,
+    )
+    run = EvalRun(
+        model="vendor/model-a",
+        created=datetime(2026, 2, 1, tzinfo=UTC),
+        overall_accuracy=0.0,
+        samples=(
+            SampleResult(
+                id="q1",
+                outcome="no_response",
+                experience_level="beginner",
+                category="gi",
+                subject="guard",
+            ),
+        ),
+    )
+
+    assert filter_questions((question,), subject="guard") == (question,)
+    assert filter_questions((question,), subject="passing") == ()
+    reveal = reveal_markdown(question, "A", [run])
+    assert "Wrong." in reveal
+    assert "Answer: **B**" in reveal
+    assert "vendor/model-a: no response" in reveal

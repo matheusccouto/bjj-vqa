@@ -50,13 +50,13 @@ uv run inspect eval src/bjj_vqa/task.py@bjj_vqa_no_images --model hf-inference-p
 
 Any provider supported by [inspect-ai](https://inspect.aisi.org.uk/providers.html) works (including `openrouter/<model>`).
 
-## Leaderboard app
+## App
 
 ```bash
 uv run python -m bjj_vqa.app
 ```
 
-Reads `bjj_vqa` `.eval` logs from `logs/` (override with `BJJ_VQA_LOGS_DIR`) and lets you filter by `experience_level`, `category`, and `subject`.
+Two tabs. Leaderboard reads `bjj_vqa` `.eval` logs from `logs/` (override with `BJJ_VQA_LOGS_DIR`) and filters by `experience_level`, `category`, and `subject`. Questions is a human quiz over the dataset: answer a question to reveal the correct choice and each model's outcome on it.
 
 ## Question quality backpressure
 
