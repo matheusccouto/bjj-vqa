@@ -206,7 +206,7 @@
       "residual_mismatches": [
         "Mannequin heads larger/rounder than source; shin-frame mass slightly bulkier and higher across blue chest, position and occlusion correct.",
         "Framing looser than source.",
-        "Incorrect variant unintended differences: blue far arm more visible (sleeve diagonal behind blue head/shin) and small red belt tail on ground absent; a retry aimed at fixing this was worse and was discarded."
+        "Incorrect variant regenerated 2026-12-26 after an anatomy audit found three red hands in the first version; current version has exactly two red hands (raised index-finger hand and palm-down hand on the mat, verified at full size and zoom). Remaining unintended difference: blue far arm more visible (sleeve diagonal behind blue head/shin) and small red belt tail on ground absent."
       ]
     },
     {

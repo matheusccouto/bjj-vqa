@@ -111,7 +111,11 @@ this change.
   in `af300f3d-mnq` deserve a human look before production use.
 - Group B incorrect variants are single-feature edits, but two carry minor
   unintended tells: a more visible blue far arm in `ad65d097-choice` B, and the
-  lowered leg occluding part of the blue knee in `858c7bc9-choice` A.
+  lowered leg occluding part of the blue knee in `858c7bc9-choice` A. An anatomy
+  audit of all five incorrect variants (2026-12-26) found the first
+  `ad65d097-choice` B render anatomically wrong (three red hands); it was
+  regenerated and verified at full size and zoom with exactly two red hands.
+  The other four incorrect poses are anatomically possible as rendered.
 - No calibrated semantic or anti-gaming eval has judged these records; the
   shadow review only checked that the text stands alone. Binary image choice is
   also guessable at 50%, so pilot scores need that baseline in mind.
