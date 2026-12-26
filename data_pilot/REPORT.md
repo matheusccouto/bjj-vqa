@@ -38,7 +38,7 @@ Each Group B item pairs a source-verified correct mannequin pose with a single-f
 
 | Pilot ID | Source Frame | Template | Answer | Single-Feature Mechanical Contrast |
 | --- | --- | --- | --- | --- |
-| `pilot-b01` | `data/images/7f6ea6ef.jpg` (`zlKUG8Afb6A`, t=391s) | gi | A | Red right hand framing on Blue near shoulder (A) vs. Red right arm resting flat on mat beside head (B). *(Pass-2 color-ownership fix applied to Blue hand and two Blue feet.)* |
+| `pilot-b01` | `data/images/7f6ea6ef.jpg` (`zlKUG8Afb6A`, t=391s) | gi | A | Red right hand framing on Blue near shoulder (A) vs. Red right arm resting flat palm-up on mat overhead beside head (B). *(Pass-2 color-ownership fix on A; anatomical right-hand fix on B.)* |
 | `pilot-b02` | `data/images/72023c65.jpg` (`fwDHb2y6Xqw`, t=227s) | no-gi | B | Red wide squared standing base (B) vs. Red narrow feet-together stance (A). |
 | `pilot-b03` | `data/images/f1a1a126.jpg` (`cYXPvpmAmdk`, t=55s) | no-gi | A | Red bent upper knee-shield wedge across Blue torso (A) vs. Red upper leg dropped flat onto mat (B). |
 | `pilot-b04` | `data/images/0420c8d3.jpg` (`jH06hsViwI4`, t=65s) | gi | B | Red right hand gripping Blue near wrist/forearm (B) vs. Red right hand resting passively on mat to the left (A). |

@@ -67,7 +67,7 @@
         "template": "gi",
         "correct_choice": "A",
         "overlay": "overlays/pilot-b01-a.png",
-        "single_feature_contrast": "Red right hand framing on Blue near shoulder (A) vs. Red right arm resting flat on mat beside head (B). Color-ownership fix applied to Blue hand and two Blue feet on pass 2."
+        "single_feature_contrast": "Red right hand framing on Blue near shoulder (A) vs. Red right arm resting flat palm-up on mat overhead beside head (B). Pass-2 color-ownership fix applied to Blue hand and two Blue feet on (A); anatomical right-hand handedness fix applied to (B)."
       },
       {
         "id": "pilot-b02",
