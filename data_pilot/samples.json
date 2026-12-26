@@ -1,0 +1,232 @@
+[
+  {
+    "id": "bb6f9f80-mnq",
+    "image": "images/bb6f9f80-mnq.jpg",
+    "question": "What is the main purpose of the bottom player's lower hand in this position?",
+    "choices": [
+      "Block the passer's grip from returning to the bottom leg.",
+      "Secure a cross-sleeve grip to prepare a scissor sweep.",
+      "Pull the passer's posted arm inside to clear the center line.",
+      "Anchor the passer's elbow so the collar frame gains leverage."
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=114s",
+    "timestamp": 114
+  },
+  {
+    "id": "0479f936-mnq",
+    "image": "images/0479f936-mnq.jpg",
+    "question": "What role does the standing player's stepped-up leg serve in the position shown?",
+    "choices": [
+      "It wedges between the knees to split the ankles apart",
+      "It stops the bottom player from hooking the leg to sweep",
+      "It shifts weight forward to flatten the bottom shoulders",
+      "It frees the far hip to step around the guard frame"
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "guard",
+    "types": [],
+    "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=84s",
+    "timestamp": 84
+  },
+  {
+    "id": "f9ea4e86-mnq",
+    "image": "images/f9ea4e86-mnq.jpg",
+    "question": "How does the bottom player use the upper leg shown in this frame?",
+    "choices": [
+      "It threads behind the passer's knee to lift the hips.",
+      "It wedges against the torso to redirect the pass.",
+      "It wraps over the shoulder to lock an omoplata angle.",
+      "It hooks around the hip to keep the passer square."
+    ],
+    "answer": "B",
+    "experience_level": "advanced",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=194s",
+    "timestamp": 194
+  },
+  {
+    "id": "7e35504c-mnq",
+    "image": "images/7e35504c-mnq.jpg",
+    "question": "In this position, the athlete on the left applies pressure with their upper body here to",
+    "choices": [
+      "lift the trapped thigh upward to elevate the opponent's hips",
+      "drive the head across the outside hip to cut a double-leg angle",
+      "drive downward shoulder weight into the thigh to break base",
+      "clamp the leg tightly to the ribs to pull the foot off the mat"
+    ],
+    "answer": "C",
+    "experience_level": "intermediate",
+    "category": "no_gi",
+    "subject": "takedowns",
+    "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=74s",
+    "timestamp": 74
+  },
+  {
+    "id": "6dfe9013-mnq",
+    "image": "images/6dfe9013-mnq.jpg",
+    "question": "What is the main mechanical purpose of the seated player's right-hand grip shown here?",
+    "choices": [
+      "It pins the near shoulder to block the opponent's inside elbow frame.",
+      "It pulls the opponent tight inside to collapse space along the neck.",
+      "It keeps framing distance and leaves slack for wrapping leverage.",
+      "It anchors the upper lapel to drive the opponent's head to the mat."
+    ],
+    "answer": "C",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=30s",
+    "timestamp": 30
+  },
+  {
+    "id": "pilot-b01",
+    "image": null,
+    "context": "Red is the bottom player in half guard trying to block Blue from settling chest-to-chest pressure and flattening Red's shoulders.",
+    "question": "Which configuration gives Red an effective upper-body frame to keep Blue's chest weight away?",
+    "choices": [
+      {
+        "id": "A",
+        "correct": true,
+        "image": "images/pilot-b01-a.jpg"
+      },
+      {
+        "id": "B",
+        "correct": false,
+        "image": "images/pilot-b01-b.jpg"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "escapes",
+    "types": [
+      "binary_image_choice"
+    ],
+    "source": "https://www.youtube.com/watch?v=zlKUG8Afb6A&t=391s",
+    "timestamp": 391
+  },
+  {
+    "id": "pilot-b02",
+    "image": null,
+    "context": "Red is the top player standing over Blue's open guard trying to maintain lateral balance and resist being off-balanced.",
+    "question": "Which configuration gives Red a stronger standing base against lateral off-balancing?",
+    "choices": [
+      {
+        "id": "A",
+        "correct": false,
+        "image": "images/pilot-b02-a.jpg"
+      },
+      {
+        "id": "B",
+        "correct": true,
+        "image": "images/pilot-b02-b.jpg"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "no_gi",
+    "subject": "takedowns",
+    "types": [
+      "binary_image_choice"
+    ],
+    "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=227s",
+    "timestamp": 227
+  },
+  {
+    "id": "pilot-b03",
+    "image": null,
+    "context": "Red is the bottom player in open guard trying to manage torso space and stop Blue's upper body from collapsing onto Red's chest.",
+    "question": "Which configuration gives Red an effective leg wedge to manage space against Blue's torso?",
+    "choices": [
+      {
+        "id": "A",
+        "correct": true,
+        "image": "images/pilot-b03-a.jpg"
+      },
+      {
+        "id": "B",
+        "correct": false,
+        "image": "images/pilot-b03-b.jpg"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "no_gi",
+    "subject": "guard",
+    "types": [
+      "binary_image_choice"
+    ],
+    "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=55s",
+    "timestamp": 55
+  },
+  {
+    "id": "pilot-b04",
+    "image": null,
+    "context": "Red is the top player controlling Blue from side control, trying to pin Blue's near arm and limit Blue's upper-body defense.",
+    "question": "Which configuration gives Red direct grip control over Blue's near arm?",
+    "choices": [
+      {
+        "id": "A",
+        "correct": false,
+        "image": "images/pilot-b04-a.jpg"
+      },
+      {
+        "id": "B",
+        "correct": true,
+        "image": "images/pilot-b04-b.jpg"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "binary_image_choice"
+    ],
+    "source": "https://www.youtube.com/watch?v=jH06hsViwI4&t=65s",
+    "timestamp": 65
+  },
+  {
+    "id": "pilot-b05",
+    "image": null,
+    "context": "Red is the top player controlling Blue's supine guard, trying to isolate Blue's extended left arm.",
+    "question": "Which configuration gives Red direct wrist control to isolate Blue's extended left arm?",
+    "choices": [
+      {
+        "id": "A",
+        "correct": true,
+        "image": "images/pilot-b05-a.jpg"
+      },
+      {
+        "id": "B",
+        "correct": false,
+        "image": "images/pilot-b05-b.jpg"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "binary_image_choice"
+    ],
+    "source": "https://www.youtube.com/watch?v=b4Khpj4Hxg0&t=90s",
+    "timestamp": 90
+  }
+]
