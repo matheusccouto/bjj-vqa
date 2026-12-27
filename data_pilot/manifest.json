@@ -269,6 +269,7 @@
     "evals/semantic_quality.py and src/bjj_vqa/quality.py do not exist in this checkout; no calibrated semantic_issues() check was run or claimed. Group B standalone context was checked by a fresh text-only shadow review (all five PASS).",
     "evals/test_questions.py JevEval requires HF/OpenRouter auth; no HF token or OPENROUTER_API_KEY was present, so it was not run.",
     "yt-dlp is not installed; Group B concepts use existing extracted CC frames from data/images/ as source frames, with new mechanical features different from each frame's original question. Original frames were not copied into data_pilot/.",
-    "Consolidation 2026-12-27 after comparative review of PR #80 and PR #81: Group A af300f3d-mnq replaced by 6dfe9013-mnq (stem survives color conversion) and 0479f936-mnq replaced by 8275ffce-mnq (target fully visible). Group B, context renderer, manifest and overlays kept from PR #80. Paired image/no-image ablations not yet run."
+    "Consolidation 2026-12-27 after comparative review of PR #80 and PR #81: Group A af300f3d-mnq replaced by 6dfe9013-mnq (stem survives color conversion) and 0479f936-mnq replaced by 8275ffce-mnq (target fully visible). Group B, context renderer, manifest and overlays kept from PR #80. Paired image/no-image ablations not yet run.",
+    "Paired ablation 2026-12-27, DeepSeek V4.1 Flash 1214 via OpenRouter, 3 epochs: with images 19/30 (Group A 4/15, Group B 15/15), no images 11/30 (Group A 7/15, Group B 4/15). Original-photo control for Group A also 4/15. Detail in REPORT.md."
   ]
 }

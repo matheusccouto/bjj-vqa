@@ -40,7 +40,7 @@ YOLO pose count, and a blind manual skeleton trace rendered back over the image
 (magenta/cyan) before entering the pilot. Group B, the context renderer, and
 the manifest format were kept from this branch; PR #81 contributed the
 `6dfe9013` candidate and the source-diversity push (now 7 source videos).
-Paired image/no-image ablations have not been run yet.
+Paired image/no-image ablations were run 2026-12-27 (below).
 
 ### Group B — five new binary image-choice questions
 
@@ -142,6 +142,32 @@ this change.
 - Pilot records have not been through the create-questions backpressure gates
   (`evals/`), which currently target the production format only.
 
+## Paired ablation (2026-12-27)
+
+DeepSeek V4.1 Flash 1214 via OpenRouter, the model from the 88-question run,
+3 epochs per condition, `BJJ_VQA_DATA_DIR=data_pilot`, tasks `bjj_vqa` and
+`bjj_vqa_no_images`, max_tokens 8192.
+
+| Condition | All 10 | Group A (5) | Group B (5) |
+| --- | --- | --- | --- |
+| With images | 19/30 (63%) | 4/15 (27%) | 15/15 (100%) |
+| No images | 11/30 (37%) | 7/15 (47%) | 4/15 (27%) |
+
+Group B works as designed for this model: every pair answered correctly with
+images in all 3 epochs, near/below the 50% binary guess rate without. The
+context plus image choices carry the signal; the text alone does not leak it.
+
+Group A is the opposite: text priors beat the mannequin image (47% vs 27%).
+A control run on the five original photos scored the same 4/15, so the
+mannequin conversion is not the aggregate problem; these questions are hard
+for this model and its priors are strong. Per record, though, conversion
+moves answers: `8275ffce` went 3/3 on the photo and 3/3 text-only to 0/3 on
+the mannequin, while `c9a180c7` went 0/3 photo to 2/3 mannequin. `6dfe9013`
+is 0/3 in every condition, which flags either a debatable marked answer or a
+grip the model consistently misreads. One model and 3 epochs is a smoke
+signal, not a verdict; human review should look at `8275ffce-mnq` and
+`6dfe9013-mnq` first.
+
 ## How to review
 
 1. Open each pair in `data_pilot/images/` next to its source frame in
@@ -150,4 +176,4 @@ this change.
 2. For Group B, answer from `context` + question + the two images before reading
    `correct_choice` in `manifest.json`; flag any pair where the incorrect pose is
    not unambiguously worse for the stated goal.
-3. Run the paired image/no-image ablations before requesting human review for production use.
+3. Human review of the Group A records the ablation flags below, before any production use.
