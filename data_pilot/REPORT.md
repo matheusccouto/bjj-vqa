@@ -118,14 +118,20 @@ this change.
   mannequin-rerender skill now carries a skeleton-chain anatomy audit (count
   heads, arms, hands, legs, feet, sleeves, and pant legs per athlete; trace
   every visible segment from parent joint to hand or foot) plus pose-detection
-  backpressure (`scripts/pose_check.py`, RTMPose on CPU, skeleton overlay and
-  person count). Across the 15 pilot renders the detector finds two persons in
-  9, one in 5, and three in 1, so its count flags entanglement for a named
-  explanation rather than deciding alone; standing poses score 0.82-0.85 mean
-  keypoint confidence, entangled ground poses 0.29-0.68. The current B render
-  passes the chain audit at full size and zoom, with the detector finding only
-  the top athlete. The other four incorrect poses are anatomically possible as
-  rendered.
+  backpressure (`scripts/pose_check.py`, skeleton overlay and person count).
+  Pose models benchmarked on the 15 pilot renders by exact two-person count:
+  YOLO11m-pose ONNX on CPU 12/15 (13/15 at conf 0.10), RTMPose Body
+  performance 10/15, RTMPose balanced and Wholebody/DWPose 9/15, MediaPipe
+  PoseLandmarker heavy 7/15; no free hosted endpoint was callable without an
+  account token, and Sapiens needs a person detector plus GPU-class compute.
+  The script therefore runs YOLO11m-pose (AGPL-3.0 weights, fine for this
+  non-commercial project), which finds both athletes in the current
+  `ad65d097-choice` pair and misses the bottom athlete only in `0479f936-mnq`,
+  `e3b867a7-choice` A, and `f9ea4e86-mnq`. Its count flags entanglement for a
+  named explanation rather than deciding alone, since skeleton lines still
+  cross between athletes in entangled ground poses. The current B render
+  passes the chain audit at full size and zoom. The other four incorrect poses
+  are anatomically possible as rendered.
 - No calibrated semantic or anti-gaming eval has judged these records; the
   shadow review only checked that the text stands alone. Binary image choice is
   also guessable at 50%, so pilot scores need that baseline in mind.
