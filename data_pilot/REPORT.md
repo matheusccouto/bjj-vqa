@@ -168,6 +168,22 @@ grip the model consistently misreads. One model and 3 epochs is a smoke
 signal, not a verdict; human review should look at `8275ffce-mnq` and
 `6dfe9013-mnq` first.
 
+## Design direction (2026-12-27, Matheus)
+
+The benchmark goal is genuine BJJ understanding including vision: reading a
+position, its mechanics, what is right and wrong in it. Text-option questions
+leak through language priors, as the ablation shows. The unit going forward
+is the minimal pair: two near-identical images differing in one mechanically
+meaningful detail, same question, resolvable only by looking. Scoring uses
+double-hit: each pair runs twice with image sides swapped, credit only when
+both are correct, which puts guessing at 25% and zeroes side bias. Four-image
+items and inverted-question consistency were rejected as too costly to author
+well. Limb-ownership questions were rejected as generic perception, measured
+implicitly by the other item types. Every item must pass the no-image
+ablation near chance. Inspiration: Winoground and MMVP (minimal pairs),
+BLINK (items a text description cannot solve), MMBench CircularEval (option
+rotation), MMMU (expert-authored items).
+
 ## How to review
 
 1. Open each pair in `data_pilot/images/` next to its source frame in
