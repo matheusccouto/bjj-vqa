@@ -138,5 +138,145 @@
     ],
     "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=124s",
     "timestamp": 124
+  },
+  {
+    "id": "3bd9b6f4-pair",
+    "image": null,
+    "context": "You are the red athlete seated on the mat with the blue athlete crouching over you from behind, pressuring into your back. Your goal is to stay upright and keep your base so the blue athlete cannot flatten you backward.",
+    "question": "Which visible configuration better keeps you upright with a stable base against that backward pressure?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/3bd9b6f4-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/3bd9b6f4-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=50s",
+    "timestamp": 50
+  },
+  {
+    "id": "9fbb4473-pair",
+    "image": null,
+    "context": "You are the red athlete on the bottom with the blue athlete on top, chest to chest, driving weight down through you. Your goal is to create space between your chest and the blue athlete so you can breathe and start escaping.",
+    "question": "Which visible configuration better creates that space against the blue athlete's pressure?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/9fbb4473-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/9fbb4473-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=zlKUG8Afb6A&t=179s",
+    "timestamp": 179
+  },
+  {
+    "id": "8f1c7fb5-pair",
+    "image": null,
+    "context": "You are the red athlete on top, lying across the blue athlete's torso after passing the legs. Your goal is to keep heavy pressure through your upper body so the blue athlete cannot turn in or recover guard.",
+    "question": "Which visible configuration keeps the heavier upper-body pressure on the blue athlete?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/8f1c7fb5-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/8f1c7fb5-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=378s",
+    "timestamp": 378
+  },
+  {
+    "id": "e13bce46-pair",
+    "image": null,
+    "context": "You are the red athlete on top in side control, chest across the blue athlete, who is flat on the back with knees bent. Your goal is to pin the blue athlete with your body weight so the hips cannot move or turn.",
+    "question": "Which visible configuration pins the blue athlete more heavily?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/e13bce46-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/e13bce46-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "controls",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=65s",
+    "timestamp": 65
+  },
+  {
+    "id": "94a8e5d7-pair",
+    "image": null,
+    "context": "You are the red athlete on the bottom in guard, holding the blue athlete's near arm while the blue athlete leans over you. Your goal is to keep that arm controlled and your own arm strong against the blue athlete pulling free.",
+    "question": "Which visible configuration keeps your arm stronger and the blue athlete's arm better controlled?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/94a8e5d7-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/94a8e5d7-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "no_gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=46s",
+    "timestamp": 46
   }
 ]

@@ -16,5 +16,10 @@ BJJ_VQA_DATA_DIR=$PWD/data_pairs uv run inspect eval \
 ```
 
 Every new pair must pass the no-image ablation near chance before it counts
-as a benchmark item. The five seed pairs come from the mannequin pilot
-Group B; provenance and residuals live in `data_pilot/manifest.json`.
+as a benchmark item. The five seed pairs come from the mannequin pilot Group B; provenance and
+residuals live in `data_pilot/manifest.json`. Five more pairs were authored
+2026-12-27; see `NEW_PAIRS.md`.
+
+Gate check 2026-12-27, DeepSeek V4.1 Flash 1214, 10 pairs: with images
+accuracy 0.85, double_hit 0.80; no images accuracy 0.55, double_hit 0.30,
+near the 25% guessing floor.
