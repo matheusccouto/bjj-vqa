@@ -2,7 +2,7 @@
 
 Draft pilot only. Nothing here is a production record: `data/samples.json` and the
 existing 88 questions are untouched. The pilot lives in `data_pilot/` with
-`samples.json` (10 records), `sources.json` (5 attributed CC source videos),
+`samples.json` (10 records), `sources.json` (7 attributed CC source videos),
 `images/` (15 mannequin renders), `overlays/` (10 render-over-source blends), and
 `manifest.json` (per-record provenance, inventories, and residual mismatches).
 
@@ -17,26 +17,30 @@ is blue; gi template for gi frames, no-gi template for the no-gi frame.
 
 | Pilot id | Source frame | Template | Hero (red) |
 | --- | --- | --- | --- |
-| `af300f3d-mnq` | `af300f3d` (takedowns) | gi | White-gi player pushing up under the attacker's chin |
+| `6dfe9013-mnq` | `6dfe9013` (submissions) | gi | Seated player with right-hand collar grip |
 | `bb6f9f80-mnq` | `bb6f9f80` (guard) | gi | Blue-gi bottom player pinning the passer's wrist |
-| `0479f936-mnq` | `0479f936` (guard) | gi | Standing player in closed guard |
+| `8275ffce-mnq` | `8275ffce` (passing) | gi | Standing top player, right arm wedged against near leg |
 | `f9ea4e86-mnq` | `f9ea4e86` (guard) | gi | Blue-gi bottom player, upper leg wedged on torso |
 | `c9a180c7-mnq` | `c9a180c7` (takedowns) | no-gi | Right athlete with collar tie and wrist control |
 
-Candidate selection: the four named candidates were all kept after checking each
-record against its frame; the marked answer matches the visible contact in each
-case (rationale per record in `manifest.json`). No candidate was replaced. The
-fifth, no-gi record `c9a180c7` was selected from the 15 `no_gi` records after
-inspecting frames: it is standing, every limb is visible and unoccluded, and its
-source video differs from the other four. One ownership correction came from the
+Candidate selection: the fifth, no-gi record `c9a180c7` was selected from the
+15 `no_gi` records after inspecting frames: standing, every limb visible, source
+video distinct from the other four. One ownership correction came from the
 render worker on `f9ea4e86`: by sleeve evidence the low gripping hand belongs to
 the top player and the collar fist to the bottom player; the render follows that.
 
-Known weak point: in `0479f936` the stepped-up leg the question asks about is
-largely occluded in the source frame and essentially hidden behind the bottom
-player's legs in the render. It was kept because it was a named candidate and the
-occlusion exists in the original too, but a reviewer may reasonably drop or
-replace this record before any production use.
+Consolidation (2026-12-27), after a comparative review of this pilot against an
+independent Gemini pilot (PR #81): `af300f3d-mnq` was replaced by `6dfe9013-mnq`
+because its stem named the white-gi player, unidentifiable after red/blue
+conversion, and its palm contact differed from the taught chin contact;
+`0479f936-mnq` was replaced by `8275ffce-mnq` because the stepped-up leg its
+question asks about was effectively hidden. Both replacements identify the hero
+by position, keep the tested feature fully visible, and passed the chain audit,
+YOLO pose count, and a blind manual skeleton trace rendered back over the image
+(magenta/cyan) before entering the pilot. Group B, the context renderer, and
+the manifest format were kept from this branch; PR #81 contributed the
+`6dfe9013` candidate and the source-diversity push (now 7 source videos).
+Paired image/no-image ablations have not been run yet.
 
 ### Group B — five new binary image-choice questions
 
@@ -94,7 +98,7 @@ uv run ruff check                              # all checks passed
 uv run ty check                                # all checks passed
 uv run pytest                                  # 22 passed
 uv run bjj-vqa validate                        # OK: 88 records, 17 sources
-uv run bjj-vqa validate --data-dir data_pilot  # OK: 10 records, 5 sources
+uv run bjj-vqa validate --data-dir data_pilot  # OK: 10 records, 7 sources
 ```
 
 `pytest` was run with the VM proxy environment variables (`http_proxy`,
@@ -107,8 +111,8 @@ this change.
 - Render fidelity varies: heads run large, framing is often looser than the
   source, and some secondary grips read weakly (per-record list in
   `manifest.json`). The mechanically tested feature is visible in every kept
-  image, but `0479f936-mnq` (occluded stepped-up leg) and the side-of-head palm
-  in `af300f3d-mnq` deserve a human look before production use.
+  image. The two records that deserved a human look, `0479f936-mnq` and
+  `af300f3d-mnq`, were replaced in the 2026-12-27 consolidation above.
 - Group B incorrect variants are single-feature edits, but two carry minor
   unintended tells: a more visible blue far arm in `ad65d097-choice` B, and the
   lowered leg occluding part of the blue knee in `858c7bc9-choice` A. An anatomy
@@ -126,8 +130,8 @@ this change.
   account token, and Sapiens needs a person detector plus GPU-class compute.
   The script therefore runs YOLO11m-pose (AGPL-3.0 weights, fine for this
   non-commercial project), which finds both athletes in the current
-  `ad65d097-choice` pair and misses the bottom athlete only in `0479f936-mnq`,
-  `e3b867a7-choice` A, and `f9ea4e86-mnq`. Its count flags entanglement for a
+  `ad65d097-choice` pair and missed the bottom athlete only in the since-replaced
+  `0479f936-mnq`, `e3b867a7-choice` A, and `f9ea4e86-mnq`. Its count flags entanglement for a
   named explanation rather than deciding alone, since skeleton lines still
   cross between athletes in entangled ground poses. The current B render
   passes the chain audit at full size and zoom. The other four incorrect poses
@@ -146,4 +150,4 @@ this change.
 2. For Group B, answer from `context` + question + the two images before reading
    `correct_choice` in `manifest.json`; flag any pair where the incorrect pose is
    not unambiguously worse for the stated goal.
-3. Decide on `0479f936-mnq`: keep, replace with another gi candidate, or drop.
+3. Run the paired image/no-image ablations before requesting human review for production use.

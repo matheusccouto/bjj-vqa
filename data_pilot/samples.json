@@ -1,20 +1,23 @@
 [
   {
-    "id": "af300f3d-mnq",
-    "image": "images/af300f3d-mnq.webp",
-    "question": "In this close-range exchange, what is the primary tactical purpose of the upper-body contact shown by the white-gi player?",
+    "id": "6dfe9013-mnq",
+    "image": "images/6dfe9013-mnq.webp",
+    "question": "What is the main mechanical purpose of the seated player's right-hand grip shown here?",
     "choices": [
-      "Looping the forearm under the neck to secure a tight front headlock",
-      "Pushing up on the chin to tilt the head back and disrupt the lift",
-      "Pressing the palm down on the crown to keep the attacker's head low",
-      "Clamping across the triceps to steer the attacker past the near hip"
+      "It pins the near shoulder to block the opponent's inside elbow frame.",
+      "It pulls the opponent tight inside to collapse space along the neck.",
+      "It keeps framing distance and leaves slack for wrapping leverage.",
+      "It anchors the upper lapel to drive the opponent's head to the mat."
     ],
-    "answer": "B",
+    "answer": "C",
     "experience_level": "intermediate",
-    "category": "both",
-    "subject": "takedowns",
-    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=368s",
-    "timestamp": 368
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=30s",
+    "timestamp": 30
   },
   {
     "id": "bb6f9f80-mnq",
@@ -37,22 +40,24 @@
     "timestamp": 114
   },
   {
-    "id": "0479f936-mnq",
-    "image": "images/0479f936-mnq.webp",
-    "question": "What role does the standing player's stepped-up leg serve in the position shown?",
+    "id": "8275ffce-mnq",
+    "image": "images/8275ffce-mnq.webp",
+    "question": "What mechanical role does the top athlete's right-arm placement serve in this frame?",
     "choices": [
-      "It wedges between the knees to split the ankles apart",
-      "It stops the bottom player from hooking the leg to sweep",
-      "It shifts weight forward to flatten the bottom shoulders",
-      "It frees the far hip to step around the guard frame"
+      "It collapses the opponent's far knee across the belly to establish a cross-face before settling.",
+      "It wedges against the opponent's near leg to block their foot from hooking the lead thigh.",
+      "It drives weight through the opponent's sternum to pin both shoulders flat during a stack.",
+      "It frames inside the opponent's hip pocket to clear space for a knee-slice entry to mount."
     ],
     "answer": "B",
-    "experience_level": "beginner",
+    "experience_level": "intermediate",
     "category": "gi",
-    "subject": "guard",
-    "types": [],
-    "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=84s",
-    "timestamp": 84
+    "subject": "passing",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=88s",
+    "timestamp": 88
   },
   {
     "id": "f9ea4e86-mnq",

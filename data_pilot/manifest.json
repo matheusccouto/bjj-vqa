@@ -2,27 +2,23 @@
   "pilot": "BJJ-VQA mannequin pilot 001 (draft, not production)",
   "records": [
     {
-      "id": "af300f3d-mnq",
+      "id": "6dfe9013-mnq",
       "group": "A",
-      "source_record_id": "af300f3d",
-      "source_url": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=368s",
-      "source_timestamp_seconds": 368,
-      "source_frame": "data/images/af300f3d.jpg (not copied into pilot)",
+      "source_record_id": "6dfe9013",
+      "source_url": "https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=30s",
+      "source_timestamp_seconds": 30,
+      "source_frame": "data/images/6dfe9013.jpg (not copied into pilot)",
       "template": "template-gi.webp",
       "images": [
-        "images/af300f3d-mnq.webp"
+        "images/6dfe9013-mnq.webp"
       ],
-      "overlay": "overlays/af300f3d-mnq-overlay.png",
-      "hero": "White-gi player on the left facing camera (red)",
-      "opponent": "Blue-gi player on the right bent forward holding hero's lifted leg (blue)",
-      "limb_grip_inventory": "Red upright on one planted leg, other leg lifted thigh horizontal, knee bent, shin behind blue; arm across chest palm pushing under blue chin/face. Blue bent forward, head against red chest/shoulder, both hands clasped around red lifted leg, feet staggered.",
-      "source_rationale": "Palm visibly pushing up under the attacker's chin/face while his leg is captured matches marked answer B; distractors describe contacts not shown.",
+      "overlay": "overlays/6dfe9013-mnq-overlay.png",
+      "hero": "Seated player on the right with right-hand collar grip (red)",
+      "opponent": "Crouching player on the left facing the seated player (blue)",
+      "limb_grip_inventory": "Red seated, right arm extended gripping blue collar at the neck, left hand posted flat on the mat behind, one knee raised, other leg folded. Blue deep squat on both feet, head lowered, near arm reaching down gripping red raised leg at the ankle, far hand occluded behind near sleeve and red leg.",
+      "source_rationale": "Stem identifies the seated player by position and hand, which survives red/blue conversion; collar grip with slack matches marked answer C. Replaces af300f3d-mnq, whose stem named the white-gi player, unidentifiable after conversion (consolidation review, 2026-12-27).",
       "residual_mismatches": [
-        "Red palm cups side of blue head/jaw rather than palm-up under the chin; contact and pushing direction preserved.",
-        "Blue head pressed slightly higher into red face/shoulder.",
-        "Both blue hands clasped under red knee instead of one atop thigh.",
-        "Red shin/pant leg visible in front between blue legs; source mostly hidden, only foot peeks (render also shows peeking foot).",
-        "Framing looser than source (4:3 render)."
+        "Framing looser than source; blue far hand occluded in both source and render. Anatomy audit 2026-12-27: chain audit, YOLO pose count 2, blind manual trace rendered magenta/cyan all pass."
       ]
     },
     {
@@ -49,26 +45,23 @@
       ]
     },
     {
-      "id": "0479f936-mnq",
+      "id": "8275ffce-mnq",
       "group": "A",
-      "source_record_id": "0479f936",
-      "source_url": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=84s",
-      "source_timestamp_seconds": 84,
-      "source_frame": "data/images/0479f936.jpg (not copied into pilot)",
+      "source_record_id": "8275ffce",
+      "source_url": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=88s",
+      "source_timestamp_seconds": 88,
+      "source_frame": "data/images/8275ffce.jpg (not copied into pilot)",
       "template": "template-gi.webp",
       "images": [
-        "images/0479f936-mnq.webp"
+        "images/8275ffce-mnq.webp"
       ],
-      "overlay": "overlays/0479f936-mnq-overlay.png",
-      "hero": "Standing player in the center (red)",
-      "opponent": "Bottom player on her back at lower left, legs wrapped high around hero (blue)",
-      "limb_grip_inventory": "Red standing center leaning slightly forward, head turned down-left, both arms down hands together gripping blue sleeve/wrist at center, one foot planted lower right, other leg stepped up bent partly hidden behind blue legs. Blue on back, head on ground left, one hand open raised, other near red grips, both legs raised wrapped around red waist/torso, ankles crossed feet together top right.",
-      "source_rationale": "Standing player in closed guard with staggered/stepped leg base matches marked answer B (stops bottom player hooking the leg to sweep); kept as a named candidate but target leg occlusion is a residual risk in source and render.",
+      "overlay": "overlays/8275ffce-mnq-overlay.png",
+      "hero": "Standing top player bent forward over the bottom player (red)",
+      "opponent": "Bottom player on his back with both knees raised (blue)",
+      "limb_grip_inventory": "Red standing bent at the waist, right arm reaching straight down between blue raised legs, hand wedged against blue near leg, left hand gripping blue raised knee, one foot planted wide, far ankle occluded by blue raised pant leg. Blue supine, both knees bent and raised, both hands raised open near his knees.",
+      "source_rationale": "Stem identifies the top athlete by position; the right arm wedged against the near leg is fully visible and matches marked answer B. Replaces 0479f936-mnq, whose stepped-up target leg was effectively hidden (consolidation review, 2026-12-27).",
       "residual_mismatches": [
-        "Stepped-up red leg essentially fully hidden behind blue legs; only planted leg reads clearly. The leg is also largely occluded in the source frame, so the question target is weak in both versions; flagged for reviewer decision.",
-        "Red head larger, bowed further, shifted right/down; blue head elongated, lower-left of source.",
-        "Blue hips lifted, torso reads more curled than flat on back; blue ankles parallel not crossed.",
-        "Red far arm/hand partly occluded; grip slightly higher on blue forearm; framing looser at sides."
+        "Red far ankle occluded by blue raised leg, as in source. Anatomy audit 2026-12-27: chain audit, YOLO pose count 2, blind manual trace rendered magenta/cyan all pass."
       ]
     },
     {
@@ -275,6 +268,7 @@
     "Overlays are ffmpeg alpha blends of the render (Group B: correct choice) over the source frame with hand-estimated figure bounding boxes, viewed by the generating worker.",
     "evals/semantic_quality.py and src/bjj_vqa/quality.py do not exist in this checkout; no calibrated semantic_issues() check was run or claimed. Group B standalone context was checked by a fresh text-only shadow review (all five PASS).",
     "evals/test_questions.py JevEval requires HF/OpenRouter auth; no HF token or OPENROUTER_API_KEY was present, so it was not run.",
-    "yt-dlp is not installed; Group B concepts use existing extracted CC frames from data/images/ as source frames, with new mechanical features different from each frame's original question. Original frames were not copied into data_pilot/."
+    "yt-dlp is not installed; Group B concepts use existing extracted CC frames from data/images/ as source frames, with new mechanical features different from each frame's original question. Original frames were not copied into data_pilot/.",
+    "Consolidation 2026-12-27 after comparative review of PR #80 and PR #81: Group A af300f3d-mnq replaced by 6dfe9013-mnq (stem survives color conversion) and 0479f936-mnq replaced by 8275ffce-mnq (target fully visible). Group B, context renderer, manifest and overlays kept from PR #80. Paired image/no-image ablations not yet run."
   ]
 }
