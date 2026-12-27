@@ -51,6 +51,12 @@ Run pose detection as backpressure on the audit: `uv run scripts/pose_check.py <
 View the skeleton overlay beside the render and trace each detected chain against the visible segments.
 A person count other than two, a skeleton line that leaves the segment it should follow, or a wrist or ankle keypoint landing away from its hand or foot sends the render back to step 5, unless the entanglement or occlusion hiding that athlete from the detector is named and the chain audit passes without the detector.
 Entangled ground poses can hide an athlete from the detector, and a clean count can still hide a wrong limb, so the detector flags and the chain audit decides.
+Trace the skeleton by hand as a second, independent audit: overlay the coordinate grid with `uv run scripts/trace_grid.py <render>` and have a fresh agent, blind to the expected pose, inventory the visible parts and report joint coordinates per athlete in 0-1000 grid units, naming the occluder for every null joint.
+Render that trace back over the render with `uv run scripts/trace_render.py <render> <trace.json>`, magenta on the red athlete and cyan on the blue athlete, and view the overlay.
+The trace passes when every line lies on the limb it claims, every dot lands on its joint, and every red or blue mass, sleeve, pant leg, hand, and foot is covered by exactly one chain.
+A disconnected dot, a line crossing empty space or the wrong athlete, a head dot on a knee, or a colored mass no chain covers sends the render back to step 5.
+The rendered overlay is the check, since a trace reported as text alone can rationalize an impossible part as occlusion; in a blind test on three rejected renders and three good ones, text traces caught one bad render, while the rendered trace exposed the rationalization in another.
+Hosted pose endpoints add nothing here: the Sapiens2 Space merges both athletes into one instance on entangled renders, so its skeleton crosses between bodies.
 Check the style separately: featureless mannequins in solid red and blue, white cyclorama, smooth ground plane, tight framing.
 
 Done when every inventory item is marked as matching or as a named mismatch, and every visible body part is accounted for in exactly one athlete's skeleton chain.
