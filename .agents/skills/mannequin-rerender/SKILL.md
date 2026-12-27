@@ -47,6 +47,10 @@ Trace every visible segment from its parent joint to its end: shoulder to elbow 
 A segment passes when it connects to its parent joint, bends at each joint in the direction that joint bends, and ends in the hand or foot it leads to.
 An occluded segment passes when the shape occluding it is named and the segment re-emerges on the side and in the direction the chain predicts.
 Every visible segment, sleeve, pant leg, hand, and foot belongs to exactly one chain, so an unaccounted, duplicated, disconnected, or backward-bending part is a mismatch that sends the render back to step 5.
+Run pose detection as backpressure on the audit: `uv run scripts/pose_check.py <render>` draws the detected skeleton over the render and reports the person count and keypoint scores.
+View the skeleton overlay beside the render and trace each detected chain against the visible segments.
+A person count other than two, a skeleton line that leaves the segment it should follow, or a wrist or ankle keypoint landing away from its hand or foot sends the render back to step 5, unless the entanglement or occlusion hiding that athlete from the detector is named and the chain audit passes without the detector.
+Entangled ground poses can hide an athlete from the detector, and a clean count can still hide a wrong limb, so the detector flags and the chain audit decides.
 Check the style separately: featureless mannequins in solid red and blue, white cyclorama, smooth ground plane, tight framing.
 
 Done when every inventory item is marked as matching or as a named mismatch, and every visible body part is accounted for in exactly one athlete's skeleton chain.

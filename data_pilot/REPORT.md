@@ -52,7 +52,7 @@ different mechanical feature than that frame's original question.
 | --- | --- | --- | --- |
 | `c2304c11-choice` | Staggered stance base | A | Feet squared side by side at the same depth |
 | `7e35504c-choice` | Hands clasped around captured leg | B | Hands unclasped; one hand hangs at the hero's side |
-| `ad65d097-choice` | Collar grip holding posture down | A | Gripping hand released, palm-down on the mat beside the body |
+| `ad65d097-choice` | Collar grip holding posture down | A | Gripping hand released, palm-down on the mat beside the hip |
 | `858c7bc9-choice` | Shin across abdomen as distance frame | B | Top leg lowered flat on the mat |
 | `e3b867a7-choice` | Both legs hooked over the back | A | One raised leg lowered flat on the mat |
 
@@ -112,15 +112,20 @@ this change.
 - Group B incorrect variants are single-feature edits, but two carry minor
   unintended tells: a more visible blue far arm in `ad65d097-choice` B, and the
   lowered leg occluding part of the blue knee in `858c7bc9-choice` A. An anatomy
-  audit of all five incorrect variants (2026-12-26) found the first
-  `ad65d097-choice` B render anatomically wrong (three red hands) and the
-  second reading as three red arms (leftover sleeve mass). The
-  mannequin-rerender skill now carries a skeleton-chain anatomy audit: count
-  heads, arms, hands, legs, feet, sleeves, and pant legs per athlete, trace
-  every visible segment from parent joint to hand or foot, and send any
-  unaccounted, duplicated, disconnected, or backward-bending part back for
-  regeneration. The current B render passes that audit at full size and zoom.
-  The other four incorrect poses are anatomically possible as rendered.
+  audit of all five incorrect variants (2026-12-26) rejected three successive
+  `ad65d097-choice` B renders: three red hands, a leftover sleeve mass reading
+  as a third red arm, and a palm-down hand emerging behind the red head. The
+  mannequin-rerender skill now carries a skeleton-chain anatomy audit (count
+  heads, arms, hands, legs, feet, sleeves, and pant legs per athlete; trace
+  every visible segment from parent joint to hand or foot) plus pose-detection
+  backpressure (`scripts/pose_check.py`, RTMPose on CPU, skeleton overlay and
+  person count). Across the 15 pilot renders the detector finds two persons in
+  9, one in 5, and three in 1, so its count flags entanglement for a named
+  explanation rather than deciding alone; standing poses score 0.82-0.85 mean
+  keypoint confidence, entangled ground poses 0.29-0.68. The current B render
+  passes the chain audit at full size and zoom, with the detector finding only
+  the top athlete. The other four incorrect poses are anatomically possible as
+  rendered.
 - No calibrated semantic or anti-gaming eval has judged these records; the
   shadow review only checked that the text stands alone. Binary image choice is
   also guessable at 50%, so pilot scores need that baseline in mind.
