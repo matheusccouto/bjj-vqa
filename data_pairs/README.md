@@ -1,0 +1,20 @@
+# Minimal pairs
+
+Seed dataset for the minimal-pair strategy decided 2026-12-27. Each record is
+two near-identical mannequin images differing in one mechanically meaningful
+detail, same question, resolvable only by looking. Scoring is double-hit:
+the pair runs twice with image sides swapped and counts only when both orders
+are answered correctly, so guessing scores 25% and side bias scores zero.
+
+Run:
+
+```bash
+BJJ_VQA_DATA_DIR=$PWD/data_pairs uv run inspect eval \
+  src/bjj_vqa/task.py@bjj_vqa_pairs --model <model>
+BJJ_VQA_DATA_DIR=$PWD/data_pairs uv run inspect eval \
+  src/bjj_vqa/task.py@bjj_vqa_pairs_no_images --model <model>
+```
+
+Every new pair must pass the no-image ablation near chance before it counts
+as a benchmark item. The five seed pairs come from the mannequin pilot
+Group B; provenance and residuals live in `data_pilot/manifest.json`.

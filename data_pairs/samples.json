@@ -1,0 +1,142 @@
+[
+  {
+    "id": "c2304c11-choice",
+    "image": null,
+    "context": "You are the red athlete in a standing grappling stance facing the blue athlete, who may drive into you or pull you forward. Your goal is to keep a stable base that resists pressure along the line between you.",
+    "question": "Which visible configuration gives you the more stable base against forward and backward pressure?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/c2304c11-choice-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/c2304c11-choice-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "both",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "mannequin_pilot"
+    ],
+    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=50s",
+    "timestamp": 50
+  },
+  {
+    "id": "7e35504c-choice",
+    "image": null,
+    "context": "You are the red athlete who has captured one of the blue athlete's legs while standing. Your goal is to keep that leg secured so the blue athlete cannot pull it free and stand on it again.",
+    "question": "Which visible configuration keeps the captured leg more securely controlled?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/7e35504c-choice-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/7e35504c-choice-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "no_gi",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "mannequin_pilot"
+    ],
+    "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=74s",
+    "timestamp": 74
+  },
+  {
+    "id": "ad65d097-choice",
+    "image": null,
+    "context": "You are the red athlete on the bottom, with your shin framed across the blue athlete's torso as the blue athlete kneels over you. Your goal is to keep the blue athlete's posture broken down toward you.",
+    "question": "Which visible configuration better keeps the blue athlete's posture broken down?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/ad65d097-choice-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/ad65d097-choice-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "mannequin_pilot"
+    ],
+    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=60s",
+    "timestamp": 60
+  },
+  {
+    "id": "858c7bc9-choice",
+    "image": null,
+    "context": "You are the red athlete on the bottom in guard, with the blue athlete kneeling inside your legs. Your goal is to keep the blue athlete's weight off your chest and maintain distance between your hips and the blue athlete's hips.",
+    "question": "Which visible configuration better maintains that distance and keeps the blue athlete's weight off you?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/858c7bc9-choice-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/858c7bc9-choice-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "no_gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "mannequin_pilot"
+    ],
+    "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=80s",
+    "timestamp": 80
+  },
+  {
+    "id": "e3b867a7-choice",
+    "image": null,
+    "context": "You are the red athlete on the bottom with both legs raised around the blue athlete, who is standing bent over you. Your goal is to keep the blue athlete's posture pulled down so the blue athlete cannot stand tall and free the legs.",
+    "question": "Which visible configuration better keeps the blue athlete's posture pulled down?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/e3b867a7-choice-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/e3b867a7-choice-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "mannequin_pilot"
+    ],
+    "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=124s",
+    "timestamp": 124
+  }
+]
