@@ -1,0 +1,94 @@
+---
+name: create-minimal-pairs
+description: Author a minimal-pair BJJ-VQA item for data_pairs, two near-identical mannequin images differing in one mechanically meaningful detail, audited for anatomy and gated by the no-image ablation. Use when adding pairs, expanding coverage, or checking whether a candidate pair counts as a benchmark item.
+---
+
+# Create a minimal pair
+
+A pair measures whether a model can look at a position and tell the mechanically right configuration from the wrong one.
+The two images differ in exactly one detail that changes the mechanics, the question is the same for both, and only looking resolves it.
+Scoring is double-hit: the pair runs in both side orders and counts only when both are right, so guessing scores 25% and side bias scores zero.
+
+## 1. Pick the concept
+
+Choose one mechanical detail with an unambiguous better side, such as a posted base hand, a forearm frame, head height for pressure, hip weight in a pin, or an elbow tucked to the ribs.
+The wrong side must be worse for a physical reason a coach would state in one sentence, not merely unusual or lower percentage.
+Reject concepts that need motion, that a text description resolves, or that ask whose limb is whose, since limb ownership is generic perception and stays out.
+Check coverage before authoring: spread pairs across subjects, levels, and gi versus no-gi, and alternate the correct side so A and B stay balanced.
+
+Done when the changed detail, the better side, and the one-sentence mechanical reason are written down before any image exists.
+
+## 2. Get an attributed source frame
+
+Reuse an attributed frame from `data/` when one shows the concept, or take a new frame from a Creative Commons instructional video following `.agents/skills/create-questions/SKILL.md` steps 1 and 3.
+Record the video URL, timestamp, title, creator, and license; the entry lands in `data_pairs/sources.json` in step 5.
+The source frame anchors the correct configuration, so it must show the detail clearly, unoccluded, at a readable angle.
+
+Done when the frame shows the correct detail and its attribution is complete.
+
+## 3. Render both sides
+
+Render the correct side from the source frame with `.agents/skills/mannequin-rerender/SKILL.md`, hero red and opponent blue.
+Produce the wrong side by editing the correct render so only the chosen detail changes, keeping framing, camera, occlusion, and every other limb fixed.
+Regenerate from the template plus source only when repeated edits fail to move the detail, and record the composition difference as a residual.
+Name the files `data_pairs/images/<id>-pair-a.webp` and `<id>-pair-b.webp`, with `<id>` an 8-char hex string.
+
+Done when the two renders differ only in the chosen detail, or every extra difference is named as a residual.
+
+## 4. Audit the anatomy
+
+Audit each render as a skeleton chain per athlete, counting sleeves and pant legs alongside body parts, exactly as the mannequin-rerender skill prescribes.
+Run `uv run .agents/skills/mannequin-rerender/scripts/pose_check.py <render>` as backpressure; entangled ground poses merge or split in the detector, so the chain audit decides and the detector only flags.
+Count the hands yourself on the final renders, since an extra hand has escaped automated checks before.
+Run the blind trace from the mannequin-rerender skill when the pose is entangled or a chain is ambiguous, and view the rendered overlay rather than trusting the trace as text.
+Compare the two sides against each other: any difference beyond the chosen detail is either fixed or written down as a residual.
+
+Done when every visible segment belongs to exactly one chain in both renders and residuals are named.
+
+## 5. Write the record
+
+Append one record to `data_pairs/samples.json` matching `SampleRecord` in `src/bjj_vqa/schema.py`:
+
+```json
+{
+  "id": "<id>-pair",
+  "image": null,
+  "context": "You are the red athlete ... your goal is ...",
+  "question": "Which visible configuration ...?",
+  "choices": [
+    {"id": "a", "correct": true, "image": "images/<id>-pair-a.webp"},
+    {"id": "b", "correct": false, "image": "images/<id>-pair-b.webp"}
+  ],
+  "answer": "A",
+  "experience_level": "beginner",
+  "category": "gi",
+  "subject": "guard",
+  "types": ["image_choice", "minimal_pair"],
+  "source": "https://www.youtube.com/watch?v=<video>&t=<seconds>s",
+  "timestamp": 0
+}
+```
+
+The context names the perspective and the goal, and the question asks which visible configuration serves that goal.
+Neither text names the changed detail, the technique, or anything that lets a reader answer without the images.
+Add the source to `data_pairs/sources.json` when it is not already there.
+Log the pair in `data_pairs/NEW_PAIRS.md`: concept, changed feature, why the wrong side is worse, audit outcome, and residuals.
+
+Done when the record, attribution, and log entry exist and the text alone gives nothing away.
+
+## 6. Run the gates
+
+```bash
+uv run bjj-vqa validate --data-dir data_pairs
+BJJ_VQA_DATA_DIR=$PWD/data_pairs uv run inspect eval \
+  src/bjj_vqa/task.py@bjj_vqa_pairs_no_images --model <model>
+BJJ_VQA_DATA_DIR=$PWD/data_pairs uv run inspect eval \
+  src/bjj_vqa/task.py@bjj_vqa_pairs --model <model>
+```
+
+`validate` enforces the pair invariants: exactly two distinct image choices, no main image, context present.
+The no-image ablation is the acceptance gate: double-hit stays near the 25% guessing floor, otherwise the text leaks and the pair gets rewritten or dropped.
+The with-image run shows the item is solvable by looking; a pair no model can solve while the anatomy audit passes is a finding about the model, and a pair a human cannot solve is a defect in the item.
+Record both numbers with the model name and date in `data_pairs/README.md`.
+
+Done when validation passes, the no-image double-hit sits near chance, and the numbers are recorded.

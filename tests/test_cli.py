@@ -46,6 +46,34 @@ def _clear_samples(data_dir: Path) -> None:
     (data_dir / "samples.json").write_text("[]", encoding="utf-8")
 
 
+def _pair_mutation(**updates: object) -> Callable[[Path], None]:
+    """Mutate the first sample into a minimal pair, then apply updates."""
+    pair = {
+        "image": None,
+        "context": "You are the red athlete.",
+        "choices": [
+            {"id": "a", "correct": True, "image": "images/00001.jpg"},
+            {"id": "b", "correct": False, "image": "images/00002.jpg"},
+        ],
+        "answer": "A",
+    }
+    pair.update(updates)
+    return lambda d: _mutate_first_sample(d, **pair)
+
+
+def _byte_identical_pair(data_dir: Path) -> None:
+    shutil.copyfile(
+        data_dir / "images" / "00001.jpg",
+        data_dir / "images" / "00003.jpg",
+    )
+    _pair_mutation(
+        choices=[
+            {"id": "a", "correct": True, "image": "images/00001.jpg"},
+            {"id": "b", "correct": False, "image": "images/00003.jpg"},
+        ],
+    )(data_dir)
+
+
 def test_validate_cli_passes_on_valid_dataset(tmp_path: Path) -> None:
     """`bjj-vqa validate` succeeds on valid data including youtu.be URLs."""
     data_dir = _copy_fixtures(tmp_path)
@@ -61,6 +89,7 @@ def test_validate_accepts_two_image_choices_without_main_image(
     _mutate_first_sample(
         data_dir,
         image=None,
+        context="You are the red athlete.",
         choices=[
             {"id": "a", "correct": False, "image": "images/00001.jpg"},
             {"id": "b", "correct": True, "image": "images/00002.jpg"},
@@ -103,6 +132,22 @@ def test_validate_accepts_two_image_choices_without_main_image(
         ),
         _duplicate_first_sample,
         _clear_samples,
+        _pair_mutation(
+            choices=[
+                {"id": "a", "correct": True, "image": "images/00001.jpg"},
+                {"id": "b", "correct": False, "image": "images/00002.jpg"},
+                {"id": "c", "correct": False, "image": "images/00001.jpg"},
+            ],
+        ),
+        _pair_mutation(
+            choices=[
+                {"id": "a", "correct": True, "image": "images/00001.jpg"},
+                {"id": "b", "correct": False, "image": "images/00001.jpg"},
+            ],
+        ),
+        _pair_mutation(image="images/00001.jpg"),
+        _pair_mutation(context=None),
+        _byte_identical_pair,
     ],
 )
 def test_validate_rejects_broken_dataset(
@@ -172,6 +217,7 @@ def test_publish_rejects_structured_choices(tmp_path: Path) -> None:
     _mutate_first_sample(
         data_dir,
         image=None,
+        context="You are the red athlete.",
         choices=[
             {"id": "a", "correct": False, "image": "images/00001.jpg"},
             {"id": "b", "correct": True, "image": "images/00002.jpg"},

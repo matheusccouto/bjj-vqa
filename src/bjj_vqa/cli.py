@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import base64
+import hashlib
 import json
 import mimetypes
 import sys
@@ -15,7 +16,7 @@ from huggingface_hub import CommitOperationAdd, HfApi, get_token
 from huggingface_hub.utils import HfHubHTTPError
 from pydantic import TypeAdapter, ValidationError
 
-from bjj_vqa.schema import SampleRecord, Source, get_data_dir
+from bjj_vqa.schema import Choice, SampleRecord, Source, get_data_dir
 from bjj_vqa.task import format_question
 
 
@@ -68,6 +69,39 @@ def _load_json_list(path: Path) -> list[object]:
     return TypeAdapter(list[object]).validate_python(raw)
 
 
+def _pair_errors(record: SampleRecord, root_dir: Path) -> list[str]:
+    """Check minimal-pair invariants for records with image choices.
+
+    A pair is exactly two distinct images, no main image, and a context
+    naming the perspective; anything else breaks double-hit scoring or
+    leaks the answer outside the images.
+    """
+    choices = [c for c in record.choices if isinstance(c, Choice)]
+    if not any(c.image is not None for c in choices):
+        return []
+    errors: list[str] = []
+    pair_size = 2
+    if len(choices) != pair_size or any(c.image is None for c in choices):
+        errors.append(f"  {record.id}: minimal pair needs exactly two image choices")
+        return errors
+    if record.image is not None:
+        errors.append(f"  {record.id}: minimal pair must not set a main image")
+    if record.context is None:
+        errors.append(f"  {record.id}: minimal pair needs a context")
+    paths = [str(c.image) for c in choices]
+    if len(set(paths)) != pair_size:
+        errors.append(f"  {record.id}: minimal pair images must differ")
+        return errors
+    digests = {
+        hashlib.sha256((root_dir / path).read_bytes()).hexdigest()
+        for path in paths
+        if (root_dir / path).is_file()
+    }
+    if len(digests) == 1:
+        errors.append(f"  {record.id}: minimal pair images are byte-identical")
+    return errors
+
+
 def _validate_records(
     raw_records: list[object],
     data_dir: Path,
@@ -108,6 +142,7 @@ def _validate_records(
             if not image_path.is_relative_to(root_dir) or not image_path.is_file():
                 errors.append(f"  {record.id}: image file not found at {image}")
 
+        errors.extend(_pair_errors(record, root_dir))
         records.append(record)
 
     return records, errors

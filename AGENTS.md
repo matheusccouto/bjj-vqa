@@ -23,6 +23,7 @@ uv run bjj-vqa validate
 - Do not weaken `ruff` or `ty` rules in `pyproject.toml` or add `# noqa` / `# ty: ignore` suppressions without a specific reason.
 - Keep `eval.yaml` and `README.md` YAML frontmatter valid for HuggingFace Community Evals.
 - When adding or editing benchmark questions, follow `.agents/skills/create-questions/SKILL.md`.
+- When adding minimal pairs to `data_pairs/`, follow `.agents/skills/create-minimal-pairs/SKILL.md`.
 - Keep `data/sources.json` updated with attribution for every video referenced in `data/samples.json`.
 
 ## Docs
