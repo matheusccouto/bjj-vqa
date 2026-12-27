@@ -54,6 +54,7 @@ class SampleRecord(BaseModel):
 
     id: str = Field(min_length=1)
     image: str | None = Field(default=None, min_length=1)
+    context: str | None = Field(default=None, min_length=1)
     question: str = Field(min_length=1)
     choices: list[str] | list[Choice] = Field(min_length=2, max_length=4)
     answer: Answer

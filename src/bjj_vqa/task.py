@@ -34,9 +34,10 @@ def format_question(record: SampleRecord) -> str:
     category = categories.get(record.category)
     if category is not None:
         lines.append(f"Style: {category}")
-    lines.extend(
-        ["Answer from the perspective described in the context.", "", record.question],
-    )
+    lines.append("Answer from the perspective described in the context.")
+    if record.context is not None:
+        lines.extend(["", f"Context: {record.context}"])
+    lines.extend(["", record.question])
     return "\n".join(lines)
 
 

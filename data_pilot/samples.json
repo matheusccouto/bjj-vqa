@@ -1,0 +1,239 @@
+[
+  {
+    "id": "6dfe9013-mnq",
+    "image": "images/6dfe9013-mnq.webp",
+    "question": "What is the main mechanical purpose of the seated player's right-hand grip shown here?",
+    "choices": [
+      "It pins the near shoulder to block the opponent's inside elbow frame.",
+      "It pulls the opponent tight inside to collapse space along the neck.",
+      "It keeps framing distance and leaves slack for wrapping leverage.",
+      "It anchors the upper lapel to drive the opponent's head to the mat."
+    ],
+    "answer": "C",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=30s",
+    "timestamp": 30
+  },
+  {
+    "id": "bb6f9f80-mnq",
+    "image": "images/bb6f9f80-mnq.webp",
+    "question": "What is the main purpose of the bottom player's lower hand in this position?",
+    "choices": [
+      "Block the passer's grip from returning to the bottom leg.",
+      "Secure a cross-sleeve grip to prepare a scissor sweep.",
+      "Pull the passer's posted arm inside to clear the center line.",
+      "Anchor the passer's elbow so the collar frame gains leverage."
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=114s",
+    "timestamp": 114
+  },
+  {
+    "id": "8275ffce-mnq",
+    "image": "images/8275ffce-mnq.webp",
+    "question": "What mechanical role does the top athlete's right-arm placement serve in this frame?",
+    "choices": [
+      "It collapses the opponent's far knee across the belly to establish a cross-face before settling.",
+      "It wedges against the opponent's near leg to block their foot from hooking the lead thigh.",
+      "It drives weight through the opponent's sternum to pin both shoulders flat during a stack.",
+      "It frames inside the opponent's hip pocket to clear space for a knee-slice entry to mount."
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=88s",
+    "timestamp": 88
+  },
+  {
+    "id": "f9ea4e86-mnq",
+    "image": "images/f9ea4e86-mnq.webp",
+    "question": "How does the bottom player use the upper leg shown in this frame?",
+    "choices": [
+      "It threads behind the passer's knee to lift the hips.",
+      "It wedges against the torso to redirect the pass.",
+      "It wraps over the shoulder to lock an omoplata angle.",
+      "It hooks around the hip to keep the passer square."
+    ],
+    "answer": "B",
+    "experience_level": "advanced",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "classification"
+    ],
+    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=194s",
+    "timestamp": 194
+  },
+  {
+    "id": "c9a180c7-mnq",
+    "image": "images/c9a180c7-mnq.webp",
+    "question": "Based on how the athlete on the right is positioned here, the primary goal of this setup is to",
+    "choices": [
+      "snap the head with the collar tie to draw a posture-up reaction",
+      "drag the opponent's near elbow across to reach a back body lock",
+      "dig an inside underhook to elevate the shoulder for a hip throw",
+      "clear the inside tie by framing the chest to push the opponent back"
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "no_gi",
+    "subject": "takedowns",
+    "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=46s",
+    "timestamp": 46
+  },
+  {
+    "id": "c2304c11-choice",
+    "image": null,
+    "context": "You are the red athlete in a standing grappling stance facing the blue athlete, who may drive into you or pull you forward. Your goal is to keep a stable base that resists pressure along the line between you.",
+    "question": "Which visible configuration gives you the more stable base against forward and backward pressure?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/c2304c11-choice-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/c2304c11-choice-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "both",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "mannequin_pilot"
+    ],
+    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=50s",
+    "timestamp": 50
+  },
+  {
+    "id": "7e35504c-choice",
+    "image": null,
+    "context": "You are the red athlete who has captured one of the blue athlete's legs while standing. Your goal is to keep that leg secured so the blue athlete cannot pull it free and stand on it again.",
+    "question": "Which visible configuration keeps the captured leg more securely controlled?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/7e35504c-choice-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/7e35504c-choice-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "no_gi",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "mannequin_pilot"
+    ],
+    "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=74s",
+    "timestamp": 74
+  },
+  {
+    "id": "ad65d097-choice",
+    "image": null,
+    "context": "You are the red athlete on the bottom, with your shin framed across the blue athlete's torso as the blue athlete kneels over you. Your goal is to keep the blue athlete's posture broken down toward you.",
+    "question": "Which visible configuration better keeps the blue athlete's posture broken down?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/ad65d097-choice-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/ad65d097-choice-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "mannequin_pilot"
+    ],
+    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=60s",
+    "timestamp": 60
+  },
+  {
+    "id": "858c7bc9-choice",
+    "image": null,
+    "context": "You are the red athlete on the bottom in guard, with the blue athlete kneeling inside your legs. Your goal is to keep the blue athlete's weight off your chest and maintain distance between your hips and the blue athlete's hips.",
+    "question": "Which visible configuration better maintains that distance and keeps the blue athlete's weight off you?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/858c7bc9-choice-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/858c7bc9-choice-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "no_gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "mannequin_pilot"
+    ],
+    "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=80s",
+    "timestamp": 80
+  },
+  {
+    "id": "e3b867a7-choice",
+    "image": null,
+    "context": "You are the red athlete on the bottom with both legs raised around the blue athlete, who is standing bent over you. Your goal is to keep the blue athlete's posture pulled down so the blue athlete cannot stand tall and free the legs.",
+    "question": "Which visible configuration better keeps the blue athlete's posture pulled down?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/e3b867a7-choice-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/e3b867a7-choice-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "mannequin_pilot"
+    ],
+    "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=124s",
+    "timestamp": 124
+  }
+]

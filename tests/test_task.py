@@ -7,7 +7,8 @@ from typing import TYPE_CHECKING
 
 from inspect_ai.model import ChatMessageUser, ContentImage, ContentText
 
-from bjj_vqa.task import bjj_vqa, bjj_vqa_no_images, record_to_sample
+from bjj_vqa.schema import SampleRecord
+from bjj_vqa.task import bjj_vqa, bjj_vqa_no_images, format_question, record_to_sample
 
 if TYPE_CHECKING:
     import pytest
@@ -113,3 +114,35 @@ def test_record_to_sample_renders_labelled_image_choices(tmp_path: Path) -> None
     image = message.content[2]
     assert isinstance(image, ContentImage)
     assert image.image == str(tmp_path / "images/a.jpg")
+
+
+def test_format_question_includes_context_when_present() -> None:
+    """A populated context field is rendered before the question."""
+    record = SampleRecord.model_validate(
+        {
+            "id": "ctx-1",
+            "image": None,
+            "context": "You are the red athlete on the bottom.",
+            "question": "Which configuration keeps distance?",
+            "choices": [
+                {"id": "a", "correct": True, "image": "images/a.jpg"},
+                {"id": "b", "correct": False, "image": "images/b.jpg"},
+            ],
+            "answer": "A",
+            "experience_level": "beginner",
+            "category": "no_gi",
+            "subject": "guard",
+            "source": "https://youtube.com/watch?v=example",
+            "timestamp": 0,
+        },
+    )
+
+    assert format_question(record) == (
+        "Subject: Guard\n"
+        "Style: No-Gi\n"
+        "Answer from the perspective described in the context.\n"
+        "\n"
+        "Context: You are the red athlete on the bottom.\n"
+        "\n"
+        "Which configuration keeps distance?"
+    )
