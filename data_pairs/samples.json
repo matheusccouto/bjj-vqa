@@ -978,5 +978,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=jH06hsViwI4&t=65s",
     "timestamp": 65
+  },
+  {
+    "id": "21d89890-pair",
+    "image": null,
+    "context": "You are the red athlete on your knees underneath the blue athlete, who is leaning over your back with an arm wrapped around your neck, squeezing. Your goal is to stop the squeeze from tightening so you can escape before it finishes.",
+    "question": "Which visible configuration better stops the squeeze from tightening while you escape?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/21d89890-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/21d89890-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "no_gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=7fEGY0YnlQs&t=58s",
+    "timestamp": 58
   }
 ]

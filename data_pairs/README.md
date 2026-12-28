@@ -193,3 +193,10 @@ locking the head-and-arm control while passing): with images accuracy
 0.800, double_hit 0.743; no images 0.471/0.200, below the 25% guessing
 floor. The new pair itself double-hit with images and was a consistent
 double miss without.
+
+Gate check 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 36 pairs (sixth escapes pair added, hand gripping the
+attacking wrist at the jawline while escaping a neck squeeze from
+underneath, six pairs in every subject): with images accuracy 0.819,
+double_hit 0.806; no images 0.458/0.222, below the 25% guessing floor.
+The new pair itself double-hit with images and split without.

@@ -601,3 +601,27 @@ file again (tell now 29/35). Gate 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest
 via Hugging Face Inference Providers, 35 pairs: with images accuracy
 0.800 double_hit 0.743; no images 0.471/0.200, below the 25% guessing
 floor. This pair: double-hit with images, consistent double miss without.
+
+## 21d89890-pair (no_gi, 7fEGY0YnlQs t=58, correct B, added 2026-12-28)
+
+Concept: hand gripping the attacking wrist at the jawline while escaping a
+neck squeeze from underneath, sixth escapes pair, beginner, third no-gi
+pair. Changed feature: red underneath athlete's far hand gripping the blue
+wrist beside his own head, fingers wrapped around it (B) vs the same hand
+released and resting idle flat on the ground beside his other fist, the
+blue hand untouched at his jawline (A). Without the grip nothing blocks the
+attacking arm from deepening the squeeze around the neck. The frame already
+sat in `data/` labeled submissions; the defensive concept is escapes, and
+the source joins `data_pairs/sources.json` (16th source). Changed-pixel
+share between sides 1.5%. Audit: chain count at full size plus zooms on the
+hand cluster and feet; blind trace PASS on both sides with no correction,
+exactly two red hands, one visible blue hand at the jawline plus a blue far
+arm segment peeking behind the red head with no hand, and two feet per
+athlete in each render, overlays viewed. Residuals: blue far arm occluded by
+the blue torso and red head, red far knee occluded by the torso and near
+leg, both named in the traces. pose_check persons=2 both sides. Both sides
+re-encoded together, WebP q100, metadata stripped; correct side smaller
+file again (tell now 30/36). Gate 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest
+via Hugging Face Inference Providers, 36 pairs: with images accuracy 0.819
+double_hit 0.806; no images 0.458/0.222, below the 25% guessing floor.
+This pair: double-hit with images, split without.
