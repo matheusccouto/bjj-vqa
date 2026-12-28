@@ -3,8 +3,15 @@
 Five pairs authored from existing attributed frames, five distinct videos,
 four gi and one no-gi. Correct answers A/B/A/B/A. Audit: skeleton-chain
 inventory per render plus pose_check.py; entangled ground poses merge or
-split in the detector (persons 1-3), chain audit decided. Blind trace still
-pending.
+split in the detector (persons 1-3), chain audit decided. Blind trace done
+2026-12-27, five fresh agents, overlays rendered and viewed: no extra
+hand anywhere. Two doubtful masses found and fixed by single-detail edits
+applied identically to both sides (changed 0.2-1.1% per image): 9fbb4473
+blue pant cuff had no foot emerging, foot added; 8f1c7fb5 empty blue
+sleeve cuff ring below the red hand, ring removed. Changed-pixel share
+between sides (pair_diff.py): 3bd9b6f4 2.8%, 8f1c7fb5 3.9%, 9fbb4473
+6.5%, e13bce46 9.6%, 94a8e5d7 16.7% (composition moved, known residual,
+weakest pair; regenerate by edit when a submission pair frees the slot).
 
 ## 3bd9b6f4-pair (gi, wU3qK1BlL_Y t=50, correct A)
 

@@ -44,6 +44,8 @@ Run `uv run .agents/skills/mannequin-rerender/scripts/pose_check.py <render>` as
 Count the hands yourself on the final renders, since an extra hand has escaped automated checks before.
 Run the blind trace from the mannequin-rerender skill when the pose is entangled or a chain is ambiguous, and view the rendered overlay rather than trusting the trace as text.
 Compare the two sides against each other: any difference beyond the chosen detail is either fixed or written down as a residual.
+Measure the change with `uv run .agents/skills/create-minimal-pairs/scripts/pair_diff.py <side-a> <side-b>` and record the changed share in the log; edited pairs measured 2.8-6.5%, while a regenerated composition measured 16.7% and is not minimal however clean each render looks alone.
+A doubtful mass, an empty cuff, a missing foot at a visible cuff, or a disconnected sleeve gets fixed by a single-detail edit applied identically to both sides, then re-measured, since the same defect on both sides is still a defect.
 
 Done when every visible segment belongs to exactly one chain in both renders and residuals are named.
 
