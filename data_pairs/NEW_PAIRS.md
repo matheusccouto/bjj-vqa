@@ -337,3 +337,28 @@ sides re-encoded together, WebP q100, metadata stripped; correct side
 smaller file again (tell now 19/23). Gate 2026-12-28, Gemini 3.5 Flash
 Lite, 23 pairs: with images accuracy 0.783 double_hit 0.609; no images
 0.457/0.000. This pair: double-hit with images, split without.
+
+## 8b34f47c-pair (gi, -oE5O-a6hMI t=515, correct B, added 2026-12-28)
+
+Concept: outside leg blocking the rotation from behind, fourth controls
+and sixth advanced pair. Changed feature: red rear athlete's near leg
+extended across the front of the blue hips with the foot planted flat
+beyond the blue thigh (B) vs the same leg folded idle beside the red
+hip, foot planted on the ground to the left of the blue body, nothing
+in front of the blue hips (A). Without the leg across the front nothing
+blocks the blue athlete rotating toward that escape side and freeing his
+shoulders. Changed-pixel share between sides 6.2%. Audit: first blind
+trace of the wrong side FAILed on sleeve cuffs terminating without
+visible hands at the chest clasp; a single-detail edit made the clasp
+hands clearly visible on the correct side, and that same fixed chest
+region was composited onto the wrong side at identical coordinates (a
+model re-derivation of the wrong side only partly withdrew the leg and
+was discarded). Blind trace PASS on both final sides, overlays viewed,
+exactly four visible feet in each render and three to four visible hands
+at the clasp. Residuals: red far leg shin and cuff occluded by the blue
+legs, blue hips occluded by the red near leg in B, all named in the
+traces. pose_check persons=2 both sides. Both sides re-encoded together,
+WebP q100, metadata stripped; correct side larger file this time (tell
+now 19/24). Gate 2026-12-28, Gemini 3.5 Flash Lite, 24 pairs: with
+images accuracy 0.833 double_hit 0.667; no images 0.542/0.125. This
+pair: side-biased A in both orders with images and without.

@@ -642,5 +642,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=178s",
     "timestamp": 178
+  },
+  {
+    "id": "8b34f47c-pair",
+    "image": null,
+    "context": "You are the red athlete seated behind the blue athlete, who leans back into your chest while your arms wrap around his torso and clasp at his chest. Your goal is to keep him from rotating away toward his escape side and freeing his shoulders.",
+    "question": "Which visible configuration better stops him rotating away and freeing his shoulders?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/8b34f47c-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/8b34f47c-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "advanced",
+    "category": "gi",
+    "subject": "controls",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=515s",
+    "timestamp": 515
   }
 ]
