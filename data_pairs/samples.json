@@ -306,5 +306,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=182s",
     "timestamp": 182
+  },
+  {
+    "id": "63be037b-pair",
+    "image": null,
+    "context": "You are the red athlete on top, draped across the blue athlete's upper body with one arm trapped underneath you and one leg extended out for base. Your goal is to stay on top and keep the blue athlete from rolling you over toward the trapped-arm side.",
+    "question": "Which visible configuration better keeps you from being rolled over?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/63be037b-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/63be037b-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "advanced",
+    "category": "gi",
+    "subject": "controls",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=227s",
+    "timestamp": 227
   }
 ]

@@ -35,3 +35,8 @@ Re-check 2026-12-28 after regenerating the 94a8e5d7 wrong side by edit
 11 pairs, with images only (text unchanged): accuracy 0.864, double_hit
 0.727. The regenerated pair itself split: right in the normal order,
 side-biased wrong when swapped.
+
+Gate check 2026-12-28, Gemini 3.5 Flash Lite via OpenRouter, 12 pairs
+(first advanced pair added, forehead tripod post in controls): with
+images accuracy 0.833, double_hit 0.667; no images accuracy 0.458,
+double_hit 0.000, at the guessing floor.

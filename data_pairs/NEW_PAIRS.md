@@ -83,3 +83,23 @@ Gemini 3.5 Flash Lite, 11 pairs: with images accuracy 0.818, double_hit
 0.636; no images accuracy 0.500, double_hit 0.000. This pair: answered B
 in both orders with images (side bias, no double hit), A in both orders
 without images.
+
+## 63be037b-pair (gi, -oE5O-a6hMI t=227, correct B, added 2026-12-28)
+
+Concept: forehead tripod post, first advanced pair, second controls pair.
+Changed feature: red top athlete's forehead planted on the ground at the
+left (B) vs the same head lifted clear of the ground with background
+visible under it (A). With one arm trapped under the body, the planted
+forehead is the post that stops the roll toward the trapped-arm side;
+lifted, nothing braces that side. Changed-pixel share 3.6%. Audit: chain
+count at full size plus zooms; first render had stray blue fingertips under
+the red hand (a third blue hand fragment), removed by single-detail edit
+before deriving the wrong side. Blind trace PASS on both sides, no extra
+hand, foot, head, sleeve, or pant leg. Residuals: red far arm entirely
+occluded by torso and blue body, blue far foot fragmented by the red shin,
+both named in the trace. pose_check persons=1 both (merged entangled
+pose). Both sides re-encoded together, WebP q100, metadata stripped.
+Gate 2026-12-28, Gemini 3.5 Flash Lite, 12 pairs: with images accuracy
+0.833, double_hit 0.667; no images accuracy 0.458, double_hit 0.000. This
+pair: answered A in both orders with images (side bias, no double hit;
+the model even claimed the images identical), split A/B without images.
