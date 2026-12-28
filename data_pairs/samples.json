@@ -670,5 +670,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=515s",
     "timestamp": 515
+  },
+  {
+    "id": "7cbde59c-pair",
+    "image": null,
+    "context": "You are the red athlete on top, kneeling over the blue athlete, who lies on his back with one leg raised between you. Your goal is to keep his hips pinned flat so he cannot turn sideways and recover his guard while you pass.",
+    "question": "Which visible configuration better keeps his hips pinned flat while you pass?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/7cbde59c-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/7cbde59c-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=AybfgO8HO6o&t=73s",
+    "timestamp": 73
   }
 ]

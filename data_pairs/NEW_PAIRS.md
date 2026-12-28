@@ -362,3 +362,22 @@ WebP q100, metadata stripped; correct side larger file this time (tell
 now 19/24). Gate 2026-12-28, Gemini 3.5 Flash Lite, 24 pairs: with
 images accuracy 0.833 double_hit 0.667; no images 0.542/0.125. This
 pair: side-biased A in both orders with images and without.
+
+## 7cbde59c-pair (gi, AybfgO8HO6o t=73, correct A, added 2026-12-28)
+
+Concept: lower hand anchoring the hips flat while passing, fourth passing
+pair. Changed feature: red top athlete's near hand gripping the blue hip
+and belt area at center, anchoring the hips flat (A) vs the same hand
+released and resting idle flat on his own red thigh, the blue hip
+untouched (B). Without the anchor nothing stops the blue athlete turning
+sideways and recovering his guard. Changed-pixel share between sides
+3.1%. Audit: chain count at full size; blind trace PASS on both sides
+with no correction, exactly one visible hand and four visible feet in
+each render, overlays viewed. Residuals: blue head and both blue hands
+entirely occluded by the red head and torso, red far arm occluded by his
+torso, all named in the traces. pose_check persons=3 correct, 1 wrong
+(detector splits/merges the entangled pose). Both sides re-encoded
+together, WebP q100, metadata stripped; correct side smaller file again
+(tell now 20/25). Gate 2026-12-28, Gemini 3.5 Flash Lite, 25 pairs: with
+images accuracy 0.760 double_hit 0.640; no images 0.460/0.080. This
+pair: double-hit with images, side-biased A without.
