@@ -381,3 +381,25 @@ together, WebP q100, metadata stripped; correct side smaller file again
 (tell now 20/25). Gate 2026-12-28, Gemini 3.5 Flash Lite, 25 pairs: with
 images accuracy 0.760 double_hit 0.640; no images 0.460/0.080. This
 pair: double-hit with images, side-biased A without.
+
+## 75896196-pair (gi, NZInR7zw9A4 t=311, correct B, added 2026-12-28)
+
+Concept: uncrossed hooks in back control, fifth controls and seventh
+advanced pair. Changed feature: red rear athlete's top foot resting in
+front of the blue thigh with the two red feet far apart and uncrossed
+(B) vs the same top leg extended across the front of the blue belly so
+the red ankles cross in an X in front of the blue hip (A). Crossed feet
+in front of the belly hand the defender an ankle lock and weaken both
+hooks. Changed-pixel share between sides 2.2%. Audit: first blind trace
+FAILed both sides on an empty red sleeve cuff with the clasped red hands
+disconnected below it; fixed by single-detail edit filling the cuff with
+the red forearm, wrong side re-derived from the fixed render. Blind
+trace PASS on both final sides, overlays viewed, exactly two hands and
+two feet per athlete in each render. Residuals: blue folded-leg pant
+cuff occluded by the planted blue shin, small dark belt tip below the
+red torso, both named in the traces. pose_check persons=1 both sides
+(merged entangled pose). Both sides re-encoded together, WebP q100,
+metadata stripped; correct side smaller file again (tell now 21/26).
+Gate 2026-12-28, Gemini 3.5 Flash Lite, 26 pairs: with images accuracy
+0.712 double_hit 0.500; no images 0.500/0.038. This pair: side-biased A
+in both orders with images and without.
