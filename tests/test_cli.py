@@ -211,6 +211,77 @@ def _duplicate_pair_text(data_dir: Path) -> None:
     path.write_text(json.dumps(samples), encoding="utf-8")
 
 
+def _winner_loser_filename_pair(data_dir: Path) -> None:
+    shutil.copyfile(
+        data_dir / "images" / "00001.jpg",
+        data_dir / "images" / "winner.jpg",
+    )
+    shutil.copyfile(
+        data_dir / "images" / "00002.jpg",
+        data_dir / "images" / "loser.jpg",
+    )
+    _pair_mutation(
+        choices=[
+            {"id": "a", "correct": True, "image": "images/winner.jpg"},
+            {"id": "b", "correct": False, "image": "images/loser.jpg"},
+        ],
+    )(data_dir)
+
+
+def _identical_metadata_verdict_pair(data_dir: Path) -> None:
+    """Plant the same verdict EXIF on both sides, so metadata matches."""
+    _pair_mutation()(data_dir)
+    for name in ("00001.jpg", "00002.jpg"):
+        path = data_dir / "images" / name
+        with Image.open(path) as image:
+            exif = image.getexif()
+            exif[0x010E] = "answer A is correct"
+            image.save(path, exif=exif)
+
+
+def _animated_pair(data_dir: Path) -> None:
+    with (
+        Image.open(data_dir / "images" / "00001.jpg") as first,
+        Image.open(data_dir / "images" / "00002.jpg") as second,
+    ):
+        first.save(
+            data_dir / "images" / "anim-a.webp",
+            save_all=True,
+            append_images=[second],
+            duration=500,
+            loop=0,
+        )
+        second.save(
+            data_dir / "images" / "anim-b.webp",
+            save_all=True,
+            append_images=[first],
+            duration=500,
+            loop=0,
+        )
+    _pair_mutation(
+        choices=[
+            {"id": "a", "correct": True, "image": "images/anim-a.webp"},
+            {"id": "b", "correct": False, "image": "images/anim-b.webp"},
+        ],
+    )(data_dir)
+
+
+def _corrupt_pair_image(data_dir: Path) -> None:
+    _pair_mutation()(data_dir)
+    (data_dir / "images" / "00002.jpg").write_bytes(b"not an image at all")
+
+
+def _duplicate_json_key(data_dir: Path) -> None:
+    _pair_mutation()(data_dir)
+    path = data_dir / "samples.json"
+    text = path.read_text(encoding="utf-8").replace(
+        '"answer": "A"',
+        '"answer": "B", "answer": "A"',
+        1,
+    )
+    path.write_text(text, encoding="utf-8")
+
+
 def _duplicate_source(data_dir: Path) -> None:
     path = data_dir / "sources.json"
     sources = json.loads(path.read_text(encoding="utf-8"))
@@ -342,6 +413,18 @@ def test_validate_accepts_two_image_choices_without_main_image(
         ),
         _duplicate_pair_text,
         _duplicate_source,
+        # Planted 2026-12-28 20:07: each escaped validate before this round.
+        _pair_mutation(context="You are red. Side A keeps the base."),
+        _pair_mutation(context="You are red. Panel B is wrong."),
+        _pair_mutation(question="Does the image on your left serve you?"),
+        _pair_mutation(context="You are red. The leftmost image keeps base."),
+        _pair_mutation(types=["answer_a"]),
+        _winner_loser_filename_pair,
+        _identical_metadata_verdict_pair,
+        _animated_pair,
+        _corrupt_pair_image,
+        _duplicate_json_key,
+        lambda d: (d / "images" / "00001.jpg").write_bytes(b"not an image"),
     ],
 )
 def test_validate_rejects_broken_dataset(

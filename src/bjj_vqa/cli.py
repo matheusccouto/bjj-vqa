@@ -67,18 +67,27 @@ def _image_to_data_uri(image_path: Path) -> str:
     return f"data:{mime};base64,{encoded}"
 
 
+def _no_duplicate_keys(pairs: list[tuple[str, object]]) -> dict[str, object]:
+    """Build a JSON object, rejecting a repeated key instead of last-wins."""
+    keys = [key for key, _ in pairs]
+    if len(set(keys)) != len(keys):
+        msg = f"duplicate key in JSON object: {sorted(keys)}"
+        raise ValueError(msg)
+    return dict(pairs)
+
+
 def _load_json_list(path: Path) -> list[object]:
     """Read a JSON array from disk or exit with a clear error."""
     try:
-        raw = json.loads(path.read_text(encoding="utf-8"))
+        raw = json.loads(
+            path.read_text(encoding="utf-8"),
+            object_pairs_hook=_no_duplicate_keys,
+        )
+    except ValueError as exc:
+        sys.stderr.write(f"ERROR: invalid JSON in {path}: {exc}\n")
+        sys.exit(1)
     except FileNotFoundError:
         sys.stderr.write(f"ERROR: file not found: {path}\n")
-        sys.exit(1)
-    except json.JSONDecodeError as exc:
-        sys.stderr.write(
-            f"ERROR: invalid JSON in {path} (line {exc.lineno}, col {exc.colno}): "
-            f"{exc.msg}\n",
-        )
         sys.exit(1)
 
     if not isinstance(raw, list):
@@ -99,11 +108,13 @@ PIXEL_DIFF_THRESHOLD = 40
 # the item without looking, and the no-image gate would only catch it after
 # a paid model run. Limb sides ("your left hand") stay allowed.
 SIDE_LEAK_RE = re.compile(
-    r"\b(?:option|image|choice|photo|picture|configuration)\s+(?:[ab]|one|two|1|2)\b"
-    r"|\b(?:first|second|left|right|top|bottom|former|latter|upper|lower)\s+"
+    r"\b(?:option|image|choice|photo|picture|configuration|side|panel|version|"
+    r"variant)\s+(?:[ab]|one|two|1|2)\b"
+    r"|\b(?:first|second|left|right|top|bottom|former|latter|upper|lower|"
+    r"leftmost|rightmost)\s+"
     r"(?:image|option|choice|photo|picture|configuration|one)\b"
-    r"|\b(?:image|option|choice|photo|picture|configuration)\s+on\s+the\s+"
-    r"(?:left|right)\b"
+    r"|\b(?:image|option|choice|photo|picture|configuration)\s+on\s+"
+    r"(?:the|your)\s+(?:left|right)\b"
     r"|\b(?:image|option|choice|photo|picture|configuration)\s+(?:above|below)\b"
     r"|\b(?:answer|pick|choose|select)(?:\s+is)?\s+[ab]\b",
     re.IGNORECASE,
@@ -112,7 +123,8 @@ SIDE_LEAK_RE = re.compile(
 # even when the prompt itself only embeds pixels.
 FILENAME_TELL_RE = re.compile(
     r"correct|wrong|answer"
-    r"|(?<![a-z])(?:good|bad|better|worse|true|false|win|lose)(?![a-z])",
+    r"|(?<![a-z])(?:good|bad|better|worse|true|false|win|lose|winner|loser|"
+    r"best|worst|ideal|proper)(?![a-z])",
     re.IGNORECASE,
 )
 
@@ -136,7 +148,14 @@ def _pair_errors(record: SampleRecord, root_dir: Path) -> list[str]:
         errors.append(f"  {record.id}: minimal pair must not set a main image")
     if not (record.context or "").strip():
         errors.append(f"  {record.id}: minimal pair needs a context")
-    if SIDE_LEAK_RE.search(f"{record.context or ''} {record.question}"):
+    # Types print in the prompt header, so a type naming the answer leaks
+    # exactly like context text does.
+    prompt_text = " ".join(
+        [record.context or "", record.question, *record.types],
+    ).replace("_", " ")
+    if SIDE_LEAK_RE.search(prompt_text) or FILENAME_TELL_RE.search(
+        " ".join(record.types).replace("_", " "),
+    ):
         errors.append(
             f"  {record.id}: minimal pair text names a side, leaking the answer",
         )
@@ -161,41 +180,67 @@ def _pair_image_errors(
 ) -> list[str]:
     """Check the two sides share an encoding and differ visibly."""
     errors: list[str] = []
-    with Image.open(first_path) as first, Image.open(second_path) as second:
-        if (dict(first.info), dict(first.getexif())) != (
-            dict(second.info),
-            dict(second.getexif()),
-        ):
+    try:
+        with Image.open(first_path) as first, Image.open(second_path) as second:
+            errors.extend(_pair_decoded_errors(record_id, first, second))
+    except OSError:
+        errors.append(f"  {record_id}: minimal pair image does not decode")
+    return errors
+
+
+def _pair_decoded_errors(
+    record_id: str,
+    first: Image.Image,
+    second: Image.Image,
+) -> list[str]:
+    errors: list[str] = []
+    if getattr(first, "n_frames", 1) > 1 or getattr(second, "n_frames", 1) > 1:
+        # A second frame can carry the verdict or the changed detail where
+        # the still-image checks never look.
+        errors.append(f"  {record_id}: minimal pair image is animated")
+    metadata = (dict(first.info), dict(first.getexif()))
+    if metadata != (dict(second.info), dict(second.getexif())):
+        errors.append(
+            f"  {record_id}: minimal pair image metadata differs, a visual tell",
+        )
+    # Identical metadata on both sides can still name the verdict.
+    metadata_text = " ".join(
+        str(value)
+        for part in metadata
+        for value in part.values()
+        if isinstance(value, (str, bytes))
+    )
+    if SIDE_LEAK_RE.search(metadata_text) or FILENAME_TELL_RE.search(metadata_text):
+        errors.append(
+            f"  {record_id}: minimal pair image metadata names the verdict",
+        )
+    if first.format != second.format:
+        errors.append(
+            f"  {record_id}: minimal pair image formats differ "
+            f"({first.format} vs {second.format}), a visual tell",
+        )
+    if first.size != second.size:
+        errors.append(
+            f"  {record_id}: minimal pair image sizes differ "
+            f"({first.size} vs {second.size}), a visual tell",
+        )
+    if first.mode != second.mode:
+        errors.append(
+            f"  {record_id}: minimal pair image modes differ "
+            f"({first.mode} vs {second.mode}), a visual tell",
+        )
+    if first.size == second.size:
+        share = _changed_share(first, second)
+        if share < MIN_CHANGED_SHARE:
             errors.append(
-                f"  {record_id}: minimal pair image metadata differs, a visual tell",
+                f"  {record_id}: minimal pair images are near-identical, "
+                "no visible detail differs",
             )
-        if first.format != second.format:
+        elif share > MAX_CHANGED_SHARE:
             errors.append(
-                f"  {record_id}: minimal pair image formats differ "
-                f"({first.format} vs {second.format}), a visual tell",
+                f"  {record_id}: minimal pair images differ in "
+                f"{share:.1%} of pixels, not one detail",
             )
-        if first.size != second.size:
-            errors.append(
-                f"  {record_id}: minimal pair image sizes differ "
-                f"({first.size} vs {second.size}), a visual tell",
-            )
-        if first.mode != second.mode:
-            errors.append(
-                f"  {record_id}: minimal pair image modes differ "
-                f"({first.mode} vs {second.mode}), a visual tell",
-            )
-        if first.size == second.size:
-            share = _changed_share(first, second)
-            if share < MIN_CHANGED_SHARE:
-                errors.append(
-                    f"  {record_id}: minimal pair images are near-identical, "
-                    "no visible detail differs",
-                )
-            elif share > MAX_CHANGED_SHARE:
-                errors.append(
-                    f"  {record_id}: minimal pair images differ in "
-                    f"{share:.1%} of pixels, not one detail",
-                )
     return errors
 
 
@@ -269,6 +314,12 @@ def _validate_records(
             image_path = (root_dir / image).resolve()
             if not image_path.is_relative_to(root_dir) or not image_path.is_file():
                 errors.append(f"  {record.id}: image file not found at {image}")
+                continue
+            try:
+                with Image.open(image_path) as decoded:
+                    decoded.load()
+            except OSError:
+                errors.append(f"  {record.id}: image does not decode at {image}")
 
         errors.extend(_pair_errors(record, root_dir))
         errors.extend(_reuse_errors(record, root_dir, pair_image_digests))
