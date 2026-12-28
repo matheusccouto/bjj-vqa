@@ -214,3 +214,10 @@ pair added, collar grip controlling the turtled athlete's posture from
 above): with images accuracy 0.829, double_hit 0.763; no images
 0.553/0.263, at the 25% guessing floor. The new pair itself double-hit
 with images and was side-biased A without.
+
+Gate check 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 39 pairs (seventh submissions and twelfth
+advanced pair added, deep collar grip from in front of the turtled
+athlete): with images accuracy 0.808, double_hit 0.744; no images
+0.436/0.179, below the 25% guessing floor. The new pair itself
+double-hit with images and was a consistent double miss without.

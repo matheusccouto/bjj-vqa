@@ -1062,5 +1062,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=103s",
     "timestamp": 103
+  },
+  {
+    "id": "e476dfa5-pair",
+    "image": null,
+    "context": "You are the red athlete kneeling in front of the blue athlete, who is tucked on hands and knees facing you with his head lowered close to yours. Your goal is to finish the choke from here before he can lift his head, posture up, and pull free.",
+    "question": "Which visible configuration better lets you finish the choke before he can posture up and pull free?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/e476dfa5-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/e476dfa5-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "advanced",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=9pt9nMWSeeQ&t=63s",
+    "timestamp": 63
   }
 ]

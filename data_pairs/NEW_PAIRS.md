@@ -674,3 +674,26 @@ Qwen/Qwen4-35B-A3B:cheapest via Hugging Face Inference Providers, 38
 pairs: with images accuracy 0.829 double_hit 0.763; no images
 0.553/0.263, at the guessing floor. This pair: double-hit with images
 and side-biased A without.
+
+## e476dfa5-pair (gi, 9pt9nMWSeeQ t=63, correct A, added 2026-12-28)
+
+Concept: deep collar grip from in front of the turtled athlete,
+seventh submissions and twelfth advanced pair. Changed feature: red
+kneeling athlete's extended hand gripping deep inside the blue collar
+at the side of the blue neck (A) vs the same hand withdrawn and
+resting idle on his own knee, no red hand touching the blue athlete
+(B). Without the grip nothing anchors the blue head, so he can lift
+his head, posture up, and pull free before any choke tightens.
+Changed-pixel share between sides 2.3%. Audit: chain count at full
+size; blind trace PASS on both sides with no correction, exactly two
+hands per athlete and two blue feet in each render, one clearly
+visible red foot with the far foot occluded. pose_check persons=2
+both sides. An earlier candidate this round (29725421, wide base leg
+defending the omoplata) was rejected: the render grew a third red
+hand and a duplicated red forearm segment, and a single-detail
+correction did not remove them. Both sides re-encoded together, WebP
+q100, metadata stripped; correct side smaller file again (tell now
+33/39). Gate 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 39 pairs: with images accuracy 0.808 double_hit
+0.744; no images 0.436/0.179, below the guessing floor. This pair:
+double-hit with images and a consistent double miss without.
