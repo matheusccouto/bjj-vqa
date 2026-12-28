@@ -133,3 +133,10 @@ standing with head control): with images accuracy 0.759, double_hit
 0.593; no images 0.519/0.148, below the 25% guessing floor. The new
 pair itself was a consistent double miss with images (wrong
 configuration picked in both orders) and double-hit without.
+
+Gate check 2026-12-28, Gemini 3.5 Flash Lite via OpenRouter, 28 pairs
+(fifth submissions and eighth advanced pair added, near knee planted
+tight beside the partner while finishing from on top): with images
+accuracy 0.732, double_hit 0.571; no images 0.482/0.071, below the 25%
+guessing floor. The new pair itself was side-biased A in both orders
+with images and without.

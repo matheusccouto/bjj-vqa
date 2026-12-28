@@ -424,3 +424,26 @@ with images accuracy 0.759 double_hit 0.593; no images 0.519/0.148,
 below the 25% guessing floor. This pair: the model picked the wrong
 configuration in both orders with images (a consistent double miss, not
 side bias) and double-hit without images.
+
+## 240495ed-pair (gi, 66avj78ctR8 t=165, correct B, added 2026-12-28)
+
+Concept: near knee planted tight beside the partner while finishing from
+on top, fifth submissions and eighth advanced pair. Changed feature: red
+top athlete's near knee planted on the ground tight against the blue
+athlete's side, shin close beside the blue torso (B) vs the same leg
+shifted outward, knee planted a short distance to the right with a clear
+strip of empty ground between the red shin and the blue torso (A).
+Without the knee tight beside him nothing anchors his head and shoulders
+down against the grip, and the space lets him turn out from under the
+pressure. Changed-pixel share between sides 6.6% (a first wrong-side
+edit moved the leg further, 11.0%, and was redone with a smaller shift).
+Audit: blind trace PASS on both sides with no correction, exactly two
+visible hands and three visible feet in each render, overlays viewed.
+Residuals: blue head, far arm and far leg occluded by the red head,
+torso and legs, red far arm occluded by the diagonal red thigh, all
+named in the traces. pose_check persons=1 both sides (merged entangled
+pose). Both sides re-encoded together, WebP q100, metadata stripped;
+correct side smaller file again (tell now 23/28). Gate 2026-12-28, Gemini
+3.5 Flash Lite, 28 pairs: with images accuracy 0.732 double_hit 0.571;
+no images 0.482/0.071. This pair: side-biased A in both orders with
+images and without.
