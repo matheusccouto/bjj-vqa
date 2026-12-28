@@ -103,3 +103,22 @@ Gate 2026-12-28, Gemini 3.5 Flash Lite, 12 pairs: with images accuracy
 0.833, double_hit 0.667; no images accuracy 0.458, double_hit 0.000. This
 pair: answered A in both orders with images (side bias, no double hit;
 the model even claimed the images identical), split A/B without images.
+
+## 8ed909b6-pair (gi, -oE5O-a6hMI t=88, correct A, added 2026-12-28)
+
+Concept: hand pinning the raised knee while passing, second passing pair.
+Changed feature: red standing athlete's left hand pressed flat on top of
+the blue athlete's raised knee (A) vs the same hand lifted clear and
+resting idle by his own thigh, nothing touching the knee (B). Unpinned,
+the raised leg is free to reinsert a foot or frame and keep the passer
+out. Changed-pixel share between sides 1.4%, the most minimal pair so
+far. Audit: chain count at full size plus zoom; blind trace PASS on both
+sides, no extra hand, foot, head, sleeve, or pant leg, overlays viewed.
+Residuals: red far hand mostly occluded by the blue hand and torso with
+a fingertip portion visible, red far foot and both blue feet occluded,
+all named in the traces. pose_check persons=2 both sides. Both sides
+re-encoded together, WebP q100, metadata stripped; correct side smaller
+file again (tell now 11/13). Gate 2026-12-28, Gemini 3.5 Flash Lite,
+13 pairs: with images accuracy 0.808, double_hit 0.692; no images
+accuracy 0.423, double_hit 0.000. This pair: double-hit with images
+(A in normal order, B swapped), split without images.
