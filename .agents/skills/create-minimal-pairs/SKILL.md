@@ -31,6 +31,7 @@ Done when the frame shows the correct detail and its attribution is complete.
 
 Render the correct side from the source frame with `.agents/skills/mannequin-rerender/SKILL.md`, hero red and opponent blue.
 Produce the wrong side by editing the correct render so only the chosen detail changes, keeping framing, camera, occlusion, and every other limb fixed.
+Name the moved part's destination and the visible gap it must open, not just the direction: three edits failed to flare a tucked elbow until the prompt placed the elbow under the extended shoulder line with background visible between upper arm and ribs, and then one edit moved it with the rest of the frame untouched.
 Regenerate from the template plus source only when repeated edits fail to move the detail, and record the composition difference as a residual.
 A limb crossing the opponent's body line resists editing away, since every intermediate position still crosses that line; two edits of an armbar leg over the face only straightened it across the neck, so plan such a wrong side as a regeneration or pick a detail with somewhere unambiguous to go.
 Name the files `data_pairs/images/<id>-pair-a.webp` and `<id>-pair-b.webp`, with `<id>` an 8-char hex string.
