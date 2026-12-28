@@ -95,6 +95,29 @@ def _byte_identical_pair(data_dir: Path) -> None:
     )(data_dir)
 
 
+def _near_identical_pair(data_dir: Path) -> None:
+    """Re-encode side A as side B: bytes differ, no visible detail does."""
+    with Image.open(data_dir / "images" / "00001.jpg") as image:
+        image.save(data_dir / "images" / "00003.jpg", quality=40)
+    _pair_mutation(
+        choices=[
+            {"id": "a", "correct": True, "image": "images/00001.jpg"},
+            {"id": "b", "correct": False, "image": "images/00003.jpg"},
+        ],
+    )(data_dir)
+
+
+def _mismatched_format_pair(data_dir: Path) -> None:
+    with Image.open(data_dir / "images" / "00002.jpg") as image:
+        image.save(data_dir / "images" / "00003.png")
+    _pair_mutation(
+        choices=[
+            {"id": "a", "correct": True, "image": "images/00001.jpg"},
+            {"id": "b", "correct": False, "image": "images/00003.png"},
+        ],
+    )(data_dir)
+
+
 def test_validate_cli_passes_on_valid_dataset(tmp_path: Path) -> None:
     """`bjj-vqa validate` succeeds on valid data including youtu.be URLs."""
     data_dir = _copy_fixtures(tmp_path)
@@ -175,6 +198,9 @@ def test_validate_accepts_two_image_choices_without_main_image(
             ],
         ),
         _byte_identical_pair,
+        _near_identical_pair,
+        _mismatched_format_pair,
+        _pair_mutation(context="   "),
         _mismatched_size_pair,
         _reused_pair_image,
     ],

@@ -14,7 +14,7 @@ from urllib.parse import parse_qs, urlparse
 from datasets import Dataset, DatasetDict
 from huggingface_hub import CommitOperationAdd, HfApi, get_token
 from huggingface_hub.utils import HfHubHTTPError
-from PIL import Image
+from PIL import Image, ImageChops
 from pydantic import TypeAdapter, ValidationError
 
 from bjj_vqa.schema import Choice, SampleRecord, Source, get_data_dir
@@ -70,6 +70,12 @@ def _load_json_list(path: Path) -> list[object]:
     return TypeAdapter(list[object]).validate_python(raw)
 
 
+# Smallest legitimate pair changes 0.8% of pixels; a re-encode of the same
+# render changes ~0%. The floor only rejects pairs with no visible detail.
+MIN_CHANGED_SHARE = 0.001
+PIXEL_DIFF_THRESHOLD = 40
+
+
 def _pair_errors(record: SampleRecord, root_dir: Path) -> list[str]:
     """Check minimal-pair invariants for records with image choices.
 
@@ -87,7 +93,7 @@ def _pair_errors(record: SampleRecord, root_dir: Path) -> list[str]:
         return errors
     if record.image is not None:
         errors.append(f"  {record.id}: minimal pair must not set a main image")
-    if record.context is None:
+    if not (record.context or "").strip():
         errors.append(f"  {record.id}: minimal pair needs a context")
     if [c.id for c in choices] != ["a", "b"]:
         errors.append(f"  {record.id}: minimal pair choice ids must be a, b")
@@ -96,17 +102,42 @@ def _pair_errors(record: SampleRecord, root_dir: Path) -> list[str]:
         errors.append(f"  {record.id}: minimal pair images must differ")
         return errors
     files = [root_dir / path for path in paths if (root_dir / path).is_file()]
-    digests = {hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
-    if len(digests) == 1:
-        errors.append(f"  {record.id}: minimal pair images are byte-identical")
     if len(files) == pair_size:
-        with Image.open(files[0]) as first, Image.open(files[1]) as second:
-            if first.size != second.size:
-                errors.append(
-                    f"  {record.id}: minimal pair image sizes differ "
-                    f"({first.size} vs {second.size}), a visual tell",
-                )
+        errors.extend(_pair_image_errors(record.id, files[0], files[1]))
     return errors
+
+
+def _pair_image_errors(
+    record_id: str, first_path: Path, second_path: Path
+) -> list[str]:
+    """Check the two sides share an encoding and differ visibly."""
+    errors: list[str] = []
+    with Image.open(first_path) as first, Image.open(second_path) as second:
+        if first.format != second.format:
+            errors.append(
+                f"  {record_id}: minimal pair image formats differ "
+                f"({first.format} vs {second.format}), a visual tell",
+            )
+        if first.size != second.size:
+            errors.append(
+                f"  {record_id}: minimal pair image sizes differ "
+                f"({first.size} vs {second.size}), a visual tell",
+            )
+        elif _changed_share(first, second) < MIN_CHANGED_SHARE:
+            errors.append(
+                f"  {record_id}: minimal pair images are near-identical, "
+                "no visible detail differs",
+            )
+    return errors
+
+
+def _changed_share(first: Image.Image, second: Image.Image) -> float:
+    """Share of pixels differing materially, as pair_diff.py measures it."""
+    diff = ImageChops.difference(first.convert("RGB"), second.convert("RGB"))
+    mask = diff.convert("L").point(
+        lambda value: 255 if value > PIXEL_DIFF_THRESHOLD else 0,
+    )
+    return mask.histogram()[255] / (mask.width * mask.height)
 
 
 def _reuse_errors(
