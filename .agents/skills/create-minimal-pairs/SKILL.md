@@ -14,6 +14,7 @@ Scoring is double-hit: the pair runs in both side orders and counts only when bo
 Choose one mechanical detail with an unambiguous better side, such as a posted base hand, a forearm frame, head height for pressure, hip weight in a pin, or an elbow tucked to the ribs.
 The wrong side must be worse for a physical reason a coach would state in one sentence, not merely unusual or lower percentage.
 Check the wrong configuration is not itself a taught variant before rendering: a leg across the chest instead of the face in an armbar still pins, so that pair was rejected after two edits, while a leg lifted off the body entirely would have been unambiguous.
+Releasing one hand of a clasp leaves a hand-to-forearm grip, itself a taught lock, and releasing both hands in edits lost a hand from the render, so a clasp concept needs a wrong side where no grip remains and both hands stay accounted for.
 Reject concepts that need motion, that a text description resolves, or that ask whose limb is whose, since limb ownership is generic perception and stays out.
 Check coverage before authoring: spread pairs across subjects, levels, and gi versus no-gi, and alternate the correct side so A and B stay balanced.
 
@@ -107,7 +108,7 @@ A repeat with-image run scored identically with 5 of 68 answers
 flipping, so trust the aggregate and treat single-item gate outcomes
 as noisy.
 
-`validate` enforces the pair invariants: exactly two distinct image choices with ids a and b, equal dimensions, format, mode, and image metadata, sides differing in 0.1-15% of pixels (a re-encode of one render is not a pair, and a regenerated composition at 16.7% is not minimal), no image reused across pairs, no main image, non-blank context, record timestamp agreeing with the source URL, no unknown record fields, and no side named in the text or verdict named in a filename, since either leaks the answer without looking.
+`validate` enforces the pair invariants: exactly two distinct image choices with ids a and b, equal dimensions, format, mode, and image metadata, sides differing in 0.1-15% of pixels (a re-encode of one render is not a pair, and a regenerated composition at 16.7% is not minimal), no image reused across pairs, no main image, non-blank context, record timestamp agreeing with the source URL, no unknown record fields, no side named in the text or verdict named in a filename, since either leaks the answer without looking, no pair text duplicated from another pair, and no duplicated source entry leaving attribution ambiguous.
 The no-image ablation is the acceptance gate: double-hit stays near the 25% guessing floor, otherwise the text leaks and the pair gets rewritten or dropped.
 The with-image run shows the item is solvable by looking; a pair no model can solve while the anatomy audit passes is a finding about the model, and a pair a human cannot solve is a defect in the item.
 Record both numbers with the model name and date in `data_pairs/README.md`.

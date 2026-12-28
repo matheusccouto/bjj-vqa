@@ -179,6 +179,45 @@ def _good_bad_filename_pair(data_dir: Path) -> None:
     )(data_dir)
 
 
+def _win_lose_filename_pair(data_dir: Path) -> None:
+    shutil.copyfile(data_dir / "images" / "00001.jpg", data_dir / "images" / "win.jpg")
+    shutil.copyfile(
+        data_dir / "images" / "00002.jpg",
+        data_dir / "images" / "lose.jpg",
+    )
+    _pair_mutation(
+        choices=[
+            {"id": "a", "correct": True, "image": "images/win.jpg"},
+            {"id": "b", "correct": False, "image": "images/lose.jpg"},
+        ],
+    )(data_dir)
+
+
+def _duplicate_pair_text(data_dir: Path) -> None:
+    """Duplicate the first pair's text with different renders."""
+    _pair_mutation()(data_dir)
+    for source, name in (("00001.jpg", "00003.jpg"), ("00002.jpg", "00004.jpg")):
+        with Image.open(data_dir / "images" / source) as image:
+            image.save(data_dir / "images" / name, quality=50)
+    path = data_dir / "samples.json"
+    samples = json.loads(path.read_text(encoding="utf-8"))
+    twin = dict(samples[0])
+    twin["id"] = "pair-twin"
+    twin["choices"] = [
+        {"id": "a", "correct": True, "image": "images/00003.jpg"},
+        {"id": "b", "correct": False, "image": "images/00004.jpg"},
+    ]
+    samples.append(twin)
+    path.write_text(json.dumps(samples), encoding="utf-8")
+
+
+def _duplicate_source(data_dir: Path) -> None:
+    path = data_dir / "sources.json"
+    sources = json.loads(path.read_text(encoding="utf-8"))
+    sources.append({**sources[0], "title": "Other", "license_type": "permissioned"})
+    path.write_text(json.dumps(sources), encoding="utf-8")
+
+
 def test_validate_cli_passes_on_valid_dataset(tmp_path: Path) -> None:
     """`bjj-vqa validate` succeeds on valid data including youtu.be URLs."""
     data_dir = _copy_fixtures(tmp_path)
@@ -285,6 +324,24 @@ def test_validate_accepts_two_image_choices_without_main_image(
         _pair_mutation(context="You are red. The left one keeps the base."),
         _pair_mutation(question="Which configuration on the right serves you?"),
         lambda d: _mutate_first_sample(d, answer_note="B is the correct side"),
+        # Planted 2026-12-28 16:37: each escaped validate before this round.
+        _pair_mutation(context="You are red. The former configuration keeps base."),
+        _pair_mutation(context="You are red. The latter image is wrong."),
+        _pair_mutation(context="You are red. The upper image shows the base."),
+        _pair_mutation(context="You are red. The image above is correct."),
+        _pair_mutation(context="You are red. Answer A."),
+        _pair_mutation(context="You are red. Pick A to keep the base."),
+        _win_lose_filename_pair,
+        lambda d: _mutate_first_sample(
+            d,
+            source="https://www.youtube.com/watch?v=SzL_uObk8fk&t=1h0m10s",
+        ),
+        lambda d: _mutate_first_sample(
+            d,
+            source="https://www.youtube.com/watch?v=SzL_uObk8fk#t=999",
+        ),
+        _duplicate_pair_text,
+        _duplicate_source,
     ],
 )
 def test_validate_rejects_broken_dataset(

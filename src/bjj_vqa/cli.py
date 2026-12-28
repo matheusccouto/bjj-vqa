@@ -44,14 +44,18 @@ def _youtube_video_id(url: str) -> str | None:
 
 def _source_timestamp(url: str) -> int | None:
     """Seconds named by a YouTube ``t=`` parameter, when present."""
-    values = parse_qs(urlparse(url).query).get("t", [])
+    parsed = urlparse(url)
+    values = parse_qs(parsed.query).get("t", []) or parse_qs(parsed.fragment).get(
+        "t",
+        [],
+    )
     if not values:
         return None
-    match = re.fullmatch(r"(?:(\d+)m)?(\d+)s?", values[0])
+    match = re.fullmatch(r"(?:(\d+)h)?(?:(\d+)m)?(\d+)s?", values[0])
     if match is None:
         return None
-    minutes, seconds = match.groups()
-    return int(minutes or 0) * 60 + int(seconds)
+    hours, minutes, seconds = match.groups()
+    return int(hours or 0) * 3600 + int(minutes or 0) * 60 + int(seconds)
 
 
 def _image_to_data_uri(image_path: Path) -> str:
@@ -96,17 +100,19 @@ PIXEL_DIFF_THRESHOLD = 40
 # a paid model run. Limb sides ("your left hand") stay allowed.
 SIDE_LEAK_RE = re.compile(
     r"\b(?:option|image|choice|photo|picture|configuration)\s+(?:[ab]|one|two|1|2)\b"
-    r"|\b(?:first|second|left|right|top|bottom)\s+"
+    r"|\b(?:first|second|left|right|top|bottom|former|latter|upper|lower)\s+"
     r"(?:image|option|choice|photo|picture|configuration|one)\b"
     r"|\b(?:image|option|choice|photo|picture|configuration)\s+on\s+the\s+"
     r"(?:left|right)\b"
-    r"|\banswer\s+is\s+[ab]\b",
+    r"|\b(?:image|option|choice|photo|picture|configuration)\s+(?:above|below)\b"
+    r"|\b(?:answer|pick|choose|select)(?:\s+is)?\s+[ab]\b",
     re.IGNORECASE,
 )
 # A filename naming the verdict leaks wherever the dataset is browsed,
 # even when the prompt itself only embeds pixels.
 FILENAME_TELL_RE = re.compile(
-    r"correct|wrong|answer|(?<![a-z])(?:good|bad|better|worse|true|false)(?![a-z])",
+    r"correct|wrong|answer"
+    r"|(?<![a-z])(?:good|bad|better|worse|true|false|win|lose)(?![a-z])",
     re.IGNORECASE,
 )
 
@@ -234,6 +240,7 @@ def _validate_records(
     errors: list[str] = []
     seen_ids: set[str] = set()
     pair_image_digests: dict[str, str] = {}
+    pair_texts: dict[str, str] = {}
     root_dir = data_dir.resolve()
 
     for idx, raw in enumerate(raw_records, start=1):
@@ -265,6 +272,20 @@ def _validate_records(
 
         errors.extend(_pair_errors(record, root_dir))
         errors.extend(_reuse_errors(record, root_dir, pair_image_digests))
+        if any(
+            not isinstance(choice, str) and choice.image is not None
+            for choice in record.choices
+        ):
+            # Same context and question as another pair double-counts one
+            # item, however different the renders are.
+            text_key = " ".join(
+                f"{record.context or ''} {record.question}".casefold().split(),
+            )
+            owner = pair_texts.setdefault(text_key, record.id)
+            if owner != record.id:
+                errors.append(
+                    f"  {record.id}: minimal pair text duplicates {owner}",
+                )
         records.append(record)
 
     return records, errors
@@ -287,6 +308,12 @@ def _validate_sources(
 
     source_video_ids = {_youtube_video_id(s.url) for s in sources}
     source_urls = {s.url for s in sources}
+    if len(source_urls) != len(sources) or len(source_video_ids - {None}) != sum(
+        1 for s in sources if _youtube_video_id(s.url) is not None
+    ):
+        # Two entries for one video can disagree on creator or license,
+        # leaving attribution ambiguous.
+        errors.append("  sources.json: duplicate source entry")
 
     for record in records:
         # A timestamp disagreeing with the source URL points attribution
