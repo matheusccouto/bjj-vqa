@@ -362,5 +362,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=88s",
     "timestamp": 88
+  },
+  {
+    "id": "bd8be6a6-pair",
+    "image": null,
+    "context": "You are the red athlete on the bottom, flat on your back with the blue athlete draped across your chest and one of his legs trapped between yours while his free leg is on the ground beside you. Your goal is to keep him from freeing that leg and climbing into a mounted position.",
+    "question": "Which visible configuration better keeps the blue athlete from freeing his leg and climbing on top of you?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/bd8be6a6-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/bd8be6a6-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "advanced",
+    "category": "gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=zlKUG8Afb6A&t=335s",
+    "timestamp": 335
   }
 ]

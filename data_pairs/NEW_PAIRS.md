@@ -122,3 +122,24 @@ file again (tell now 11/13). Gate 2026-12-28, Gemini 3.5 Flash Lite,
 13 pairs: with images accuracy 0.808, double_hit 0.692; no images
 accuracy 0.423, double_hit 0.000. This pair: double-hit with images
 (A in normal order, B swapped), split without images.
+
+## bd8be6a6-pair (gi, zlKUG8Afb6A t=335, correct B, added 2026-12-28)
+
+Concept: pant-leg grip holding the free leg, second escapes pair and
+second advanced pair. Changed feature: red bottom athlete's near hand
+gripping the blue pant leg (B) vs the same hand released and resting idle
+flat on the ground beside the blue leg, touching nothing (A). Without the
+grip nothing stops the blue athlete using that leg to pry the trapped leg
+free and climb to mount. Changed-pixel share between sides 2.5%. Audit:
+chain count at full size plus zooms; first render had a third blue foot
+sticking up behind the hips and a red knee mound above the blue back,
+removed by single-detail edit before deriving the wrong side. Blind trace
+PASS on both sides, no extra hand, foot, head, sleeve, or pant leg,
+overlays viewed. Residuals: blue far arm and far leg entirely occluded by
+torso and red body, red far arm shoulder mass only, red far foot occluded
+by the blue shin, all named in the traces. pose_check persons=1 both
+(merged entangled pose). Both sides re-encoded together, WebP q100,
+metadata stripped; correct side smaller file again (tell now 12/14).
+Gate 2026-12-28, Gemini 3.5 Flash Lite, 14 pairs: with images accuracy
+0.786 double_hit 0.571; no images 0.464/0.000. This pair: double-hit with
+images, side-biased A without.

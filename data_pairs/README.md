@@ -46,3 +46,9 @@ Gate check 2026-12-28, Gemini 3.5 Flash Lite via OpenRouter, 13 pairs
 accuracy 0.808, double_hit 0.692; no images accuracy 0.423, double_hit
 0.000, at the guessing floor. The new pair itself double-hit with
 images and split without.
+
+Gate check 2026-12-28, Gemini 3.5 Flash Lite via OpenRouter, 14 pairs
+(second escapes and second advanced pair added, pant-leg grip holding the
+free leg): with images accuracy 0.786, double_hit 0.571; no images
+accuracy 0.464, double_hit 0.000, at the guessing floor. The new pair
+itself double-hit with images and was side-biased without.
