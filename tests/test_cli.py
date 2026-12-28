@@ -242,6 +242,8 @@ def test_validate_accepts_two_image_choices_without_main_image(
             answer="A",
         ),
         lambda d: _mutate_first_sample(d, question="   "),
+        # Attribution pointing at a different moment than the record claims.
+        lambda d: _mutate_first_sample(d, timestamp=71),
     ],
 )
 def test_validate_rejects_broken_dataset(

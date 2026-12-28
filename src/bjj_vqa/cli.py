@@ -42,6 +42,18 @@ def _youtube_video_id(url: str) -> str | None:
     return None
 
 
+def _source_timestamp(url: str) -> int | None:
+    """Seconds named by a YouTube ``t=`` parameter, when present."""
+    values = parse_qs(urlparse(url).query).get("t", [])
+    if not values:
+        return None
+    match = re.fullmatch(r"(?:(\d+)m)?(\d+)s?", values[0])
+    if match is None:
+        return None
+    minutes, seconds = match.groups()
+    return int(minutes or 0) * 60 + int(seconds)
+
+
 def _image_to_data_uri(image_path: Path) -> str:
     """Encode an image file as a data URI for inspect-ai HF Community Evals."""
     # inspect-ai's hf/ loader passes `input_image` directly to ContentImage(image=...),
@@ -257,6 +269,14 @@ def _validate_sources(
     source_urls = {s.url for s in sources}
 
     for record in records:
+        # A timestamp disagreeing with the source URL points attribution
+        # and frame checks at the wrong moment of the video.
+        named = _source_timestamp(record.source)
+        if named is not None and named != record.timestamp:
+            errors.append(
+                f"  {record.id}: timestamp {record.timestamp} disagrees "
+                f"with source t={named}s",
+            )
         vid = _youtube_video_id(record.source)
         if vid is not None:
             if vid not in source_video_ids:

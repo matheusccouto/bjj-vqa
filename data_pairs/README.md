@@ -173,9 +173,16 @@ images 0.500/0.061, below the 25% guessing floor. The new pair itself was
 side-biased A in both orders with images and without. Runs needed
 --max-tokens 512 and retries after 402 in-flight/credit errors.
 
-Gate check 2026-12-28, 34 pairs (sixth takedowns pair added, far hand
+Gate check 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 34 pairs (sixth takedowns pair added, far hand
 cupped on the back of the opponent's head controlling posture standing):
-pending. OpenRouter credits exhausted ($10.00 bought, $10.21 used); the
-with-image Gemini 3.5 Flash Lite run stopped at 42/68 samples before
-reaching the new pair, and pinning the provider to google-ai-studio does
-not bypass the credit check. Run both gates when credits return.
+with images accuracy 0.794, double_hit 0.735; no images 0.529/0.265, at
+the 25% guessing floor. The new pair double-hit with images and was a
+consistent double miss without, so it is validated. OpenRouter credits
+are exhausted, so gates moved to Hugging Face Inference Providers; this
+first full run calibrates against Gemini 3.5 Flash Lite double_hit 0.606
+on 33 pairs, and Qwen separates above it. A repeat with-image run scored
+identically (0.794/0.735) with 5 of 68 sample answers flipping, so the
+aggregate is stable while single items stay noisy. The log records no
+serving provider or cost. Run with `--max-tokens 2048
+--reasoning-effort low` and `HF_TOKEN` in the environment.

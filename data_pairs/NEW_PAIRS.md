@@ -571,7 +571,8 @@ viewed. Residual: red far elbow and wrist occluded by the heads on the
 correct side, hand visible on the blue skull and arm segment visible
 below it. pose_check persons=2 both sides. Both sides re-encoded
 together, WebP q100, metadata stripped; correct side smaller file again
-(tell now 28/34). Gate pending: OpenRouter credits exhausted
-($10.00 bought, $10.21 used), with-image run stopped at 42/68 samples
-and the new pair was not reached; provider pin to google-ai-studio does
-not bypass the credit check. Run both gates when credits return.
+(tell now 28/34). Gate 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via
+Hugging Face Inference Providers (OpenRouter credits exhausted), 34
+pairs: with images accuracy 0.794 double_hit 0.735; no images
+0.529/0.265, at the guessing floor. This pair: double-hit with images,
+consistent double miss without.
