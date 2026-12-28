@@ -209,3 +209,23 @@ re-encoded together, WebP q100, metadata stripped; correct side larger
 file this time (tell now 13/17). Gate 2026-12-28, Gemini 3.5 Flash Lite,
 17 pairs: with images accuracy 0.912 double_hit 0.824; no images
 0.500/0.059. This pair: double-hit with images, side-biased A without.
+
+## 002b95b9-pair (gi, jH06hsViwI4 t=120, correct B, added 2026-12-28)
+
+Concept: sleeve-cuff grip isolating the raised arm, third submissions and
+third advanced pair. Changed feature: red top athlete's near hand gripping
+the blue sleeve cuff and pulling the raised arm up between his legs (B) vs
+the same hand released and resting idle flat on his own raised knee, the
+blue cuff and fist untouched beside it (A). Without the grip nothing stops
+the blue athlete retracting that arm and recovering his position before the
+arm attack. Changed-pixel share between sides 2.1%. Audit: chain count at
+full size; exactly two visible hands in each render (red hand and blue
+fist), four feet, blind trace PASS on both sides with no correction, no
+extra hand, foot, head, sleeve, or pant leg, overlays viewed. Residuals:
+red far arm and blue far arm occluded by the torsos, blue hips occluded by
+the red legs, all named in the traces. pose_check persons=1 both sides
+(merged entangled pose). Both sides re-encoded together, WebP q100,
+metadata stripped; correct side smaller file again (tell now 14/18). Gate
+2026-12-28, Gemini 3.5 Flash Lite, 18 pairs: with images accuracy 0.806
+double_hit 0.667; no images 0.472/0.000. This pair: double-hit with images,
+side-biased A without.
