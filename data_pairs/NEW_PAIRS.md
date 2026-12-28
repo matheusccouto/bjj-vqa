@@ -776,3 +776,29 @@ stripped; correct side smaller file again (tell now 35/42). Gate
 Providers, 42 pairs: with images accuracy 0.798 double_hit 0.738; no
 images 0.464/0.190. This pair: double-hit with images, side-biased A
 without.
+
+## 32459e91-pair (gi, wU3qK1BlL_Y t=90, correct A, added 2026-12-28)
+
+Concept: foot planted on the standing passer's hip from seated guard,
+eighth guard pair and first subject past seven. Changed feature: red
+seated athlete's raised leg with the sole of the foot planted flat
+against the front of the blue athlete's near hip and thigh (A) vs the
+same knee raised but the shin hanging idle in the air, foot dangling
+below the blue hip touching nothing (B). Without the foot pushing the
+hip away nothing stops the blue athlete stepping in past the legs
+instead of being kept at distance while the red athlete posts and
+grips. The frame already sat in `data/` as 4a7ed309 and its source was
+already attributed in `data_pairs/sources.json`. Changed-pixel share
+between sides 2.4%. Audit: blind trace PASS on both sides without
+correction, overlays viewed, exactly two red hands and two red feet,
+one visible blue hand gripping the red pant leg at the knee and two
+blue feet per render. Residuals: blue far arm occluded behind the
+torso, near arm, and red shin; red low knee occluded behind the raised
+thigh, all named in the traces. pose_check persons=2 both sides. Both
+sides re-encoded together, WebP q100, metadata stripped; correct side
+smaller file again (tell now 36/43). Gate 2026-12-28,
+Qwen/Qwen4-35B-A3B:cheapest via Hugging Face Inference Providers, 43
+pairs: with images accuracy 0.826 double_hit 0.744; no images
+0.512/0.256, at the 25% guessing floor. This pair double-hit with
+images and also without, where the two prompts are identical text, so
+the flip is model noise, not a text leak.

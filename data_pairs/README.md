@@ -243,3 +243,10 @@ escaping underneath, seven pairs in every subject): with images
 accuracy 0.798 double_hit 0.738; no images 0.464/0.190, below the 25%
 guessing floor. The new pair itself double-hit with images and was
 side-biased A without.
+
+Gate check 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 43 pairs (eighth guard pair added, foot planted on
+the standing passer's hip from seated guard): with images accuracy
+0.826, double_hit 0.744; no images 0.512/0.256, at the 25% guessing
+floor. The new pair itself double-hit with images and without, on
+identical no-image prompts, so the flip is model noise.

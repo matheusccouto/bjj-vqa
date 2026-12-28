@@ -1174,5 +1174,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=AybfgO8HO6o&t=34s",
     "timestamp": 34
+  },
+  {
+    "id": "32459e91-pair",
+    "image": null,
+    "context": "You are the red athlete seated on the ground facing the blue athlete, who stands bent over you trying to get past your legs. Your goal is to keep him at distance and stop him stepping in past your legs.",
+    "question": "Which visible configuration better lets you keep him at distance and stop him stepping in?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/32459e91-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/32459e91-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=90s",
+    "timestamp": 90
   }
 ]
