@@ -950,5 +950,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=46s",
     "timestamp": 46
+  },
+  {
+    "id": "0420c8d3-pair",
+    "image": null,
+    "context": "You are the red athlete on top, leaning over the blue athlete, who lies on his back underneath you with his head turned toward you and his legs folded under your hips. Your goal is to keep his upper body controlled flat so he cannot turn in or recover his guard while you work past his legs.",
+    "question": "Which visible configuration better keeps his upper body controlled flat so he cannot turn in or recover his guard while you work past his legs?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/0420c8d3-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/0420c8d3-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=jH06hsViwI4&t=65s",
+    "timestamp": 65
   }
 ]

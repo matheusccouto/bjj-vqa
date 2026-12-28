@@ -186,3 +186,10 @@ identically (0.794/0.735) with 5 of 68 sample answers flipping, so the
 aggregate is stable while single items stay noisy. The log records no
 serving provider or cost. Run with `--max-tokens 2048
 --reasoning-effort low` and `HF_TOKEN` in the environment.
+
+Gate check 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 35 pairs (sixth passing pair added, hands clasped
+locking the head-and-arm control while passing): with images accuracy
+0.800, double_hit 0.743; no images 0.471/0.200, below the 25% guessing
+floor. The new pair itself double-hit with images and was a consistent
+double miss without.

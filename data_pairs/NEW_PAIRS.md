@@ -576,3 +576,28 @@ Hugging Face Inference Providers (OpenRouter credits exhausted), 34
 pairs: with images accuracy 0.794 double_hit 0.735; no images
 0.529/0.265, at the guessing floor. This pair: double-hit with images,
 consistent double miss without.
+
+## 0420c8d3-pair (gi, jH06hsViwI4 t=65, correct A, added 2026-12-28)
+
+Concept: hands clasped together locking the head-and-arm control while
+passing, sixth passing pair. Changed feature: red top athlete's two hands
+clasped tightly together beside the blue head, one arm across the neck and
+the other under the near armpit (A) vs the near hand released from the
+clasp and resting idle flat on his own extended thigh, the far hand left
+alone unclasped under the blue head (B). Without the clasp nothing locks
+the head and near arm together, so the blue athlete can turn in, free his
+head, and recover his guard. First render put the clasp over the red
+athlete's own knee and was regenerated with an explicit spatial layout;
+first wrong-side edit grew a third red hand under the blue head and was
+rejected and re-edited naming both arms. Changed-pixel share between
+sides 4.2%. Audit: chain count at full size; blind trace PASS on both
+sides, exactly two red hands and two red feet in each render, one visible
+blue hand in the wrong side and none in the correct side, overlays viewed.
+Residuals: blue arms and legs mostly occluded under the red torso and
+near leg, red far wrist occluded by the blue head on both sides.
+pose_check persons=1 both sides (merged entangled pose). Both sides
+re-encoded together, WebP q100, metadata stripped; correct side smaller
+file again (tell now 29/35). Gate 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest
+via Hugging Face Inference Providers, 35 pairs: with images accuracy
+0.800 double_hit 0.743; no images 0.471/0.200, below the 25% guessing
+floor. This pair: double-hit with images, consistent double miss without.
