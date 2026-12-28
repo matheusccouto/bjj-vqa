@@ -221,3 +221,10 @@ advanced pair added, deep collar grip from in front of the turtled
 athlete): with images accuracy 0.808, double_hit 0.744; no images
 0.436/0.179, below the 25% guessing floor. The new pair itself
 double-hit with images and was a consistent double miss without.
+
+Gate check 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 40 pairs (seventh takedowns pair added, wide
+staggered base while finishing with the leg trapped): with images
+accuracy 0.850 double_hit 0.775; no images 0.412/0.175, below the 25%
+guessing floor. The new pair itself was side-biased B with images and a
+consistent double miss without.

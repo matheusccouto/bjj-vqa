@@ -697,3 +697,25 @@ q100, metadata stripped; correct side smaller file again (tell now
 Inference Providers, 39 pairs: with images accuracy 0.808 double_hit
 0.744; no images 0.436/0.179, below the guessing floor. This pair:
 double-hit with images and a consistent double miss without.
+
+## 72023c65-pair (no_gi, fwDHb2y6Xqw t=227, correct B, added 2026-12-28)
+
+Concept: wide staggered base while finishing with the captured leg
+trapped, seventh takedowns pair, fourth no-gi pair. Changed feature:
+red standing athlete's feet planted far apart, near foot in the
+foreground and rear leg reaching back with its foot planted behind him
+(B) vs the same rear leg gathered in with both feet close together side
+by side under his hips (A). With the feet together there is no base
+behind him, so the blue athlete underneath can off-balance him backward
+instead of being finished. Changed-pixel share between sides 2.5%.
+Audit: chain count at full size; blind trace PASS on both sides with no
+correction, exactly two blue fists and two feet per athlete in each
+render, no red hand visible (both occluded behind the raised blue leg
+and torso), overlays viewed. Residuals: red far arm entirely occluded,
+blue far leg hip and knee occluded by the red legs, both named in the
+traces. pose_check persons=2 both sides. Both sides re-encoded
+together, WebP q100, metadata stripped; correct side larger file this
+time (tell now 33/40). Gate 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via
+Hugging Face Inference Providers, 40 pairs: with images accuracy 0.850
+double_hit 0.775; no images 0.412/0.175. This pair: side-biased B with
+images, consistent double miss without.

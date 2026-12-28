@@ -1090,5 +1090,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=9pt9nMWSeeQ&t=63s",
     "timestamp": 63
+  },
+  {
+    "id": "72023c65-pair",
+    "image": null,
+    "context": "You are the red athlete standing bent over the blue athlete, who is on his back with one leg raised and trapped against your hip. Your goal is to finish putting him down and stay standing while he tries to off-balance you.",
+    "question": "Which visible configuration better lets you stay standing and finish while he tries to off-balance you?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/72023c65-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/72023c65-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "no_gi",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=227s",
+    "timestamp": 227
   }
 ]
