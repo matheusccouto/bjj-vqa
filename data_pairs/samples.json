@@ -502,5 +502,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=jH06hsViwI4&t=120s",
     "timestamp": 120
+  },
+  {
+    "id": "7f6ea6ef-pair",
+    "image": null,
+    "context": "You are the red athlete on your back underneath the blue athlete, who is kneeling over you driving his weight down toward your head and shoulders. Your goal is to keep his weight off you and make space to escape before he settles his pressure.",
+    "question": "Which visible configuration better keeps his weight off you while you work to escape?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/7f6ea6ef-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/7f6ea6ef-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=zlKUG8Afb6A&t=391s",
+    "timestamp": 391
   }
 ]

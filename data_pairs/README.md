@@ -78,3 +78,9 @@ no images accuracy 0.472, double_hit 0.000, at the guessing floor. The new
 pair itself double-hit with images and was side-biased without. The
 with-image aggregate fell from the previous run's 0.912/0.824 on other
 pairs flipping, so single-run aggregates carry large model variance.
+
+Gate check 2026-12-28, Gemini 3.5 Flash Lite via OpenRouter, 19 pairs
+(third escapes pair added, hand frame on the top athlete's upper arm):
+with images accuracy 0.789, double_hit 0.684; no images accuracy 0.526,
+double_hit 0.053, below the 25% guessing floor. The new pair itself was
+side-biased A in both orders with images and without.

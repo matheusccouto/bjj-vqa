@@ -229,3 +229,23 @@ metadata stripped; correct side smaller file again (tell now 14/18). Gate
 2026-12-28, Gemini 3.5 Flash Lite, 18 pairs: with images accuracy 0.806
 double_hit 0.667; no images 0.472/0.000. This pair: double-hit with images,
 side-biased A without.
+
+## 7f6ea6ef-pair (gi, zlKUG8Afb6A t=391, correct A, added 2026-12-28)
+
+Concept: hand frame on the top athlete's upper arm while escaping, third
+escapes pair. Changed feature: red bottom athlete's raised hand pressed
+flat against the blue upper arm, framing the weight away (A) vs the same
+hand lowered idle flat on the ground in front of his own chest, touching
+nothing (B). Without the frame nothing deters the blue athlete driving
+forward and settling his chest pressure. Changed-pixel share between
+sides 3.4%. Audit: chain count at full size plus zoom on the hands; blind
+trace PASS on both sides with no correction, no extra hand, foot, head,
+sleeve, or pant leg, overlays viewed. Residuals: blue far hand and one
+red foot occluded by the torsos and the blue shin, blue far arm more
+visible in B once the red arm lowers, all named in the traces.
+pose_check persons=1 both sides (merged entangled pose). Both sides
+re-encoded together, WebP q100, metadata stripped; correct side smaller
+file again (tell now 15/19). Gate 2026-12-28, Gemini 3.5 Flash Lite,
+19 pairs: with images accuracy 0.789 double_hit 0.684; no images
+0.526/0.053. This pair: side-biased A in both orders with images and
+without.
