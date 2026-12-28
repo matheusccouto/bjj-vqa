@@ -866,5 +866,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=114s",
     "timestamp": 114
+  },
+  {
+    "id": "8ee688ac-pair",
+    "image": null,
+    "context": "You are the red athlete on the bottom, lying on your back with your legs raised around the blue athlete's head and one of his arms while he kneels over you. Your goal is to keep him trapped there and finish the choke.",
+    "question": "Which visible configuration better keeps him trapped there so you can finish the choke?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/8ee688ac-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/8ee688ac-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "advanced",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=224s",
+    "timestamp": 224
   }
 ]

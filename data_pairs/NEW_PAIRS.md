@@ -511,3 +511,25 @@ file again (tell now 25/31). Gate 2026-12-28, Gemini 3.5 Flash Lite, 31
 pairs: with images accuracy 0.823 double_hit 0.710; no images
 0.516/0.097, below the 25% guessing floor (two retries after 402
 in-flight). This pair: side-biased B with images, split without.
+
+## 8ee688ac-pair (gi, SzL_uObk8fk t=224, correct B, added 2026-12-28)
+
+Concept: ankle locked behind the opposite knee closing the leg choke from
+the bottom, sixth submissions and ninth advanced pair. Changed feature:
+red bottom athlete's raised legs crossed and locked at the top, ankle
+hooked behind the opposite knee with both feet together (B) vs the same
+legs uncrossed, the upper foot hanging loose in the air beside the shin
+with white background between the two feet (A). Without the lock nothing
+closes the loop around the blue head and trapped arm, so the blue athlete
+can posture up, pull his head free, and escape instead of being choked.
+Changed-pixel share between sides 2.5%. Audit: chain count at full size;
+blind trace PASS on both sides with no correction, exactly two red hands,
+one visible blue hand, and two feet per athlete in each render, overlays
+viewed. Residuals: blue far arm occluded between the bodies, red far
+shoulder and elbow occluded behind the blue posted arm and red hip, both
+named in the traces. pose_check persons=2 both sides. Both sides
+re-encoded together, WebP q100, metadata stripped; correct side smaller
+file again (tell now 26/32). Gate 2026-12-28, Gemini 3.5 Flash Lite, 32
+pairs: with images accuracy 0.719 double_hit 0.562; no images
+0.516/0.125, below the 25% guessing floor. This pair: side-biased A with
+images and without.
