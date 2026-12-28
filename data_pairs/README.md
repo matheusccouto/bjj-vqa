@@ -165,3 +165,10 @@ the opposite knee closing the leg choke from the bottom): with images
 accuracy 0.719, double_hit 0.562; no images 0.516/0.125, below the 25%
 guessing floor. The new pair itself was side-biased A in both orders
 with images and without.
+
+Gate check 2026-12-28, Gemini 3.5 Flash Lite via OpenRouter, 33 pairs
+(sixth controls pair added, near hand pressed on the turtled athlete's
+hip anchoring it): with images accuracy 0.773, double_hit 0.606; no
+images 0.500/0.061, below the 25% guessing floor. The new pair itself was
+side-biased A in both orders with images and without. Runs needed
+--max-tokens 512 and retries after 402 in-flight/credit errors.

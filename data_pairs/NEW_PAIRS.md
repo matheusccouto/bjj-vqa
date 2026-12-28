@@ -533,3 +533,22 @@ file again (tell now 26/32). Gate 2026-12-28, Gemini 3.5 Flash Lite, 32
 pairs: with images accuracy 0.719 double_hit 0.562; no images
 0.516/0.125, below the 25% guessing floor. This pair: side-biased A with
 images and without.
+
+## 8a47cb40-pair (gi, L9Pl-4-fhvw t=91, correct A, added 2026-12-28)
+
+Concept: near hand pressed on the turtled athlete's hip, sixth controls
+pair, beginner. Changed feature: red crouched athlete's near hand pressed
+flat against the blue hip and thigh, anchoring the hips (A) vs the same
+hand released and resting idle on his own raised knee, the blue hip
+untouched (B). Without the hand on the hip nothing denies the blue
+athlete the hip-line space to recover his base or turn in. Changed-pixel
+share between sides 1.9%. Audit: chain count at full size; blind trace
+PASS on both sides with no correction, exactly two hands per athlete and
+one visible foot in each render, overlays viewed. Residuals: red kneeling
+foot and both blue feet occluded under the folded legs, blue far leg
+occluded by the near leg and red athlete, all named in the traces.
+pose_check persons=2 both sides. Both sides re-encoded together, WebP
+q100, metadata stripped; correct side smaller file again (tell now 27/33).
+Gate 2026-12-28, Gemini 3.5 Flash Lite, 33 pairs: with images accuracy
+0.773 double_hit 0.606; no images 0.500/0.061, below the 25% guessing
+floor. This pair: side-biased A with images and without.
