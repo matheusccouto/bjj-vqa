@@ -270,3 +270,25 @@ sides re-encoded together, WebP q100, metadata stripped; correct side
 smaller file again (tell now 16/20). Gate 2026-12-28, Gemini 3.5 Flash
 Lite, 20 pairs: with images accuracy 0.850 double_hit 0.700; no images
 0.425/0.000. This pair: double-hit with images, side-biased A without.
+
+## af300f3d-pair (gi, isOH_Dipwnk t=368, correct A, added 2026-12-28)
+
+Concept: hand cupped against the jaw pushing the head up and away while
+the leg is captured, fourth takedowns and fourth advanced pair. Changed
+feature: red defender's hand cupped against the blue jaw, pushing the
+head up to break posture (A) vs the same hand flat on the crown of the
+blue head pressing straight down (B). Pressing down keeps the head tight
+to the chest and helps the lift; pushing the jaw up and away breaks the
+attacker's alignment. Changed-pixel share between sides 1.8%. Audit:
+first render's peeking red foot read as a hand and was removed, which
+left the raised leg ending in a closed cuff with no foot; blind trace
+FAILed both sides on the missing foot, fixed by the same single-detail
+edit on both sides adding the foot below the cuff. Wrong-side derivation
+first produced a second folded red forearm, removed by edit. Blind trace
+PASS on both sides after the foot fix, overlays viewed, exactly three
+visible hands and four visible feet in each render. Residuals: red far
+arm and hand occluded behind the blue athlete. pose_check persons=2 both
+sides. Both sides re-encoded together, WebP q100, metadata stripped;
+correct side smaller file again (tell now 17/21). Gate 2026-12-28, Gemini
+3.5 Flash Lite, 21 pairs: with images accuracy 0.833 double_hit 0.714;
+no images 0.476/0.000. This pair: side-biased in both runs.

@@ -558,5 +558,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=jH06hsViwI4&t=75s",
     "timestamp": 75
+  },
+  {
+    "id": "af300f3d-pair",
+    "image": null,
+    "context": "You are the red athlete standing on one leg. The blue athlete has captured your other leg, is bent forward against your chest holding it with both hands, and is trying to lift you and finish the takedown. Your goal is to break his posture and stop the lift so you can free your leg.",
+    "question": "Which visible configuration better breaks his posture and stops the lift?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/af300f3d-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/af300f3d-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "advanced",
+    "category": "gi",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=368s",
+    "timestamp": 368
   }
 ]
