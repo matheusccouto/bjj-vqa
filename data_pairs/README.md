@@ -23,3 +23,9 @@ residuals live in `data_pilot/manifest.json`. Five more pairs were authored
 Gate check 2026-12-27, DeepSeek V4.1 Flash 1214, 10 pairs: with images
 accuracy 0.85, double_hit 0.80; no images accuracy 0.55, double_hit 0.30,
 near the 25% guessing floor.
+
+Gate check 2026-12-28, Gemini 3.5 Flash Lite via OpenRouter, 11 pairs
+(first submissions pair added): with images accuracy 0.818, double_hit
+0.636; no images accuracy 0.500, double_hit 0.000, at the guessing floor
+with total side bias. Second model on the gate; DeepSeek scored 0.80
+double_hit on the earlier 10 pairs.

@@ -55,3 +55,24 @@ the body and is far weaker. Residual: B was generated from template plus
 source with the flare as primary pose after three edit attempts failed to
 move the elbow, so composition differs slightly from A; pose_check
 persons=2 in A, 1 in B.
+
+## 0d82e33c-pair (gi, SzL_uObk8fk t=182, correct B, added 2026-12-28)
+
+Concept: foot on the hip in the triangle setup. Changed feature: red
+bottom athlete's free foot planted flat pressing the blue hip (B) vs the
+same foot lowered flat on the ground beside the blue knee, touching
+nothing (A). Without the foot on the hip there is no push to angle off
+and stop the blue athlete driving forward and stacking. Changed-pixel
+share between sides 3.5%. Audit: chain inventory plus two blind traces;
+no extra hand, foot, head, sleeve, or pant leg in either trace. First
+trace flagged the blue sleeve ending with no hand, fixed by a
+single-detail edit completing that arm (hand gripping his own leg)
+before deriving the wrong side from the fixed render. Residuals: far
+blue arm occluded by torso and red leg, far blue knee only a tip behind
+the visible sleeve with shin occluded by the near leg; a further edit to
+expose that leg removed the far foot and was discarded. pose_check
+persons=1 correct, 2 wrong (merged entangled pose). Gate 2026-12-28,
+Gemini 3.5 Flash Lite, 11 pairs: with images accuracy 0.818, double_hit
+0.636; no images accuracy 0.500, double_hit 0.000. This pair: answered B
+in both orders with images (side bias, no double hit), A in both orders
+without images.
