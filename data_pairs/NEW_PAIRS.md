@@ -552,3 +552,26 @@ q100, metadata stripped; correct side smaller file again (tell now 27/33).
 Gate 2026-12-28, Gemini 3.5 Flash Lite, 33 pairs: with images accuracy
 0.773 double_hit 0.606; no images 0.500/0.061, below the 25% guessing
 floor. This pair: side-biased A with images and without.
+
+## a462d5f0-pair (no_gi, fwDHb2y6Xqw t=46, correct B, added 2026-12-28)
+
+Concept: far hand cupped on the back of the opponent's head controlling
+posture standing, sixth takedowns pair, beginner. Changed feature: red
+athlete's far hand cupped firmly on the back of the blue head (B) vs the
+same hand released and resting idle on his own front thigh, the blue head
+untouched (A); the near-hand wrist grip is identical on both sides.
+Without the hand behind the head nothing controls the blue posture, so he
+can posture up, pull his head free, and deny the snap-down that sets up
+the takedown. Changed-pixel share between sides 0.8%, the most minimal
+pair so far. First wrong-side edit also dropped the wrist grip, leaving
+the red athlete with one visible arm; rejected and re-edited naming both
+arms. Audit: chain count at full size; blind trace PASS on both sides,
+exactly two hands and two feet per athlete in each render, overlays
+viewed. Residual: red far elbow and wrist occluded by the heads on the
+correct side, hand visible on the blue skull and arm segment visible
+below it. pose_check persons=2 both sides. Both sides re-encoded
+together, WebP q100, metadata stripped; correct side smaller file again
+(tell now 28/34). Gate pending: OpenRouter credits exhausted
+($10.00 bought, $10.21 used), with-image run stopped at 42/68 samples
+and the new pair was not reached; provider pin to google-ai-studio does
+not bypass the credit check. Run both gates when credits return.

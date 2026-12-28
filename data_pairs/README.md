@@ -172,3 +172,10 @@ hip anchoring it): with images accuracy 0.773, double_hit 0.606; no
 images 0.500/0.061, below the 25% guessing floor. The new pair itself was
 side-biased A in both orders with images and without. Runs needed
 --max-tokens 512 and retries after 402 in-flight/credit errors.
+
+Gate check 2026-12-28, 34 pairs (sixth takedowns pair added, far hand
+cupped on the back of the opponent's head controlling posture standing):
+pending. OpenRouter credits exhausted ($10.00 bought, $10.21 used); the
+with-image Gemini 3.5 Flash Lite run stopped at 42/68 samples before
+reaching the new pair, and pinning the provider to google-ai-studio does
+not bypass the credit check. Run both gates when credits return.
