@@ -586,5 +586,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=368s",
     "timestamp": 368
+  },
+  {
+    "id": "537ca1b6-pair",
+    "image": null,
+    "context": "You are the red athlete standing upright. The blue athlete is draped over your shoulder with an arm wrapped around your neck, squeezing, while one of his legs is raised off the ground against your waist. Your goal is to break his base and posture so the squeeze loses power and you can escape.",
+    "question": "Which visible configuration better breaks his base and posture while you escape?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/537ca1b6-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/537ca1b6-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "advanced",
+    "category": "no_gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=417s",
+    "timestamp": 417
   }
 ]

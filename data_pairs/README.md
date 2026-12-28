@@ -96,3 +96,9 @@ Gate check 2026-12-28, Gemini 3.5 Flash Lite via OpenRouter, 21 pairs
 jaw pushing the head up while the leg is captured): with images accuracy
 0.833, double_hit 0.714; no images 0.476/0.000, at the guessing floor.
 The new pair itself was side-biased in both runs.
+
+Gate check 2026-12-28, Gemini 3.5 Flash Lite via OpenRouter, 22 pairs
+(fourth escapes and fifth advanced pair added, hand gripping the raised
+leg while escaping a standing squeeze): with images accuracy 0.795,
+double_hit 0.636; no images 0.523/0.045, below the 25% guessing floor.
+The new pair itself double-hit with images and split without.

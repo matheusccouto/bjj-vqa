@@ -292,3 +292,26 @@ sides. Both sides re-encoded together, WebP q100, metadata stripped;
 correct side smaller file again (tell now 17/21). Gate 2026-12-28, Gemini
 3.5 Flash Lite, 21 pairs: with images accuracy 0.833 double_hit 0.714;
 no images 0.476/0.000. This pair: side-biased in both runs.
+
+## 537ca1b6-pair (no_gi, fwDHb2y6Xqw t=417, correct B, added 2026-12-28)
+
+Concept: hand gripping the raised leg while escaping a standing squeeze,
+fourth escapes and fifth advanced pair, second no-gi pair. Changed
+feature: red standing athlete's right hand gripping the underside of the
+blue raised leg, holding it up off the ground (B) vs the same hand
+released and resting idle flat on his own red shorts, the blue leg raised
+and untouched (A). Without the grip nothing stops the blue athlete
+planting that foot, recovering base, and driving the squeeze. Changed-
+pixel share between sides 1.0%, the most minimal pair so far. Audit:
+chain count at full size plus zoom; first render had a third blue hand
+peeking from behind the blue shorts, removed by single-detail edit
+before deriving the wrong side. Blind trace PASS on both sides, exactly
+four visible hands and four visible feet in each render, overlays viewed.
+Residuals: blue head and neck entirely occluded behind the red head and
+blue torso, red far shoulder and elbow occluded by the blue torso with
+only the hand emerging at the clasp, all named in the traces.
+pose_check persons=1 both sides (merged entangled pose). Both sides
+re-encoded together, WebP q100, metadata stripped; correct side smaller
+file again (tell now 18/22). Gate 2026-12-28, Gemini 3.5 Flash Lite,
+22 pairs: with images accuracy 0.795 double_hit 0.636; no images
+0.523/0.045. This pair: double-hit with images, split without.
