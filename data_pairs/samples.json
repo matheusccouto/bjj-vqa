@@ -530,5 +530,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=zlKUG8Afb6A&t=391s",
     "timestamp": 391
+  },
+  {
+    "id": "1ccd60e6-pair",
+    "image": null,
+    "context": "You are the red athlete on top, leaning over the blue athlete, who is on his back underneath you with one arm raised between you. Your goal is to keep control of his upper body and stop him driving underneath you while you work to get past his legs.",
+    "question": "Which visible configuration better keeps control of his upper body while you pass?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/1ccd60e6-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/1ccd60e6-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=jH06hsViwI4&t=75s",
+    "timestamp": 75
   }
 ]

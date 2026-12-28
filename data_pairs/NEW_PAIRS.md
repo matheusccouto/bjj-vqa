@@ -249,3 +249,24 @@ file again (tell now 15/19). Gate 2026-12-28, Gemini 3.5 Flash Lite,
 19 pairs: with images accuracy 0.789 double_hit 0.684; no images
 0.526/0.053. This pair: side-biased A in both orders with images and
 without.
+
+## 1ccd60e6-pair (gi, jH06hsViwI4 t=75, correct B, added 2026-12-28)
+
+Concept: sleeve-cuff grip pulling the raised arm up while passing, third
+passing pair. Changed feature: red top athlete's near hand gripping the
+blue sleeve cuff and pulling it upward beside the blue fist (B) vs the same
+hand released and resting idle flat on his own red thigh, the blue cuff
+hanging loose and untouched (A). Without the grip nothing stops the blue
+athlete driving that arm underneath and recovering his upper body before
+the pass. Changed-pixel share between sides 1.2%, the second most minimal
+pair so far. Audit: chain count at full size; first render had a small blue
+fingertip fragment peeking from behind the red extended leg, removed by
+single-detail edit before deriving the wrong side. Blind trace PASS on both
+sides, exactly two visible hands in each render, no extra hand, foot, head,
+sleeve, or pant leg, overlays viewed. Residuals: red far arm, blue far arm,
+and blue far leg entirely occluded by the torsos and red legs, all named in
+the traces. pose_check persons=1 both sides (merged entangled pose). Both
+sides re-encoded together, WebP q100, metadata stripped; correct side
+smaller file again (tell now 16/20). Gate 2026-12-28, Gemini 3.5 Flash
+Lite, 20 pairs: with images accuracy 0.850 double_hit 0.700; no images
+0.425/0.000. This pair: double-hit with images, side-biased A without.
