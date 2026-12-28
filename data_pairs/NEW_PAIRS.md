@@ -468,3 +468,25 @@ q100, metadata stripped; correct side larger file this time (tell now
 23/29). Gate 2026-12-28, Gemini 3.5 Flash Lite, 29 pairs: with images
 accuracy 0.707 double_hit 0.586; no images 0.534/0.138. This pair:
 double-hit with images, side-biased A without.
+
+## 1e0c806c-pair (gi, jH06hsViwI4 t=29, correct B, added 2026-12-28)
+
+Concept: extended base leg posted wide while passing, fifth passing pair,
+completing five pairs in every subject. Changed feature: red top athlete's
+right leg extended out to the side with the foot planted flat and wide on
+the ground as a base post (B) vs the same leg folded under him, right knee
+down on the ground gathered narrowly beside the other knee and the foot
+tucked behind it, no leg posted out (A). Without the posted leg nothing
+braces that side, so the blue athlete underneath can roll or sweep him
+toward the unposted side. A first wrong-side edit raised the knee with the
+foot planted close, which is itself a taught combat base, and was redone
+with the knee down. Changed-pixel share between sides 3.3%. Audit: chain
+count at full size; blind trace PASS on both sides with no correction,
+exactly two hands per athlete and one visible foot in each render, overlays
+viewed. Residuals: blue feet and hips occluded behind the red kneeling leg,
+red kneeling foot occluded, both named in the traces. pose_check persons=1
+both sides (merged entangled pose). Both sides re-encoded together, WebP
+q100, metadata stripped; correct side smaller file again (tell now 24/30).
+Gate 2026-12-28, Gemini 3.5 Flash Lite, 30 pairs: with images accuracy
+0.767 double_hit 0.600; no images 0.533/0.133, below the 25% guessing
+floor. This pair: side-biased A in both orders with images and without.
