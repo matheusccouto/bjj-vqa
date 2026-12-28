@@ -1146,5 +1146,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=162s",
     "timestamp": 162
+  },
+  {
+    "id": "aa4256f1-pair",
+    "image": null,
+    "context": "You are the red athlete on your back underneath the blue athlete, who is bent over you with his hips raised and his weight driving forward. Your goal is to stop him settling past your legs and recover your position.",
+    "question": "Which visible configuration better lets you stop him settling past your legs and recover?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/aa4256f1-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/aa4256f1-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "advanced",
+    "category": "gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=AybfgO8HO6o&t=34s",
+    "timestamp": 34
   }
 ]

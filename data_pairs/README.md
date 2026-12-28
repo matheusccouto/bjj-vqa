@@ -235,3 +235,11 @@ pair added, posted foot blocking the hook while passing): with images
 accuracy 0.878 double_hit 0.805; no images 0.524/0.293, near the 25%
 guessing floor. The new pair itself double-hit with images and was
 side-biased A without.
+
+Gate check 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 42 pairs (seventh escapes and fourteenth advanced
+pair added, foot planted on the passer's leg stretching his base while
+escaping underneath, seven pairs in every subject): with images
+accuracy 0.798 double_hit 0.738; no images 0.464/0.190, below the 25%
+guessing floor. The new pair itself double-hit with images and was
+side-biased A without.

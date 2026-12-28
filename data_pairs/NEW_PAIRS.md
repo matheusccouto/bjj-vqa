@@ -747,3 +747,32 @@ Gate 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face Inference
 Providers, 41 pairs: with images accuracy 0.878 double_hit 0.805; no
 images 0.524/0.293. This pair: double-hit with images, side-biased A
 without.
+
+## aa4256f1-pair (gi, AybfgO8HO6o t=34, correct B, added 2026-12-28)
+
+Concept: foot planted on the passer's leg stretching his base while
+escaping underneath, seventh escapes and fourteenth advanced pair,
+completing seven pairs in every subject. Changed feature: red bottom
+athlete's extended leg with the sole of the foot planted flat against
+the front of the blue athlete's leg (B) vs the same leg lowered with
+the foot resting idle on the ground beside the blue foot, pushing
+nothing (A). Without the foot stretching that leg away nothing stops
+the blue athlete stepping in, settling his weight, and completing the
+pass instead of being kept at distance while the red athlete recovers.
+The frame already sat in `data/` labeled guard; the escape-from-the-pass
+concept is escapes. Changed-pixel share between sides 3.6%. Audit:
+first render's blue sleeve ended in a handless cuff with a disconnected
+blue fragment and blind trace FAILed both sides; the correct side was
+regenerated naming the blue hand pressed on the red hip and occluded
+limbs staying hidden, and the wrong side derived from it. Blind trace
+PASS on both final sides, overlays viewed, exactly one visible hand
+(blue, on the red hip), two red feet and one visible blue foot in each
+render. Residuals: red hands and blue far limbs occluded by the torsos
+and legs, a small blue far-shin segment peeking behind the red thigh,
+all named in the traces. pose_check persons=1 both sides (merged
+entangled pose). Both sides re-encoded together, WebP q100, metadata
+stripped; correct side smaller file again (tell now 35/42). Gate
+2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face Inference
+Providers, 42 pairs: with images accuracy 0.798 double_hit 0.738; no
+images 0.464/0.190. This pair: double-hit with images, side-biased A
+without.
