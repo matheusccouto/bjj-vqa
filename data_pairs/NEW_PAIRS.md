@@ -650,3 +650,27 @@ q100, metadata stripped; correct side smaller file again (tell now
 Inference Providers, 37 pairs: with images accuracy 0.811 double_hit
 0.730; no images 0.554/0.270, at the guessing floor. This pair:
 side-biased B with images and side-biased A without.
+
+## 28f5ca9c-pair (gi, L9Pl-4-fhvw t=103, correct B, added 2026-12-28)
+
+Concept: collar grip controlling the turtled athlete's posture from
+above, seventh controls and eleventh advanced pair. Changed feature:
+red crouched athlete's near hand gripping the blue collar at the side
+of the blue neck (B) vs the same hand released and resting idle flat
+on his own extended thigh, the blue collar untouched (A). Without the
+grip nothing anchors the blue head and posture, so the blue athlete
+can lift his head, turn in, and recover guard instead of staying
+tucked underneath. Changed-pixel share between sides 2.5%. Audit:
+chain count at full size plus zoom on the hand cluster; blind trace
+PASS on both sides with no correction, exactly one visible red hand,
+two blue hands clasped, two red feet and one partial blue foot in each
+render, overlays viewed. Residuals: red far arm occluded by the red
+torso and blue back (a short far-sleeve segment shows on the correct
+side only), blue far foot occluded, both named in the traces.
+pose_check persons=1 both sides (merged entangled pose). Both sides
+re-encoded together, WebP q100, metadata stripped; correct side
+smaller file again (tell now 32/38). Gate 2026-12-28,
+Qwen/Qwen4-35B-A3B:cheapest via Hugging Face Inference Providers, 38
+pairs: with images accuracy 0.829 double_hit 0.763; no images
+0.553/0.263, at the guessing floor. This pair: double-hit with images
+and side-biased A without.
