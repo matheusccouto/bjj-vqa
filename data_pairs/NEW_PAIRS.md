@@ -315,3 +315,25 @@ re-encoded together, WebP q100, metadata stripped; correct side smaller
 file again (tell now 18/22). Gate 2026-12-28, Gemini 3.5 Flash Lite,
 22 pairs: with images accuracy 0.795 double_hit 0.636; no images
 0.523/0.045. This pair: double-hit with images, split without.
+
+## c20bd395-pair (gi, 66avj78ctR8 t=178, correct A, added 2026-12-28)
+
+Concept: free hand posted wide on the ground while sprawled on top,
+fourth submissions pair. Changed feature: red top athlete's near hand
+posted flat and wide on the ground beside the blue body, bracing his
+base while the other hand grips cloth beside the blue head (A) vs the
+same arm bent with the hand hovering idle in the air, touching nothing
+(B). Without the post nothing stops the blue athlete rolling him toward
+that side and escaping underneath. Changed-pixel share between sides
+3.6%. Audit: first blind trace FAILed both sides on the blue sleeve cuff
+ending around the red gripping forearm; fixed by single-detail edit
+giving the red hand its own red sleeve cuff, wrong side re-derived from
+the fixed render. Blind trace PASS on both sides after the fix, exactly
+three visible hands and three visible feet in each render, overlays
+viewed. Residuals: red far leg and blue far arm occluded by the torsos,
+blue hips and knees occluded by the curled torso, all named in the
+traces. pose_check persons=1 both sides (merged entangled pose). Both
+sides re-encoded together, WebP q100, metadata stripped; correct side
+smaller file again (tell now 19/23). Gate 2026-12-28, Gemini 3.5 Flash
+Lite, 23 pairs: with images accuracy 0.783 double_hit 0.609; no images
+0.457/0.000. This pair: double-hit with images, split without.

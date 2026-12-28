@@ -614,5 +614,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=417s",
     "timestamp": 417
+  },
+  {
+    "id": "c20bd395-pair",
+    "image": null,
+    "context": "You are the red athlete on top, sprawled over the blue athlete who is curled on his side underneath you. One of your hands grips cloth beside his head and your weight is angled over him. Your goal is to keep your base stable and your pressure on him so he cannot roll you off or escape underneath.",
+    "question": "Which visible configuration better keeps your base stable while you maintain pressure?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/c20bd395-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/c20bd395-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=178s",
+    "timestamp": 178
   }
 ]
