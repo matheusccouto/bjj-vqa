@@ -447,3 +447,24 @@ correct side smaller file again (tell now 23/28). Gate 2026-12-28, Gemini
 3.5 Flash Lite, 28 pairs: with images accuracy 0.732 double_hit 0.571;
 no images 0.482/0.071. This pair: side-biased A in both orders with
 images and without.
+
+## b9f6cd3d-pair (gi, zlKUG8Afb6A t=405, correct A, added 2026-12-28)
+
+Concept: pant-cuff grip loading the partner overhead, fifth escapes pair.
+Changed feature: red bottom athlete's near hand gripping the blue pant
+cuff, holding the bent blue leg in place while the blue weight is loaded
+over his hips (A) vs the same hand released and resting idle flat on his
+own torso, the blue pant leg untouched (B). Without the grip nothing
+anchors the loaded leg, so the blue athlete can step that foot out,
+recover base, and settle his weight back down instead of being reversed
+overhead. Changed-pixel share between sides 1.8%. Audit: chain count at
+full size; blind trace PASS on both sides with no correction, exactly two
+hands per athlete and three visible feet in each render, overlays viewed.
+Residuals: blue raised leg exits the top of the frame with its foot out
+of view, red far arm occluded by the blue arm and torso with only the
+hand emerging at the left, both named in the traces. pose_check persons=1
+both sides (merged entangled pose). Both sides re-encoded together, WebP
+q100, metadata stripped; correct side larger file this time (tell now
+23/29). Gate 2026-12-28, Gemini 3.5 Flash Lite, 29 pairs: with images
+accuracy 0.707 double_hit 0.586; no images 0.534/0.138. This pair:
+double-hit with images, side-biased A without.

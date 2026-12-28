@@ -140,3 +140,9 @@ tight beside the partner while finishing from on top): with images
 accuracy 0.732, double_hit 0.571; no images 0.482/0.071, below the 25%
 guessing floor. The new pair itself was side-biased A in both orders
 with images and without.
+
+Gate check 2026-12-28, Gemini 3.5 Flash Lite via OpenRouter, 29 pairs
+(fifth escapes pair added, pant-cuff grip loading the partner overhead):
+with images accuracy 0.707, double_hit 0.586; no images 0.534/0.138,
+below the 25% guessing floor. The new pair itself double-hit with images
+and was side-biased A without.

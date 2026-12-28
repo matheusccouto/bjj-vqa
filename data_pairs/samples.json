@@ -782,5 +782,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=165s",
     "timestamp": 165
+  },
+  {
+    "id": "b9f6cd3d-pair",
+    "image": null,
+    "context": "You are the red athlete underneath, on your back, with the blue athlete leaning over you and his weight loaded over your hips. Your goal is to unbalance him overhead so you can reverse the position and come out on top.",
+    "question": "Which visible configuration better lets you unbalance him overhead and reverse the position?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/b9f6cd3d-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/b9f6cd3d-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=zlKUG8Afb6A&t=405s",
+    "timestamp": 405
   }
 ]
