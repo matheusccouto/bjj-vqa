@@ -403,3 +403,24 @@ metadata stripped; correct side smaller file again (tell now 21/26).
 Gate 2026-12-28, Gemini 3.5 Flash Lite, 26 pairs: with images accuracy
 0.712 double_hit 0.500; no images 0.500/0.038. This pair: side-biased A
 in both orders with images and without.
+
+## b2a18728-pair (both, isOH_Dipwnk t=90, correct A, added 2026-12-28)
+
+Concept: free hand low shielding the lead leg while standing with head
+control, fifth takedowns pair. Changed feature: red standing athlete's
+free hand held low and open in front of his lead knee (A) vs the same
+hand pulled back and resting idle against his own thigh, nothing in
+front of the lead leg (B). Without the low hand nothing blocks the blue
+athlete reaching the lead leg for the takedown while the other hand
+controls his head. Changed-pixel share between sides 0.6%, the most
+minimal pair so far. Audit: chain count at full size; blind trace PASS
+on both sides with no correction, exactly two hands and two feet per
+athlete in each render, overlays viewed. Residuals: blue neck partly
+covered by the red hand and sleeve, connection identifiable in both
+traces. pose_check persons=2 both sides. Both sides re-encoded
+together, WebP q100, metadata stripped; correct side smaller file again
+(tell now 22/27). Gate 2026-12-28, Gemini 3.5 Flash Lite, 27 pairs:
+with images accuracy 0.759 double_hit 0.593; no images 0.519/0.148,
+below the 25% guessing floor. This pair: the model picked the wrong
+configuration in both orders with images (a consistent double miss, not
+side bias) and double-hit without images.

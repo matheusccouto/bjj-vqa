@@ -726,5 +726,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=NZInR7zw9A4&t=311s",
     "timestamp": 311
+  },
+  {
+    "id": "b2a18728-pair",
+    "image": null,
+    "context": "You are the red athlete standing bent forward facing the blue athlete, one hand cupped on the back of his lowered head, heads close together. Your goal is to keep control of his head without letting him reach your lead leg and take you down.",
+    "question": "Which visible configuration better protects your lead leg while you control his head?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/b2a18728-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/b2a18728-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "both",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=90s",
+    "timestamp": 90
   }
 ]
