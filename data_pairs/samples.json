@@ -1006,5 +1006,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=7fEGY0YnlQs&t=58s",
     "timestamp": 58
+  },
+  {
+    "id": "f9ea4e86-pair",
+    "image": null,
+    "context": "You are the red athlete on the bottom on your side, with the blue athlete leaning over you and driving forward to get past your legs. Your goal is to keep the blue athlete from settling chest-to-chest past your guard.",
+    "question": "Which visible configuration better keeps the blue athlete from settling past your guard?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/f9ea4e86-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/f9ea4e86-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "advanced",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=194s",
+    "timestamp": 194
   }
 ]

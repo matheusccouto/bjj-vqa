@@ -625,3 +625,28 @@ file again (tell now 30/36). Gate 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest
 via Hugging Face Inference Providers, 36 pairs: with images accuracy 0.819
 double_hit 0.806; no images 0.458/0.222, below the 25% guessing floor.
 This pair: double-hit with images, split without.
+
+## f9ea4e86-pair (gi, aL8RfesQL5k t=194, correct A, added 2026-12-28)
+
+Concept: shin shield wedged across the passer while retaining guard,
+seventh guard pair and tenth advanced pair. Changed feature: red bottom
+athlete's upper leg raised with the shin extending horizontally across
+the front of the blue athlete, foot flexed in the air at the far left
+(A) vs the same leg lowered with the shin and foot resting flat on the
+ground to the left, touching nothing (B). Without the raised shin
+barrier nothing stops the blue athlete driving forward and settling
+chest-to-chest past the guard. The seed pair ad65d097 from the same
+video changes the arm over the shoulder, not the shin. Changed-pixel
+share between sides 6.1%. Audit: chain count at full size plus zoom on
+the hands; blind trace PASS on both sides with no correction, exactly
+one visible red hand gripping the blue lapel and two blue hands in each
+render, one visible foot per athlete plus the red extended leg exiting
+the lower-left frame, overlays viewed. Residuals: red far arm occluded
+by the torsos, blue far leg only a segment peeking behind the red torso
+with foot occluded, both named in the traces. pose_check persons=1 both
+sides (merged entangled pose). Both sides re-encoded together, WebP
+q100, metadata stripped; correct side smaller file again (tell now
+31/37). Gate 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 37 pairs: with images accuracy 0.811 double_hit
+0.730; no images 0.554/0.270, at the guessing floor. This pair:
+side-biased B with images and side-biased A without.

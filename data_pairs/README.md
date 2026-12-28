@@ -200,3 +200,10 @@ attacking wrist at the jawline while escaping a neck squeeze from
 underneath, six pairs in every subject): with images accuracy 0.819,
 double_hit 0.806; no images 0.458/0.222, below the 25% guessing floor.
 The new pair itself double-hit with images and split without.
+
+Gate check 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 37 pairs (seventh guard and tenth advanced pair
+added, shin shield wedged across the passer while retaining guard):
+with images accuracy 0.811, double_hit 0.730; no images 0.554/0.270, at
+the 25% guessing floor. The new pair itself was side-biased B with
+images and side-biased A without.
