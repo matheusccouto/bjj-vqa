@@ -143,3 +143,22 @@ metadata stripped; correct side smaller file again (tell now 12/14).
 Gate 2026-12-28, Gemini 3.5 Flash Lite, 14 pairs: with images accuracy
 0.786 double_hit 0.571; no images 0.464/0.000. This pair: double-hit with
 images, side-biased A without.
+
+## 11a3f6af-pair (gi, 9pt9nMWSeeQ t=26, correct A, added 2026-12-28)
+
+Concept: sleeve-cuff grip on the turtled athlete, second submissions pair.
+Changed feature: red kneeling athlete's near hand gripping the blue sleeve
+cuff near the ground (A) vs the same hand released and resting idle flat on
+the ground beside the blue hand, touching nothing (B). Without the grip the
+blue athlete keeps that elbow closed and the red athlete cannot open the
+space under the arm to attack the neck. Changed-pixel share between sides
+3.3%. Audit: chain count at full size plus zoom on the hands; blind trace
+PASS on both sides, no extra hand, foot, head, sleeve, or pant leg, overlays
+viewed. Residuals: blue far arm and far foot entirely occluded by torso and
+near limbs, red far hand occluded with only a far sleeve mass under the
+chest, all named in the traces; in B the blue forearm reads slightly longer
+as the hand reaches free. pose_check persons=2 both sides. Both sides
+re-encoded together, WebP q100, metadata stripped; correct side smaller
+file again (tell now 13/15). Gate 2026-12-28, Gemini 3.5 Flash Lite,
+15 pairs: with images accuracy 0.833 double_hit 0.667; no images
+0.533/0.133. This pair: double-hit with images, split without.

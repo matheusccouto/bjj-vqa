@@ -390,5 +390,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=zlKUG8Afb6A&t=335s",
     "timestamp": 335
+  },
+  {
+    "id": "11a3f6af-pair",
+    "image": null,
+    "context": "You are the red athlete kneeling beside the blue athlete, who is on his hands and knees with his head tucked down and one arm reaching to the ground in front of you. Your goal is to open space under that arm and attack his neck before he can close his elbow and defend.",
+    "question": "Which visible configuration better opens that space and sets up the attack on his neck?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/11a3f6af-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/11a3f6af-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=9pt9nMWSeeQ&t=26s",
+    "timestamp": 26
   }
 ]
