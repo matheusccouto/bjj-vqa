@@ -14,6 +14,7 @@ from urllib.parse import parse_qs, urlparse
 from datasets import Dataset, DatasetDict
 from huggingface_hub import CommitOperationAdd, HfApi, get_token
 from huggingface_hub.utils import HfHubHTTPError
+from PIL import Image
 from pydantic import TypeAdapter, ValidationError
 
 from bjj_vqa.schema import Choice, SampleRecord, Source, get_data_dir
@@ -88,17 +89,43 @@ def _pair_errors(record: SampleRecord, root_dir: Path) -> list[str]:
         errors.append(f"  {record.id}: minimal pair must not set a main image")
     if record.context is None:
         errors.append(f"  {record.id}: minimal pair needs a context")
+    if [c.id for c in choices] != ["a", "b"]:
+        errors.append(f"  {record.id}: minimal pair choice ids must be a, b")
     paths = [str(c.image) for c in choices]
     if len(set(paths)) != pair_size:
         errors.append(f"  {record.id}: minimal pair images must differ")
         return errors
-    digests = {
-        hashlib.sha256((root_dir / path).read_bytes()).hexdigest()
-        for path in paths
-        if (root_dir / path).is_file()
-    }
+    files = [root_dir / path for path in paths if (root_dir / path).is_file()]
+    digests = {hashlib.sha256(f.read_bytes()).hexdigest() for f in files}
     if len(digests) == 1:
         errors.append(f"  {record.id}: minimal pair images are byte-identical")
+    if len(files) == pair_size:
+        with Image.open(files[0]) as first, Image.open(files[1]) as second:
+            if first.size != second.size:
+                errors.append(
+                    f"  {record.id}: minimal pair image sizes differ "
+                    f"({first.size} vs {second.size}), a visual tell",
+                )
+    return errors
+
+
+def _reuse_errors(
+    record: SampleRecord,
+    root_dir: Path,
+    seen: dict[str, str],
+) -> list[str]:
+    """Flag a pair image reused in another pair, which leaks its answer."""
+    errors: list[str] = []
+    for choice in record.choices:
+        if isinstance(choice, str) or choice.image is None:
+            continue
+        path = root_dir / choice.image
+        if not path.is_file():
+            continue
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        owner = seen.setdefault(digest, record.id)
+        if owner != record.id:
+            errors.append(f"  {record.id}: pair image already used in {owner}")
     return errors
 
 
@@ -113,6 +140,7 @@ def _validate_records(
     records: list[SampleRecord] = []
     errors: list[str] = []
     seen_ids: set[str] = set()
+    pair_image_digests: dict[str, str] = {}
     root_dir = data_dir.resolve()
 
     for idx, raw in enumerate(raw_records, start=1):
@@ -143,6 +171,7 @@ def _validate_records(
                 errors.append(f"  {record.id}: image file not found at {image}")
 
         errors.extend(_pair_errors(record, root_dir))
+        errors.extend(_reuse_errors(record, root_dir, pair_image_digests))
         records.append(record)
 
     return records, errors

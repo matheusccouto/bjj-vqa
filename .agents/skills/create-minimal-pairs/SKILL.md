@@ -32,6 +32,8 @@ Render the correct side from the source frame with `.agents/skills/mannequin-rer
 Produce the wrong side by editing the correct render so only the chosen detail changes, keeping framing, camera, occlusion, and every other limb fixed.
 Regenerate from the template plus source only when repeated edits fail to move the detail, and record the composition difference as a residual.
 Name the files `data_pairs/images/<id>-pair-a.webp` and `<id>-pair-b.webp`, with `<id>` an 8-char hex string.
+Both sides share pixel dimensions and encoding pipeline, since a size or quality difference between sides is a visual tell; `validate` rejects mismatched dimensions.
+The wrong side tends to carry more image entropy (extra space or a raised limb), so its file is usually larger, 9 of the first 10 pairs; that is content, not encoding, and no padding trick fixes it honestly.
 
 Done when the two renders differ only in the chosen detail, or every extra difference is named as a residual.
 
@@ -86,7 +88,7 @@ BJJ_VQA_DATA_DIR=$PWD/data_pairs uv run inspect eval \
   src/bjj_vqa/task.py@bjj_vqa_pairs --model <model>
 ```
 
-`validate` enforces the pair invariants: exactly two distinct image choices, no main image, context present.
+`validate` enforces the pair invariants: exactly two distinct image choices with ids a and b, equal dimensions, no image reused across pairs, no main image, context present.
 The no-image ablation is the acceptance gate: double-hit stays near the 25% guessing floor, otherwise the text leaks and the pair gets rewritten or dropped.
 The with-image run shows the item is solvable by looking; a pair no model can solve while the anatomy audit passes is a finding about the model, and a pair a human cannot solve is a defect in the item.
 Record both numbers with the model name and date in `data_pairs/README.md`.

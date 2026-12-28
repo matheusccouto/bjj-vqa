@@ -168,7 +168,12 @@ def double_hit() -> MetricProtocol:
             by_pair.setdefault(pair_id, []).append(
                 sample_score.score.value == CORRECT,
             )
-        hits = sum(1 for results in by_pair.values() if all(results))
+        pair_size = 2
+        hits = sum(
+            1
+            for results in by_pair.values()
+            if len(results) == pair_size and all(results)
+        )
         return hits / len(by_pair) if by_pair else 0.0
 
     return compute

@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any
 from unittest.mock import MagicMock, patch
 
 import pytest
+from PIL import Image
 
 from bjj_vqa.cli import main, publish, validate
 from bjj_vqa.schema import SampleRecord
@@ -59,6 +60,26 @@ def _pair_mutation(**updates: object) -> Callable[[Path], None]:
     }
     pair.update(updates)
     return lambda d: _mutate_first_sample(d, **pair)
+
+
+def _mismatched_size_pair(data_dir: Path) -> None:
+    Image.new("RGB", (20, 10)).save(data_dir / "images" / "00003.jpg")
+    _pair_mutation(
+        choices=[
+            {"id": "a", "correct": True, "image": "images/00001.jpg"},
+            {"id": "b", "correct": False, "image": "images/00003.jpg"},
+        ],
+    )(data_dir)
+
+
+def _reused_pair_image(data_dir: Path) -> None:
+    _pair_mutation()(data_dir)
+    path = data_dir / "samples.json"
+    samples = json.loads(path.read_text(encoding="utf-8"))
+    twin = dict(samples[0])
+    twin["id"] = "pair-twin"
+    samples.append(twin)
+    path.write_text(json.dumps(samples), encoding="utf-8")
 
 
 def _byte_identical_pair(data_dir: Path) -> None:
@@ -147,7 +168,15 @@ def test_validate_accepts_two_image_choices_without_main_image(
         ),
         _pair_mutation(image="images/00001.jpg"),
         _pair_mutation(context=None),
+        _pair_mutation(
+            choices=[
+                {"id": "b", "correct": True, "image": "images/00001.jpg"},
+                {"id": "a", "correct": False, "image": "images/00002.jpg"},
+            ],
+        ),
         _byte_identical_pair,
+        _mismatched_size_pair,
+        _reused_pair_image,
     ],
 )
 def test_validate_rejects_broken_dataset(

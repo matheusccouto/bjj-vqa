@@ -208,5 +208,7 @@ def test_double_hit_requires_both_orders() -> None:
         score("p1", CORRECT),
         score("p2", CORRECT),
         score("p2", INCORRECT),
+        # Planted mutation: one order missing must not count as a hit.
+        score("p3", CORRECT),
     ]
-    assert compute(scores) == 0.5
+    assert compute(scores) == pytest.approx(1 / 3)

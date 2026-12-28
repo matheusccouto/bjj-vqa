@@ -47,12 +47,14 @@ def _load_questions() -> list[SampleRecord]:
 
 
 def _format_question(record: SampleRecord) -> str:
+    texts = record.choice_texts()
     choices = "\n".join(
-        f"{letter}) {text}" for letter, text in zip("ABCD", record.choices, strict=True)
+        f"{letter}) {text}" for letter, text in zip("ABCD", texts, strict=False)
     )
-    answer_text = record.choices["ABCD".index(record.answer)]
+    answer_text = texts["ABCD".index(record.answer)]
+    context = f"Context: {record.context}\n" if record.context else ""
     return (
-        f"Question: {record.question}\n"
+        f"{context}Question: {record.question}\n"
         f"Choices:\n{choices}\n"
         f"Marked answer ({record.answer}): {answer_text}"
     )
@@ -123,7 +125,12 @@ def quality_metric() -> JevEval:
 def test_format_compliance(question_id: str) -> None:
     """Enforce deterministic anti-bias formatting rules on every question."""
     record = _QUESTION_BY_ID[question_id]
-    lengths = [len(c.strip()) for c in record.choices]
+    if not all(isinstance(c, str) for c in record.choices):
+        # Minimal pair: image choices carry no text to game; the context
+        # and question are the only text surface, checked by the metric.
+        assert record.context, f"{question_id}: minimal pair needs a context"
+        return
+    lengths = [len(c.strip()) for c in record.choices if isinstance(c, str)]
     answer_idx = "ABCD".index(record.answer)
     other_lengths = [length for i, length in enumerate(lengths) if i != answer_idx]
 
@@ -135,7 +142,8 @@ def test_format_compliance(question_id: str) -> None:
         f"{question_id}: choice lengths too unbalanced ({min(lengths)}..{max(lengths)})"
     )
 
-    for letter, choice in zip("ABCD", record.choices, strict=True):
+    text_choices = [c for c in record.choices if isinstance(c, str)]
+    for letter, choice in zip("ABCD", text_choices, strict=False):
         match = FORBIDDEN_WORDS_RE.search(choice)
         assert match is None, (
             f"{question_id}: choice {letter} contains forbidden word '{match.group(0)}'"
