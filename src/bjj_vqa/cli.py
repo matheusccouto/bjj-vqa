@@ -85,7 +85,10 @@ def _load_json_list(path: Path) -> list[object]:
 
 # Smallest legitimate pair changes 0.8% of pixels; a re-encode of the same
 # render changes ~0%. The floor only rejects pairs with no visible detail.
+# Largest legitimate pair changes 9.6%; a regenerated composition measured
+# 16.7% and carried a framing tell, so the ceiling rejects non-minimal pairs.
 MIN_CHANGED_SHARE = 0.001
+MAX_CHANGED_SHARE = 0.15
 PIXEL_DIFF_THRESHOLD = 40
 
 # Pair text must not name a side: "option A" or "the first image" answers
@@ -94,13 +97,18 @@ PIXEL_DIFF_THRESHOLD = 40
 SIDE_LEAK_RE = re.compile(
     r"\b(?:option|image|choice|photo|picture|configuration)\s+(?:[ab]|one|two|1|2)\b"
     r"|\b(?:first|second|left|right|top|bottom)\s+"
-    r"(?:image|option|choice|photo|picture|configuration)\b"
+    r"(?:image|option|choice|photo|picture|configuration|one)\b"
+    r"|\b(?:image|option|choice|photo|picture|configuration)\s+on\s+the\s+"
+    r"(?:left|right)\b"
     r"|\banswer\s+is\s+[ab]\b",
     re.IGNORECASE,
 )
 # A filename naming the verdict leaks wherever the dataset is browsed,
 # even when the prompt itself only embeds pixels.
-FILENAME_TELL_RE = re.compile(r"correct|wrong|answer", re.IGNORECASE)
+FILENAME_TELL_RE = re.compile(
+    r"correct|wrong|answer|(?<![a-z])(?:good|bad|better|worse|true|false)(?![a-z])",
+    re.IGNORECASE,
+)
 
 
 def _pair_errors(record: SampleRecord, root_dir: Path) -> list[str]:
@@ -165,11 +173,23 @@ def _pair_image_errors(
                 f"  {record_id}: minimal pair image sizes differ "
                 f"({first.size} vs {second.size}), a visual tell",
             )
-        elif _changed_share(first, second) < MIN_CHANGED_SHARE:
+        if first.mode != second.mode:
             errors.append(
-                f"  {record_id}: minimal pair images are near-identical, "
-                "no visible detail differs",
+                f"  {record_id}: minimal pair image modes differ "
+                f"({first.mode} vs {second.mode}), a visual tell",
             )
+        if first.size == second.size:
+            share = _changed_share(first, second)
+            if share < MIN_CHANGED_SHARE:
+                errors.append(
+                    f"  {record_id}: minimal pair images are near-identical, "
+                    "no visible detail differs",
+                )
+            elif share > MAX_CHANGED_SHARE:
+                errors.append(
+                    f"  {record_id}: minimal pair images differ in "
+                    f"{share:.1%} of pixels, not one detail",
+                )
     return errors
 
 

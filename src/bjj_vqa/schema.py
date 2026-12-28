@@ -6,7 +6,7 @@ import os
 from pathlib import Path
 from typing import Literal
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 Answer = Literal["A", "B", "C", "D"]
 ExperienceLevel = Literal["beginner", "intermediate", "advanced", "unknown"]
@@ -35,6 +35,8 @@ def get_data_dir(path: Path | None = None) -> Path:
 class Choice(BaseModel):
     """Text or image answer choice with its canonical correctness flag."""
 
+    model_config = ConfigDict(extra="forbid")
+
     id: str = Field(min_length=1)
     correct: bool
     text: str | None = Field(default=None, min_length=1)
@@ -54,6 +56,8 @@ class Choice(BaseModel):
 
 class SampleRecord(BaseModel):
     """Multiple-choice BJJ-VQA record with optional visual content."""
+
+    model_config = ConfigDict(extra="forbid")
 
     id: str = Field(min_length=1)
     image: str | None = Field(default=None, min_length=1)
@@ -114,6 +118,8 @@ class SampleRecord(BaseModel):
 
 class Source(BaseModel):
     """Attribution metadata for a source in data/sources.json."""
+
+    model_config = ConfigDict(extra="forbid")
 
     url: str = Field(min_length=1)
     title: str = Field(min_length=1)

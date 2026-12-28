@@ -107,7 +107,7 @@ A repeat with-image run scored identically with 5 of 68 answers
 flipping, so trust the aggregate and treat single-item gate outcomes
 as noisy.
 
-`validate` enforces the pair invariants: exactly two distinct image choices with ids a and b, equal dimensions, format, and image metadata, sides differing in at least 0.1% of pixels (a re-encode of one render is not a pair), no image reused across pairs, no main image, non-blank context, record timestamp agreeing with the source URL, and no side named in the text or verdict named in a filename, since either leaks the answer without looking.
+`validate` enforces the pair invariants: exactly two distinct image choices with ids a and b, equal dimensions, format, mode, and image metadata, sides differing in 0.1-15% of pixels (a re-encode of one render is not a pair, and a regenerated composition at 16.7% is not minimal), no image reused across pairs, no main image, non-blank context, record timestamp agreeing with the source URL, no unknown record fields, and no side named in the text or verdict named in a filename, since either leaks the answer without looking.
 The no-image ablation is the acceptance gate: double-hit stays near the 25% guessing floor, otherwise the text leaks and the pair gets rewritten or dropped.
 The with-image run shows the item is solvable by looking; a pair no model can solve while the anatomy audit passes is a finding about the model, and a pair a human cannot solve is a defect in the item.
 Record both numbers with the model name and date in `data_pairs/README.md`.

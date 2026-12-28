@@ -145,6 +145,40 @@ def _filename_tell_pair(data_dir: Path) -> None:
     )(data_dir)
 
 
+def _unrelated_pair(data_dir: Path) -> None:
+    """Side B is a different scene entirely, not one changed detail."""
+    Image.new("RGB", (100, 100), "black").save(data_dir / "images" / "00003.jpg")
+    _pair_mutation(
+        choices=[
+            {"id": "a", "correct": True, "image": "images/00001.jpg"},
+            {"id": "b", "correct": False, "image": "images/00003.jpg"},
+        ],
+    )(data_dir)
+
+
+def _mismatched_mode_pair(data_dir: Path) -> None:
+    with Image.open(data_dir / "images" / "00001.jpg") as image:
+        image.save(data_dir / "images" / "00003.png")
+        image.convert("RGBA").save(data_dir / "images" / "00004.png")
+    _pair_mutation(
+        choices=[
+            {"id": "a", "correct": True, "image": "images/00003.png"},
+            {"id": "b", "correct": False, "image": "images/00004.png"},
+        ],
+    )(data_dir)
+
+
+def _good_bad_filename_pair(data_dir: Path) -> None:
+    shutil.copyfile(data_dir / "images" / "00001.jpg", data_dir / "images" / "good.jpg")
+    shutil.copyfile(data_dir / "images" / "00002.jpg", data_dir / "images" / "bad.jpg")
+    _pair_mutation(
+        choices=[
+            {"id": "a", "correct": True, "image": "images/good.jpg"},
+            {"id": "b", "correct": False, "image": "images/bad.jpg"},
+        ],
+    )(data_dir)
+
+
 def test_validate_cli_passes_on_valid_dataset(tmp_path: Path) -> None:
     """`bjj-vqa validate` succeeds on valid data including youtu.be URLs."""
     data_dir = _copy_fixtures(tmp_path)
@@ -244,6 +278,13 @@ def test_validate_accepts_two_image_choices_without_main_image(
         lambda d: _mutate_first_sample(d, question="   "),
         # Attribution pointing at a different moment than the record claims.
         lambda d: _mutate_first_sample(d, timestamp=71),
+        # Planted 2026-12-28: each escaped validate before this round.
+        _unrelated_pair,
+        _mismatched_mode_pair,
+        _good_bad_filename_pair,
+        _pair_mutation(context="You are red. The left one keeps the base."),
+        _pair_mutation(question="Which configuration on the right serves you?"),
+        lambda d: _mutate_first_sample(d, answer_note="B is the correct side"),
     ],
 )
 def test_validate_rejects_broken_dataset(
