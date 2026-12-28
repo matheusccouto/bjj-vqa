@@ -184,3 +184,28 @@ re-encoded together, WebP q100, metadata stripped; correct side larger
 file this time (tell now 13/16). Gate 2026-12-28, Gemini 3.5 Flash Lite,
 16 pairs: with images accuracy 0.875 double_hit 0.750; no images
 0.562/0.125. This pair: double-hit with images, side-biased A without.
+
+## 41502134-pair (gi, NZInR7zw9A4 t=160, correct A, added 2026-12-28)
+
+Concept: extended rear base leg while sprawled over the turtle, third
+controls pair. Changed feature: red top athlete's rear leg extended long
+and straight back with toes planted on the ground (A) vs the same leg
+bent and idle with the foot hanging in the air, touching nothing (B).
+Without the planted rear leg there is no base driving the weight forward
+over the turtled athlete and nothing stopping the roll toward that side.
+Changed-pixel share between sides 4.3%. Audit: first render's near
+forearm ended in a blunt sleeve stump against the blue torso and a blue
+fragment peeked behind the red thigh; two fix edits and a hand-completion
+edit all failed to resolve the stump, so the correct side was regenerated
+with the red near hand posted flat on the ground beside the blue head,
+a complete visible chain, and the wrong side derived from it by
+single-detail edit. Blind trace PASS on both sides, no extra hand, foot,
+head, sleeve, or pant leg, overlays viewed. Residuals: red far arm and
+the whole blue lower body occluded by the red torso and legs, blue torso
+mass connection hidden behind the red near arm, all named in the traces;
+in B the far red shin and foot are occluded behind the near leg.
+pose_check persons=1 both sides (merged entangled pose). Both sides
+re-encoded together, WebP q100, metadata stripped; correct side larger
+file this time (tell now 13/17). Gate 2026-12-28, Gemini 3.5 Flash Lite,
+17 pairs: with images accuracy 0.912 double_hit 0.824; no images
+0.500/0.059. This pair: double-hit with images, side-biased A without.
