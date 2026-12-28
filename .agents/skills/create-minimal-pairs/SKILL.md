@@ -13,6 +13,7 @@ Scoring is double-hit: the pair runs in both side orders and counts only when bo
 
 Choose one mechanical detail with an unambiguous better side, such as a posted base hand, a forearm frame, head height for pressure, hip weight in a pin, or an elbow tucked to the ribs.
 The wrong side must be worse for a physical reason a coach would state in one sentence, not merely unusual or lower percentage.
+Check the wrong configuration is not itself a taught variant before rendering: a leg across the chest instead of the face in an armbar still pins, so that pair was rejected after two edits, while a leg lifted off the body entirely would have been unambiguous.
 Reject concepts that need motion, that a text description resolves, or that ask whose limb is whose, since limb ownership is generic perception and stays out.
 Check coverage before authoring: spread pairs across subjects, levels, and gi versus no-gi, and alternate the correct side so A and B stay balanced.
 
@@ -31,6 +32,7 @@ Done when the frame shows the correct detail and its attribution is complete.
 Render the correct side from the source frame with `.agents/skills/mannequin-rerender/SKILL.md`, hero red and opponent blue.
 Produce the wrong side by editing the correct render so only the chosen detail changes, keeping framing, camera, occlusion, and every other limb fixed.
 Regenerate from the template plus source only when repeated edits fail to move the detail, and record the composition difference as a residual.
+A limb crossing the opponent's body line resists editing away, since every intermediate position still crosses that line; two edits of an armbar leg over the face only straightened it across the neck, so plan such a wrong side as a regeneration or pick a detail with somewhere unambiguous to go.
 Name the files `data_pairs/images/<id>-pair-a.webp` and `<id>-pair-b.webp`, with `<id>` an 8-char hex string.
 Both sides share pixel dimensions and encoding pipeline, since a size or quality difference between sides is a visual tell; `validate` rejects mismatched dimensions.
 The wrong side tends to carry more image entropy (extra space or a raised limb), so its file is usually larger, 9 of the first 10 pairs; that is content, not encoding, and no padding trick fixes it honestly.
