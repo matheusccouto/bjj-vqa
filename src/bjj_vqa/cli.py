@@ -7,6 +7,7 @@ import base64
 import hashlib
 import json
 import mimetypes
+import re
 import sys
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -75,6 +76,20 @@ def _load_json_list(path: Path) -> list[object]:
 MIN_CHANGED_SHARE = 0.001
 PIXEL_DIFF_THRESHOLD = 40
 
+# Pair text must not name a side: "option A" or "the first image" answers
+# the item without looking, and the no-image gate would only catch it after
+# a paid model run. Limb sides ("your left hand") stay allowed.
+SIDE_LEAK_RE = re.compile(
+    r"\b(?:option|image|choice|photo|picture|configuration)\s+(?:[ab]|one|two|1|2)\b"
+    r"|\b(?:first|second|left|right|top|bottom)\s+"
+    r"(?:image|option|choice|photo|picture|configuration)\b"
+    r"|\banswer\s+is\s+[ab]\b",
+    re.IGNORECASE,
+)
+# A filename naming the verdict leaks wherever the dataset is browsed,
+# even when the prompt itself only embeds pixels.
+FILENAME_TELL_RE = re.compile(r"correct|wrong|answer", re.IGNORECASE)
+
 
 def _pair_errors(record: SampleRecord, root_dir: Path) -> list[str]:
     """Check minimal-pair invariants for records with image choices.
@@ -95,6 +110,14 @@ def _pair_errors(record: SampleRecord, root_dir: Path) -> list[str]:
         errors.append(f"  {record.id}: minimal pair must not set a main image")
     if not (record.context or "").strip():
         errors.append(f"  {record.id}: minimal pair needs a context")
+    if SIDE_LEAK_RE.search(f"{record.context or ''} {record.question}"):
+        errors.append(
+            f"  {record.id}: minimal pair text names a side, leaking the answer",
+        )
+    if any(c.image and FILENAME_TELL_RE.search(c.image) for c in choices):
+        errors.append(
+            f"  {record.id}: minimal pair image filename names the verdict",
+        )
     if [c.id for c in choices] != ["a", "b"]:
         errors.append(f"  {record.id}: minimal pair choice ids must be a, b")
     paths = [str(c.image) for c in choices]
@@ -113,6 +136,13 @@ def _pair_image_errors(
     """Check the two sides share an encoding and differ visibly."""
     errors: list[str] = []
     with Image.open(first_path) as first, Image.open(second_path) as second:
+        if (dict(first.info), dict(first.getexif())) != (
+            dict(second.info),
+            dict(second.getexif()),
+        ):
+            errors.append(
+                f"  {record_id}: minimal pair image metadata differs, a visual tell",
+            )
         if first.format != second.format:
             errors.append(
                 f"  {record_id}: minimal pair image formats differ "

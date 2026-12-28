@@ -46,6 +46,9 @@ class Choice(BaseModel):
         if (self.text is None) == (self.image is None):
             msg = "choice must contain exactly one of text or image"
             raise ValueError(msg)
+        if self.text is not None and not self.text.strip():
+            msg = "choice text must not be blank"
+            raise ValueError(msg)
         return self
 
 
@@ -77,7 +80,24 @@ class SampleRecord(BaseModel):
 
     @model_validator(mode="after")
     def validate_answer(self) -> SampleRecord:
-        """Require structured choices to agree with the answer letter."""
+        """Require a real question and an answer naming an existing choice."""
+        if not self.question.strip():
+            msg = "question must not be blank"
+            raise ValueError(msg)
+        if "ABCD".index(self.answer) >= len(self.choices):
+            msg = "answer must name one of the choices"
+            raise ValueError(msg)
+        texts = [
+            choice.text if isinstance(choice, Choice) else choice
+            for choice in self.choices
+        ]
+        normalized = [text.strip().casefold() for text in texts if text is not None]
+        if "" in normalized:
+            msg = "choice text must not be blank"
+            raise ValueError(msg)
+        if len(set(normalized)) != len(normalized):
+            msg = "choice texts must differ, a duplicate makes the answer ambiguous"
+            raise ValueError(msg)
         structured = [choice for choice in self.choices if isinstance(choice, Choice)]
         if structured and len(structured) != len(self.choices):
             msg = "choices must be all text or all structured choices"

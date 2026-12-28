@@ -90,7 +90,7 @@ BJJ_VQA_DATA_DIR=$PWD/data_pairs uv run inspect eval \
   src/bjj_vqa/task.py@bjj_vqa_pairs --model <model>
 ```
 
-`validate` enforces the pair invariants: exactly two distinct image choices with ids a and b, equal dimensions and format, sides differing in at least 0.1% of pixels (a re-encode of one render is not a pair), no image reused across pairs, no main image, non-blank context.
+`validate` enforces the pair invariants: exactly two distinct image choices with ids a and b, equal dimensions, format, and image metadata, sides differing in at least 0.1% of pixels (a re-encode of one render is not a pair), no image reused across pairs, no main image, non-blank context, and no side named in the text or verdict named in a filename, since either leaks the answer without looking.
 The no-image ablation is the acceptance gate: double-hit stays near the 25% guessing floor, otherwise the text leaks and the pair gets rewritten or dropped.
 The with-image run shows the item is solvable by looking; a pair no model can solve while the anatomy audit passes is a finding about the model, and a pair a human cannot solve is a defect in the item.
 Record both numbers with the model name and date in `data_pairs/README.md`.

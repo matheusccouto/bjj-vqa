@@ -118,6 +118,33 @@ def _mismatched_format_pair(data_dir: Path) -> None:
     )(data_dir)
 
 
+def _metadata_tell_pair(data_dir: Path) -> None:
+    """Plant a verdict in one side's EXIF; pixels and format stay clean."""
+    _pair_mutation()(data_dir)
+    path = data_dir / "images" / "00001.jpg"
+    with Image.open(path) as image:
+        exif = image.getexif()
+        exif[0x010E] = "correct side, hand posted"
+        image.save(path, exif=exif)
+
+
+def _filename_tell_pair(data_dir: Path) -> None:
+    shutil.copyfile(
+        data_dir / "images" / "00001.jpg",
+        data_dir / "images" / "correct.jpg",
+    )
+    shutil.copyfile(
+        data_dir / "images" / "00002.jpg",
+        data_dir / "images" / "wrong.jpg",
+    )
+    _pair_mutation(
+        choices=[
+            {"id": "a", "correct": True, "image": "images/correct.jpg"},
+            {"id": "b", "correct": False, "image": "images/wrong.jpg"},
+        ],
+    )(data_dir)
+
+
 def test_validate_cli_passes_on_valid_dataset(tmp_path: Path) -> None:
     """`bjj-vqa validate` succeeds on valid data including youtu.be URLs."""
     data_dir = _copy_fixtures(tmp_path)
@@ -203,6 +230,18 @@ def test_validate_accepts_two_image_choices_without_main_image(
         _pair_mutation(context="   "),
         _mismatched_size_pair,
         _reused_pair_image,
+        # Planted leakage and tells: each escaped validate before 2026-12-28.
+        _pair_mutation(context="You are red. Option A shows the correct base."),
+        _pair_mutation(question="Which is better, the first image or the second?"),
+        _metadata_tell_pair,
+        _filename_tell_pair,
+        lambda d: _mutate_first_sample(d, choices=["x", "y"], answer="D"),
+        lambda d: _mutate_first_sample(
+            d,
+            choices=["same", "same", "other", "fourth"],
+            answer="A",
+        ),
+        lambda d: _mutate_first_sample(d, question="   "),
     ],
 )
 def test_validate_rejects_broken_dataset(
