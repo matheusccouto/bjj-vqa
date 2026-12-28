@@ -719,3 +719,31 @@ time (tell now 33/40). Gate 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via
 Hugging Face Inference Providers, 40 pairs: with images accuracy 0.850
 double_hit 0.775; no images 0.412/0.175. This pair: side-biased B with
 images, consistent double miss without.
+
+## a7a07955-pair (no_gi, cYXPvpmAmdk t=162, correct A, added 2026-12-28)
+
+Concept: posted foot blocking the hook while passing, seventh passing and
+thirteenth advanced pair, fifth no-gi pair. Changed feature: red top
+athlete's near foot planted flat on the ground in the foreground with the
+shin vertical and knee raised (A) vs the same leg folded under him, knee
+down on the ground gathered under his hips with the foot tucked behind it
+(B). Without the posted foot nothing blocks the blue athlete's hook or
+braces that side, so the hook can off-balance him instead of being denied
+while he works past the legs. The frame already sat in `data/` labeled
+guard; the passer-side concept is passing. Changed-pixel share between
+sides 7.2%. Audit: first blind trace FAILed both sides on the red near
+forearm ending in a handless stump inside the blue grip, and the correct
+side also had a disconnected blue fragment behind the red rear shin;
+single-detail edits completed the red hand pressed on the blue belly and
+removed the fragment, and the wrong side was re-derived from the fixed
+render. Blind trace PASS on both final sides, overlays viewed, exactly one
+visible hand per athlete and two red feet in each render, one visible blue
+foot with the far foot occluded behind the red legs. Residuals: red far
+hand and blue far arm occluded, red head partly behind the raised blue
+leg, all named in the traces. pose_check persons=3 correct, 2 wrong
+(detector splits the entangled pose). Both sides re-encoded together, WebP
+q100, metadata stripped; correct side smaller file again (tell now 34/41).
+Gate 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face Inference
+Providers, 41 pairs: with images accuracy 0.878 double_hit 0.805; no
+images 0.524/0.293. This pair: double-hit with images, side-biased A
+without.

@@ -228,3 +228,10 @@ staggered base while finishing with the leg trapped): with images
 accuracy 0.850 double_hit 0.775; no images 0.412/0.175, below the 25%
 guessing floor. The new pair itself was side-biased B with images and a
 consistent double miss without.
+
+Gate check 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 41 pairs (seventh passing and thirteenth advanced
+pair added, posted foot blocking the hook while passing): with images
+accuracy 0.878 double_hit 0.805; no images 0.524/0.293, near the 25%
+guessing floor. The new pair itself double-hit with images and was
+side-biased A without.

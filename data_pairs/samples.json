@@ -1118,5 +1118,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=227s",
     "timestamp": 227
+  },
+  {
+    "id": "a7a07955-pair",
+    "image": null,
+    "context": "You are the red athlete on top, kneeling over the blue athlete, who is on his back with one leg raised high between you. Your goal is to keep your base and work past his legs while he tries to hook and off-balance you.",
+    "question": "Which visible configuration better lets you keep your base and work past his legs while he tries to hook and off-balance you?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/a7a07955-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/a7a07955-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "advanced",
+    "category": "no_gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=162s",
+    "timestamp": 162
   }
 ]
