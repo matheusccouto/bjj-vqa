@@ -838,5 +838,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=jH06hsViwI4&t=29s",
     "timestamp": 29
+  },
+  {
+    "id": "bb6f9f80-pair",
+    "image": null,
+    "context": "You are the red athlete on the bottom, lying on your side while the blue athlete kneels over you trying to get past your legs. Your goal is to keep him from settling his weight and completing the pass.",
+    "question": "Which visible configuration better keeps him from settling his weight and completing the pass?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/bb6f9f80-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/bb6f9f80-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=114s",
+    "timestamp": 114
   }
 ]

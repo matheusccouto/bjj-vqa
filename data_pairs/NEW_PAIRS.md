@@ -490,3 +490,24 @@ q100, metadata stripped; correct side smaller file again (tell now 24/30).
 Gate 2026-12-28, Gemini 3.5 Flash Lite, 30 pairs: with images accuracy
 0.767 double_hit 0.600; no images 0.533/0.133, below the 25% guessing
 floor. This pair: side-biased A in both orders with images and without.
+
+## bb6f9f80-pair (gi, aL8RfesQL5k t=114, correct A, added 2026-12-28)
+
+Concept: lower hand pinning the passer's posted wrist from bottom guard,
+sixth guard pair. Changed feature: red bottom athlete's lower hand
+gripping the blue posted wrist, pinning that hand to the ground (A) vs
+the same hand released and resting idle flat on the ground short of the
+blue cuff, with empty ground between hand and wrist (B). Without the
+grip nothing stops the blue athlete from lifting the posted hand to grip
+the red legs or re-post and settle his weight into the pass.
+Changed-pixel share between sides 2.2%. Audit: chain count at full size;
+blind trace PASS on both sides with no correction, exactly two red hands,
+one visible blue hand and one visible foot in each render, overlays
+viewed. Residuals: blue far arm occluded behind the red arm and torso
+with only sleeve segments showing, red feet and blue far foot occluded,
+all named in the traces. pose_check persons=2 both sides. Both sides
+re-encoded together, WebP q100, metadata stripped; correct side smaller
+file again (tell now 25/31). Gate 2026-12-28, Gemini 3.5 Flash Lite, 31
+pairs: with images accuracy 0.823 double_hit 0.710; no images
+0.516/0.097, below the 25% guessing floor (two retries after 402
+in-flight). This pair: side-biased B with images, split without.
