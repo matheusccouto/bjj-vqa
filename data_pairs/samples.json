@@ -418,5 +418,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=9pt9nMWSeeQ&t=26s",
     "timestamp": 26
+  },
+  {
+    "id": "b161d28b-pair",
+    "image": null,
+    "context": "You are the red athlete standing over the blue athlete, who is bent over at the waist with both hands clasped around your near shin, trying to lift your leg and finish the takedown. Your goal is to stop him from rising up with the leg and to keep your base so he cannot complete the lift.",
+    "question": "Which visible configuration better stops him from rising up with your leg?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/b161d28b-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/b161d28b-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "both",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=258s",
+    "timestamp": 258
   }
 ]

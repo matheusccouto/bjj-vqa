@@ -162,3 +162,25 @@ re-encoded together, WebP q100, metadata stripped; correct side smaller
 file again (tell now 13/15). Gate 2026-12-28, Gemini 3.5 Flash Lite,
 15 pairs: with images accuracy 0.833 double_hit 0.667; no images
 0.533/0.133. This pair: double-hit with images, split without.
+
+## b161d28b-pair (both, isOH_Dipwnk t=258, correct B, added 2026-12-28)
+
+Concept: hand pressing down on the attacker's head, third takedowns pair.
+Changed feature: red standing athlete's near hand pressed flat on top of
+the blue athlete's lowered head (B) vs the same hand lifted off and
+resting idle on his own straight thigh, blue head bare (A). Without the
+hand on the crown nothing stops the blue athlete rising up with the
+clasped leg and completing the lift. Changed-pixel share between sides
+1.1%, the most minimal pair so far. Audit: chain count at full size plus
+zooms; first blind trace of the correct side FAILED on a miniature red
+fingertip fragment on the red thigh with no wrist or sleeve, removed by
+single-detail edit before publishing (the wrong side never had it), then
+blind trace PASS on the fixed correct side and on the wrong side, no
+extra hand, foot, head, sleeve, or pant leg, overlays viewed. Residuals:
+red far arm entirely occluded by his torso and the blue back, blue far
+shoulder and elbow occluded with only the far hand emerging at the clasp,
+all named in the traces. pose_check persons=2 both sides. Both sides
+re-encoded together, WebP q100, metadata stripped; correct side larger
+file this time (tell now 13/16). Gate 2026-12-28, Gemini 3.5 Flash Lite,
+16 pairs: with images accuracy 0.875 double_hit 0.750; no images
+0.562/0.125. This pair: double-hit with images, side-biased A without.
