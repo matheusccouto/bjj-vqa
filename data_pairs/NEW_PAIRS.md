@@ -1549,3 +1549,39 @@ double-hit with images and was side-biased A without.
   the planted-base configuration picked in both orders; the
   less-contact correct side is exactly what the model rejects, and
   the human ceiling decides whether it is hard or ambiguous.
+
+## b5b17cdf-pair (submissions, answer A, intermediate, no_gi)
+
+- Concept: far leg draped over the bent-over partner's back while
+  squeezing the head and neck from underneath, twelfth submissions
+  pair. Changed feature: red bottom athlete's far leg draped over
+  the blue athlete's back, shin across the back and foot hanging in
+  the air touching nothing (A), versus the same leg lowered off the
+  back with the foot planted flat on the ground beside the blue
+  torso and the blue back fully exposed (B).
+- Why the wrong side is worse: with nothing over his back the blue
+  athlete steps around the red body to the side, which takes the
+  angle out of the squeeze and relieves the pressure on his neck;
+  the draped leg is what keeps him trapped in front.
+- Source: frame b5b17cdf from data/,
+  https://www.youtube.com/watch?v=7fEGY0YnlQs&t=168s (source already
+  attributed in data_pairs/sources.json).
+- Audit: pair_diff 3.3%. First render had a blunt blue forearm stump
+  under the red shin; completing the blue hands left a blue mass
+  under the shin, removed by a second single-detail edit before
+  deriving the wrong side. Blind trace PASS on both sides, overlays
+  viewed; one red hand visible flat on the blue back in A and none
+  in B, two blue hands clasped in the center and two feet per
+  athlete per render, no extra or impossible part. pose_check
+  persons=1 on both sides. Both sides re-encoded together, WebP
+  q100, metadata stripped; correct side smaller file (tell now
+  58/69).
+- Residuals: the diagonal red segment behind the blue torso in A
+  reads as either the far forearm or the far thigh, with the other
+  limb fully occluded either way; the blue far arm is mostly
+  occluded behind the red pelvis, both named in the traces.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 69 pairs: with images accuracy 0.804,
+  double_hit 0.725; no images 0.457/0.145, below the guessing
+  floor. This pair double-hit with images and also without, with
+  identical no-image prompts, model noise, no text leak.

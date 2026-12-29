@@ -439,3 +439,11 @@ less-contact correct side): with images accuracy 0.809, double_hit
 0.721; no images 0.507/0.206, below the 25% guessing floor. The new
 pair itself was a consistent double miss with images and without,
 the planted-base configuration picked in both orders.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 69 pairs (twelfth submissions pair added, far
+leg draped over the bent-over partner's back while squeezing the
+head and neck from underneath): with images accuracy 0.804,
+double_hit 0.725; no images 0.457/0.145, below the 25% guessing
+floor. The new pair itself double-hit with images and also without,
+with identical no-image prompts, model noise.

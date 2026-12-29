@@ -1902,5 +1902,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=NZInR7zw9A4&t=104s",
     "timestamp": 104
+  },
+  {
+    "id": "b5b17cdf-pair",
+    "image": null,
+    "context": "You are the red athlete underneath, squeezing around the blue athlete's head and neck while he bends over you with his hips high. Your goal is to keep him trapped in front of you so the squeeze keeps working, instead of letting him move around your body to relieve the pressure.",
+    "question": "Which visible configuration better keeps him trapped in front of you?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/b5b17cdf-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/b5b17cdf-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "no_gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=7fEGY0YnlQs&t=168s",
+    "timestamp": 168
   }
 ]
