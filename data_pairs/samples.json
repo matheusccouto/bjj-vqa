@@ -1594,5 +1594,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=222s",
     "timestamp": 222
+  },
+  {
+    "id": "b80fa8d6-pair",
+    "image": null,
+    "context": "You are the red athlete standing in front of the blue athlete, who may shoot in for your legs or drive into you. Your goal is to stay balanced and ready to defend the shot or sprawl without being knocked off your feet.",
+    "question": "Which visible configuration better keeps you balanced and ready to defend?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/b80fa8d6-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/b80fa8d6-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "both",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=50s",
+    "timestamp": 50
   }
 ]

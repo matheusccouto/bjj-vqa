@@ -1181,3 +1181,33 @@ double-hit with images and was side-biased A without.
   Inference Providers, 57 pairs: with images accuracy 0.833,
   double_hit 0.754; no images 0.491/0.175. This pair double-hit with
   images and was side-biased A without.
+
+## b80fa8d6-pair (takedowns, answer B, beginner, both)
+
+- Concept: stance level, hips dropped with knees bent while standing in
+  front of the partner. Changed feature: red athlete crouched low with
+  both knees clearly bent and hips dropped (B) versus the same athlete
+  standing tall and upright on straight, locked legs with hips raised
+  high, feet in the same staggered positions (A). The seed pair
+  c2304c11-choice from the same frame changes the foot stagger, not the
+  stance level.
+- Why the wrong side is worse: standing tall on locked legs raises the
+  center of mass and leaves nothing loaded to sprawl or absorb a drive,
+  so a shot or a push knocks him off his feet instead of being met from
+  a low, coiled base.
+- Source: frame c2304c11 from data/, https://www.youtube.com/watch?v=isOH_Dipwnk&t=50s
+  (already attributed in data_pairs/sources.json).
+- Audit: pair_diff 5.3%. Blind trace PASS on both sides without
+  correction, overlays viewed; exactly two hands, two feet, two sleeves
+  and two pant legs per athlete per render, no extra or impossible
+  part. pose_check persons=2 both sides. Both sides re-encoded
+  together, WebP q100, metadata stripped; correct side smaller file
+  again (tell now 49/58).
+- Residuals: blue athlete stands upright beside the red athlete with
+  arms relaxed, as in the source frame, rather than in his own stance;
+  red torso is somewhat more upright in A as the hips rise, part of the
+  changed detail.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 58 pairs: with images accuracy 0.819,
+  double_hit 0.776; no images 0.526/0.172, below the guessing floor.
+  This pair double-hit with images and was side-biased A without.
