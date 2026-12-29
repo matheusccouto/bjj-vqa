@@ -1884,3 +1884,30 @@ double-hit with images and was side-biased A without.
   floor. This pair was a consistent double miss in both runs, the
   raised-head configuration chosen in both orders; hard item for
   the human ceiling to judge.
+
+## 7b8eb607-pair (guard, answer A, beginner, gi)
+
+Concept: deep collar grip breaking posture from underneath with both legs
+raised, fourteenth guard pair, opening the fourteenth round. Changed
+feature: red bottom athlete's far hand gripping deep inside the blue
+collar below the blue head, pulling the posture down (A) vs the same hand
+released and resting idle flat over his own hip beside his other hand, the
+blue collar untouched (B). Without the grip nothing anchors the blue
+head, so the blue athlete can sit up tall, free the raised legs, and pass
+instead of staying folded over the guard. The frame already sat in `data/`
+as 0e61c3c1 (SzL_uObk8fk t=54) and its source was already attributed.
+Changed-pixel share between sides 0.6%. First render cropped the red feet
+at the top edge and ended the blue far sleeve in an empty cuff; a
+single-detail edit pulled the framing back and completed that blue hand
+gripping at the center before deriving the wrong side. First wrong-side
+edit lost the released red hand entirely and was rejected; the re-edit
+naming both red hands visible rested it idle beside the other. Blind
+trace PASS on both sides, overlays viewed, exactly two hands per athlete,
+two red feet and one visible blue foot per render, the blue far leg
+occluded by the near leg and torsos. pose_check persons=1 both sides
+(merged entangled pose). Both sides re-encoded together, WebP q100,
+metadata stripped; correct side smaller file again (tell now 67/79). Gate
+2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face Inference
+Providers, 79 pairs: with images accuracy 0.835 double_hit 0.747; no
+images 0.487/0.215, below the guessing floor. This pair double-hit with
+images and was a consistent double miss without.

@@ -2183,5 +2183,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=272s",
     "timestamp": 272
+  },
+  {
+    "id": "7b8eb607-pair",
+    "image": null,
+    "context": "You are the red athlete on your back with both legs raised around the blue athlete, who is kneeling bent over you. Your goal is to keep the blue athlete's posture pulled down so the blue athlete cannot sit up tall, free the legs, and pass.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/7b8eb607-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/7b8eb607-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=54s",
+    "timestamp": 54
   }
 ]

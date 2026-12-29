@@ -516,3 +516,10 @@ tucked tight toward the chest while held from behind on the side):
 with images accuracy 0.801, double_hit 0.718; no images 0.436/0.167,
 below the 25% guessing floor. The new pair itself was a consistent
 double miss in both runs.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 79 pairs (fourteenth guard pair added, deep collar
+grip breaking posture from underneath with both legs raised, opening the
+fourteenth round): with images accuracy 0.835, double_hit 0.747; no
+images 0.487/0.215, below the 25% guessing floor. The new pair itself
+double-hit with images and was a consistent double miss without.
