@@ -1413,3 +1413,36 @@ double-hit with images and was side-biased A without.
   Inference Providers, 64 pairs: with images accuracy 0.828,
   double_hit 0.781; no images 0.484/0.203, below the guessing floor.
   This pair double-hit with images and was side-biased A without.
+
+## 93f7809e-pair (passing, answer A, beginner, gi)
+
+- Concept: active toes while kneeling and driving forward past the legs,
+  eleventh passing pair. Changed feature: red kneeling athlete's near
+  foot with the toes tucked under, ball of the foot and toe pads pressed
+  into the ground and sole facing up and back (A), versus the same foot
+  flat and relaxed on the ground in line with the shin, top of the foot
+  down and toes extended pointing away (B). The seed pair ad65d097 from
+  the same frame changes the arm over the shoulder, not the foot.
+- Why the wrong side is worse: with the foot flat there is nothing to
+  drive off, so the hips stay dead behind the knees and the framed shin
+  keeps the passer at distance instead of being driven past.
+- Source: frame ad65d097 from data/,
+  https://www.youtube.com/watch?v=aL8RfesQL5k&t=60s (source already
+  attributed in data_pairs/sources.json).
+- Audit: pair_diff 1.3%. Blind trace PASS on both sides without
+  correction, overlays viewed; one red hand and one red foot visible
+  per render with the far arm and far foot occluded, two blue hands and
+  two pant legs per athlete per render, no extra or impossible part.
+  pose_check persons=2 on both sides. Both sides re-encoded together,
+  WebP q100, metadata stripped; correct side smaller file (tell now
+  54/65).
+- Residuals: the blue raised knee ends in a rounded mass against the
+  red head with its shin emerging behind it, and the blue lower foot
+  tip shows slightly more behind the red shin in B than in A, both
+  named in the traces; the blue raised hand points up, as in the
+  source frame.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 65 pairs: with images accuracy 0.831,
+  double_hit 0.769; no images 0.562/0.292, near the guessing floor.
+  This pair was a consistent double miss with images (the flat-foot
+  configuration picked in both orders) and side-biased A without.

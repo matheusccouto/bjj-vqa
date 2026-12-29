@@ -1790,5 +1790,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=258s",
     "timestamp": 258
+  },
+  {
+    "id": "93f7809e-pair",
+    "image": null,
+    "context": "You are the red athlete kneeling in front of the blue athlete, who is lying on his side with one shin framed across your upper body and one hand gripping behind your shoulder. Your goal is to drive forward past his legs instead of being kept at distance.",
+    "question": "Which visible configuration better lets you drive forward?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/93f7809e-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/93f7809e-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=60s",
+    "timestamp": 60
   }
 ]

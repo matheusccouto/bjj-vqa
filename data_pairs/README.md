@@ -410,3 +410,10 @@ extended wide as a base post while the partner clasps the other leg):
 with images accuracy 0.828, double_hit 0.781; no images 0.484/0.203,
 below the 25% guessing floor. The new pair itself double-hit with
 images and was side-biased A without.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 65 pairs (eleventh passing pair added, active
+toes tucked under while kneeling and driving forward past the legs):
+with images accuracy 0.831, double_hit 0.769; no images 0.562/0.292,
+near the 25% guessing floor. The new pair itself was a consistent
+double miss with images and side-biased A without.
