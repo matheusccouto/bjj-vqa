@@ -1515,3 +1515,37 @@ double-hit with images and was side-biased A without.
   Inference Providers, 67 pairs: with images accuracy 0.813,
   double_hit 0.761; no images 0.530/0.254, at the guessing floor.
   This pair double-hit with images and was side-biased B without.
+
+## 3bb1d14c-pair (controls, answer B, intermediate, gi)
+
+- Concept: far leg lifted as a counterweight while draped over the
+  turtled athlete, twelfth controls pair, a less-contact correct
+  side. Changed feature: red top athlete's far leg bent and lifted
+  completely off the ground in the air behind him, foot hanging
+  touching nothing (B), versus the same leg extended back with the
+  toes planted on the ground as a base post (A).
+- Why the wrong side is worse: with the foot planted behind him the
+  red athlete is anchored to the ground on that side, so he cannot
+  swing his weight across and drag the turtled athlete onto his
+  hips; the lifted leg is the counterweight that lets the pull and
+  roll happen.
+- Source: frame 3bb1d14c from data/,
+  https://www.youtube.com/watch?v=NZInR7zw9A4&t=104s (source already
+  attributed in data_pairs/sources.json).
+- Audit: pair_diff 3.6%. Blind trace PASS on both sides without
+  correction, overlays viewed; no red hand visible and two blue
+  fists visible per render, two red pant legs and two red feet per
+  render, no extra or impossible part. pose_check persons=1 both
+  sides. Both sides re-encoded together, WebP q100, metadata
+  stripped; correct side smaller file (tell now 57/68).
+- Residuals: the red far arm and near hand are occluded by the
+  torsos and the blue head, both blue legs are occluded under the
+  bodies, and a small blue dome tip peeks behind the red near leg
+  in both sides, as in the source frame.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 68 pairs: with images accuracy 0.809,
+  double_hit 0.721; no images 0.507/0.206, below the guessing floor.
+  This pair was a consistent double miss with images and without,
+  the planted-base configuration picked in both orders; the
+  less-contact correct side is exactly what the model rejects, and
+  the human ceiling decides whether it is hard or ambiguous.

@@ -431,3 +431,11 @@ behind the standing passer's thigh from underneath): with images
 accuracy 0.813, double_hit 0.761; no images 0.530/0.254, at the 25%
 guessing floor. The new pair itself double-hit with images and was
 side-biased B without.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 68 pairs (twelfth controls pair added, far leg
+lifted as a counterweight while draped over the turtled athlete, a
+less-contact correct side): with images accuracy 0.809, double_hit
+0.721; no images 0.507/0.206, below the 25% guessing floor. The new
+pair itself was a consistent double miss with images and without,
+the planted-base configuration picked in both orders.
