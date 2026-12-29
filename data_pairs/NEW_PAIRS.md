@@ -995,3 +995,31 @@ double_hit 0.740; no images 0.440/0.200, below the 25% guessing floor.
 This pair was a consistent double miss with images (the folded-knees
 configuration chosen in both orders) and side-biased A without; a hard
 item for the human ceiling to judge.
+
+## 8a79ccae-pair (gi, wU3qK1BlL_Y t=246, correct A, added 2026-12-29)
+
+Concept: hips low with both legs extended straight behind while
+finishing across the seated partner's neck, ninth submissions pair,
+intermediate, fifty-first pair overall. Changed feature: red
+athlete's hips low on the ground with both legs extended long and
+straight behind him (A) vs both knees bent and tucked under the
+hips, feet planted flat under him and hips lifted high with a clear
+band of background under the hips and thighs (B). Lifted hips take
+the body weight off the partner's neck and chest, so he can turn in,
+sit up, and escape instead of being driven through. The frame
+already sat in `data/` (1f2cc00d) and its source was already
+attributed. Changed-pixel share between sides 8.6%, the largest
+edited pair so far, since the detail moves both legs and the hip
+height. Audit: blind trace PASS on both sides without correction,
+overlays viewed, zero red hands visible (arms wrapped hidden behind
+the blue torso), one blue hand raised, exactly two feet per athlete
+in each render, blue head crescent behind the red head with no hand
+fragment in the contact zone. pose_check persons=2/1. Both sides
+re-encoded together, WebP q100, metadata stripped; correct side
+smaller file again (tell now 43/51). Gate 2026-12-29,
+Qwen/Qwen4-35B-A3B:cheapest via Hugging Face Inference Providers, 51
+pairs: with images accuracy 0.784 double_hit 0.686; no images
+0.539/0.294, near the 25% guessing floor. This pair was a consistent
+double miss with images (the lifted-hips configuration chosen in
+both orders) and the same without; a hard item for the human ceiling
+to judge.

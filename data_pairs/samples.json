@@ -1398,5 +1398,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=NZInR7zw9A4&t=34s",
     "timestamp": 34
+  },
+  {
+    "id": "8a79ccae-pair",
+    "image": null,
+    "context": "You are the red athlete across the blue athlete, who is seated and reclined underneath you with both knees bent up and one hand raised, while your head and arm are wrapped in at his neck. Your goal is to keep your weight driving through him so he cannot turn in, sit up, and escape the choke.",
+    "question": "Which visible configuration better keeps your weight driving through him so he cannot turn in and escape?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/8a79ccae-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/8a79ccae-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=246s",
+    "timestamp": 246
   }
 ]
