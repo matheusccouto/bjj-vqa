@@ -1380,3 +1380,36 @@ double-hit with images and was side-biased A without.
   double_hit 0.683; no images 0.476/0.190, below the guessing floor.
   This pair double-hit with images and also without, on identical
   no-image prompts, so that flip is model noise.
+
+## 066a11aa-pair (takedowns, answer B, beginner, both)
+
+- Concept: free leg extended wide as a base post while defending with
+  one leg clasped, eleventh takedowns pair. Changed feature: red
+  standing athlete's free leg extended far out to the side with the
+  foot planted flat well away from his body (B), versus the same leg
+  gathered in close under his hips, foot planted immediately beside
+  the clasped leg's foot with both feet close together (A). The
+  earlier pair from this frame changes the hand on the head, not the
+  base leg.
+- Why the wrong side is worse: with both feet gathered together there
+  is no base on that side, so the blue athlete driving into him with
+  the leg clasped topples him over instead of being met from a wide
+  stance he cannot push through.
+- Source: frame b161d28b from data/,
+  https://www.youtube.com/watch?v=isOH_Dipwnk&t=258s (source already
+  attributed in data_pairs/sources.json).
+- Audit: pair_diff 3.9%. A first wrong-side edit grew a third red leg
+  and foot, rejected; the re-edit naming exactly two red legs and
+  feet gathered the leg cleanly. Blind trace PASS on both sides,
+  overlays viewed; one red hand visible with the far arm occluded
+  behind the blue back, two blue hands clasped, two pant legs and two
+  feet per athlete per render. pose_check persons=2 on both sides.
+  Both sides re-encoded together, WebP q100, metadata stripped;
+  correct side smaller file (tell now 53/64).
+- Residuals: the red far arm is entirely occluded in both sides, and
+  the blue far elbow is hidden behind the red central leg, named in
+  the traces.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 64 pairs: with images accuracy 0.828,
+  double_hit 0.781; no images 0.484/0.203, below the guessing floor.
+  This pair double-hit with images and was side-biased A without.

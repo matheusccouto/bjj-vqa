@@ -403,3 +403,10 @@ underneath): with images accuracy 0.770, double_hit 0.683; no images
 0.476/0.190, below the 25% guessing floor. The new pair itself
 double-hit with images and also without, on identical no-image
 prompts, so the flip is model noise.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 64 pairs (eleventh takedowns pair added, free leg
+extended wide as a base post while the partner clasps the other leg):
+with images accuracy 0.828, double_hit 0.781; no images 0.484/0.203,
+below the 25% guessing floor. The new pair itself double-hit with
+images and was side-biased A without.

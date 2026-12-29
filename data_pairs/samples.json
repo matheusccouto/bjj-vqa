@@ -1762,5 +1762,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=92s",
     "timestamp": 92
+  },
+  {
+    "id": "066a11aa-pair",
+    "image": null,
+    "context": "You are the red athlete standing over the blue athlete, who is bent over at the waist with both hands clasped around one of your legs and his head lowered against you. Your goal is to stay on your feet and keep him from driving you over while he holds that leg.",
+    "question": "Which visible configuration better keeps you standing against his drive?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/066a11aa-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/066a11aa-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "both",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=258s",
+    "timestamp": 258
   }
 ]
