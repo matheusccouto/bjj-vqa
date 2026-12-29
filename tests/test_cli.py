@@ -228,15 +228,19 @@ def _winner_loser_filename_pair(data_dir: Path) -> None:
     )(data_dir)
 
 
-def _identical_metadata_verdict_pair(data_dir: Path) -> None:
-    """Plant the same verdict EXIF on both sides, so metadata matches."""
-    _pair_mutation()(data_dir)
-    for name in ("00001.jpg", "00002.jpg"):
-        path = data_dir / "images" / name
-        with Image.open(path) as image:
-            exif = image.getexif()
-            exif[0x010E] = "answer A is correct"
-            image.save(path, exif=exif)
+def _identical_metadata_pair(description: str) -> Callable[[Path], None]:
+    """Plant the same EXIF description on both sides, so metadata matches."""
+
+    def corrupt(data_dir: Path) -> None:
+        _pair_mutation()(data_dir)
+        for name in ("00001.jpg", "00002.jpg"):
+            path = data_dir / "images" / name
+            with Image.open(path) as image:
+                exif = image.getexif()
+                exif[0x010E] = description
+                image.save(path, exif=exif)
+
+    return corrupt
 
 
 def _animated_pair(data_dir: Path) -> None:
@@ -276,6 +280,48 @@ def _trailing_bytes_pair(data_dir: Path) -> None:
     _pair_mutation()(data_dir)
     with (data_dir / "images" / "00001.jpg").open("ab") as image:
         image.write(b"correct answer A")
+
+
+def _fake_end_marker_pair(image_format: str) -> Callable[[Path], None]:
+    """Append the verdict plus a fake container end, hiding the append."""
+
+    def corrupt(data_dir: Path) -> None:
+        suffix = {"PNG": "png", "WEBP": "webp", "JPEG": "jpg"}[image_format]
+        names = []
+        for source, stem in (("00001.jpg", "render-a"), ("00002.jpg", "render-b")):
+            name = f"{stem}.{suffix}"
+            with Image.open(data_dir / "images" / source) as image:
+                image.save(data_dir / "images" / name, image_format)
+            names.append(name)
+        _pair_mutation(
+            choices=[
+                {"id": "a", "correct": True, "image": f"images/{names[0]}"},
+                {"id": "b", "correct": False, "image": f"images/{names[1]}"},
+            ],
+        )(data_dir)
+        path = data_dir / "images" / names[0]
+        data = path.read_bytes()
+        if image_format == "PNG":
+            data += b"correct" + b"\x00\x00\x00\x00IEND\xaeB`\x82"
+        elif image_format == "WEBP":
+            data = bytearray(data + b"correct!")
+            data[4:8] = (len(data) - 8).to_bytes(4, "little")
+            data = bytes(data)
+        else:
+            data += b"correct\xff\xd9"
+        path.write_bytes(data)
+
+    return corrupt
+
+
+def _duplicate_pair_text_repunctuated(data_dir: Path) -> None:
+    """Duplicate the first pair's text, changing only case and punctuation."""
+    _duplicate_pair_text(data_dir)
+    path = data_dir / "samples.json"
+    samples = json.loads(path.read_text(encoding="utf-8"))
+    samples[-1]["question"] = samples[-1]["question"].upper() + "!!"
+    samples[-1]["context"] = samples[-1]["context"].replace(".", " ...")
+    path.write_text(json.dumps(samples), encoding="utf-8")
 
 
 def _duplicate_json_key(data_dir: Path) -> None:
@@ -450,7 +496,7 @@ def test_validate_accepts_two_image_choices_without_main_image(
         _pair_mutation(context="You are red. The leftmost image keeps base."),
         _pair_mutation(types=["answer_a"]),
         _winner_loser_filename_pair,
-        _identical_metadata_verdict_pair,
+        _identical_metadata_pair("answer A is correct"),
         _animated_pair,
         _corrupt_pair_image,
         _duplicate_json_key,
@@ -487,6 +533,25 @@ def test_validate_accepts_two_image_choices_without_main_image(
         _pair_mutation(context="You are red. Option\u200bA keeps the base."),
         _pair_mutation(context="You are red. Option \uff21 keeps the base."),
         _trailing_bytes_pair,
+        # Planted 2026-12-29 18:37: position phrasings, separator and
+        # zero-width evasions outside the prompt text, and fake container
+        # ends hiding appended verdicts each escaped validate.
+        _pair_mutation(context="You are red. The one on the left keeps base."),
+        _pair_mutation(context="You are red. The left-hand image keeps base."),
+        _pair_mutation(context="You are red. The topmost option keeps base."),
+        _pair_mutation(context="You are red. The A side keeps the base."),
+        _pair_mutation(context="You are red. The image at the left keeps base."),
+        _pair_mutation(context="You are red. The correct one is the first."),
+        _pair_mutation(types=["first"]),
+        _pair_mutation(types=["left"]),
+        _verdict_filename_pair("first-image.jpg", "second-image.jpg"),
+        _verdict_filename_pair("corr\u200bect.jpg", "render-b.jpg"),
+        _pair_mutation(id="corr\u200bect-pair"),
+        _identical_metadata_pair("option_a"),
+        _duplicate_pair_text_repunctuated,
+        _fake_end_marker_pair("PNG"),
+        _fake_end_marker_pair("WEBP"),
+        _fake_end_marker_pair("JPEG"),
     ],
 )
 def test_validate_rejects_broken_dataset(

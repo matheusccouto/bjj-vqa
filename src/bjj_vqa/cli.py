@@ -112,11 +112,14 @@ SIDE_LEAK_RE = re.compile(
     r"\b(?:option|image|choice|photo|picture|configuration|side|panel|version|"
     r"variant)\s*[:\-#]?\s*\(?['\"]?\s*(?:[ab]|one|two|1|2|left|right)\b"
     r"|\b(?:first|second|left|right|top|bottom|former|latter|upper|lower|"
-    r"leftmost|rightmost|uppermost|lowermost|earlier|later|preceding|"
-    r"following|initial|final)\s+"
+    r"leftmost|rightmost|uppermost|lowermost|topmost|bottommost|earlier|"
+    r"later|preceding|following|initial|final)(?:\s+hand)?\s+"
     r"(?:image|option|choice|photo|picture|configuration|one)\b"
-    r"|\b(?:image|option|choice|photo|picture|configuration)\s+on\s+"
-    r"(?:(?:the|your)\s+)?(?:left|right)\b"
+    r"|\b(?:image|option|choice|photo|picture|configuration)\s+"
+    r"(?:on|at|to)\s+(?:(?:the|your)\s+)?(?:left|right)\b"
+    r"|\bone\s+(?:on|at|to)\s+(?:the\s+)?(?:left|right)\b"
+    r"|\b(?:correct|right|better)\s+one\s+is\s+(?:the\s+)?"
+    r"(?:first|second|left|right)\b"
     r"|\b(?:image|option|choice|photo|picture|configuration)\s+(?:above|below)\b"
     r"|\b(?:image|option|choice|photo|picture|configuration)\s+number\s+"
     r"(?:one|two|1|2)\b"
@@ -125,7 +128,8 @@ SIDE_LEAK_RE = re.compile(
     r"|\bshown\s+(?:first|second|initially|finally)\b"
     r"|\b(?:pick|choose|select)\s+the\s+(?:first|second)\b"
     r"|\b(?:first|second)\s+of\s+the\s+two\b"
-    r"|\bthe\s+(?-i:[AB])\s+(?:configuration|image|option|photo|picture)\b"
+    r"|\bthe\s+(?-i:[AB])\s+(?:configuration|image|option|photo|picture|"
+    r"choice|side|panel|version|variant)\b"
     r"|\b(?-i:[AB])\s+is\s+(?:the\s+)?(?:correct|right|better)\b",
     re.IGNORECASE,
 )
@@ -136,6 +140,17 @@ FILENAME_TELL_RE = re.compile(
     r"|(?<![a-z])(?:good|bad|better|worse|true|false|win|lose|winner|loser|"
     r"best|worst|ideal|proper|right|left|yes|no|pass|fail|valid|invalid|"
     r"keep|drop)(?![a-z])",
+    re.IGNORECASE,
+)
+# A filename naming an order or position ("first-image") leaks like a
+# verdict word; a bare side letter ("pair-a", "choice-b") is just a label.
+FILENAME_SIDE_RE = re.compile(
+    r"\b(?:first|second|former|latter|upper|lower|top|bottom|leftmost|"
+    r"rightmost|uppermost|lowermost|topmost|bottommost|earlier|later|"
+    r"initial|final)(?:\s+hand)?\s+"
+    r"(?:image|option|choice|photo|picture|configuration|one)\b"
+    r"|\b(?:image|option|choice|photo|picture|configuration)\s+"
+    r"(?:on|at|to)\s+(?:the\s+)?(?:left|right)\b",
     re.IGNORECASE,
 )
 # A record id naming the verdict leaks wherever the dataset is browsed,
@@ -150,9 +165,14 @@ ID_TELL_RE = re.compile(
 
 
 def _normalize_leak_text(text: str) -> str:
-    """Fold fullwidth letters and drop zero-width marks before leak checks."""
+    """Fold fullwidth letters, drop zero-width marks, and space separators.
+
+    Underscores and hyphens become spaces so "option_a", "first-image",
+    and "left-hand image" read as the phrases they name.
+    """
     folded = unicodedata.normalize("NFKC", text)
-    return "".join(ch for ch in folded if ch not in "\u200b\u200c\u200d\ufeff")
+    folded = "".join(ch for ch in folded if ch not in "\u200b\u200c\u200d\ufeff")
+    return folded.replace("_", " ").replace("-", " ")
 
 
 def _pair_errors(record: SampleRecord, root_dir: Path) -> list[str]:
@@ -194,21 +214,47 @@ def _pair_leak_errors(record: SampleRecord, choices: list[Choice]) -> list[str]:
     # exactly like context text does.
     prompt_text = _normalize_leak_text(
         " ".join([record.context or "", record.question, *record.types]),
-    ).replace("_", " ")
+    )
     if SIDE_LEAK_RE.search(prompt_text) or FILENAME_TELL_RE.search(
-        " ".join(record.types).replace("_", " "),
+        _normalize_leak_text(" ".join(record.types)),
     ):
         errors.append(
             f"  {record.id}: minimal pair text names a side, leaking the answer",
         )
-    if any(c.image and FILENAME_TELL_RE.search(c.image) for c in choices):
+    if any(
+        c.image
+        and (
+            FILENAME_TELL_RE.search(_normalize_leak_text(c.image))
+            or FILENAME_SIDE_RE.search(_normalize_leak_text(c.image))
+        )
+        for c in choices
+    ):
         errors.append(
             f"  {record.id}: minimal pair image filename names the verdict",
         )
-    if ID_TELL_RE.search(record.id):
+    if ID_TELL_RE.search(_normalize_leak_text(record.id)):
         errors.append(f"  {record.id}: minimal pair id names the verdict")
-    # A type that is just a side letter prints as "Type: A" in the prompt.
-    if any(value.strip().casefold() in {"a", "b"} for value in record.types):
+    # A type that is just a side or order word prints as "Type: First" in
+    # the prompt, naming a side with no noun for the pattern to catch.
+    side_words = {
+        "a",
+        "b",
+        "first",
+        "second",
+        "left",
+        "right",
+        "top",
+        "bottom",
+        "former",
+        "latter",
+        "upper",
+        "lower",
+        "leftmost",
+        "rightmost",
+        "topmost",
+        "bottommost",
+    }
+    if any(value.strip().casefold() in side_words for value in record.types):
         errors.append(f"  {record.id}: minimal pair type names a side")
     return errors
 
@@ -236,17 +282,89 @@ def _pair_image_errors(
 
 
 def _has_trailing_bytes(path: Path, image_format: str | None) -> bool:
-    """Report bytes appended past the WebP, JPEG, or PNG container end."""
+    """Report bytes appended past the WebP, JPEG, or PNG container end.
+
+    The container is walked, not searched: a fake end marker appended
+    after the verdict, or a RIFF size inflated to cover appended bytes,
+    must not make the verdict part of the image.
+    """
     data = path.read_bytes()
-    riff_header = 8  # "RIFF" plus the little-endian size field
-    if image_format == "WEBP" and data[:4] == b"RIFF" and len(data) >= riff_header:
-        return len(data) > int.from_bytes(data[4:8], "little") + riff_header
+    if image_format == "WEBP":
+        return _webp_trailing(data)
     if image_format == "JPEG":
-        return len(data) > data.rfind(b"\xff\xd9") + 2
+        return _jpeg_trailing(data)
     if image_format == "PNG":
-        end = data.rfind(b"IEND")
-        return end >= 0 and len(data) > end + riff_header
+        return _png_trailing(data)
     return False
+
+
+def _webp_trailing(data: bytes) -> bool:
+    riff_header = 8  # "RIFF" plus the little-endian size field
+    if data[:4] != b"RIFF" or len(data) < riff_header:
+        return False
+    declared_end = int.from_bytes(data[4:8], "little") + riff_header
+    if len(data) > declared_end:
+        return True
+    offset = 12  # RIFF header plus the "WEBP" form type
+    while offset + riff_header <= declared_end:
+        chunk_size = int.from_bytes(data[offset + 4 : offset + 8], "little")
+        offset += riff_header + chunk_size + (chunk_size % 2)
+    return offset != declared_end
+
+
+def _png_trailing(data: bytes) -> bool:
+    offset = 8  # PNG signature
+    while offset + 8 <= len(data):
+        chunk_size = int.from_bytes(data[offset : offset + 4], "big")
+        chunk_end = offset + 8 + chunk_size + 4  # header, data, CRC
+        if data[offset + 4 : offset + 8] == b"IEND":
+            return len(data) > chunk_end
+        offset = chunk_end
+    return True
+
+
+JPEG_MARKER_PREFIX = 0xFF
+JPEG_EOI = 0xD9
+JPEG_SOS = 0xDA
+JPEG_RESTART_FIRST = 0xD0
+JPEG_RESTART_LAST = 0xD7
+JPEG_SOI = 0xD8
+JPEG_TEM = 0x01
+
+
+def _jpeg_trailing(data: bytes) -> bool:
+    offset = 2  # SOI marker, already decoded by PIL
+    while offset + 1 < len(data):
+        if data[offset] != JPEG_MARKER_PREFIX:
+            return True
+        marker = data[offset + 1]
+        if marker == JPEG_MARKER_PREFIX:  # fill byte before the marker
+            offset += 1
+            continue
+        if marker == JPEG_EOI:
+            return len(data) > offset + 2
+        if marker == JPEG_TEM or JPEG_RESTART_FIRST <= marker <= JPEG_SOI:
+            offset += 2
+            continue
+        segment_size = int.from_bytes(data[offset + 2 : offset + 4], "big")
+        offset += 2 + segment_size
+        if marker == JPEG_SOS:  # entropy-coded data follows the segment
+            offset = _jpeg_entropy_end(data, offset)
+    return True
+
+
+def _jpeg_entropy_end(data: bytes, offset: int) -> int:
+    """Offset of the marker ending one entropy-coded scan."""
+    while offset + 1 < len(data):
+        if data[offset] != JPEG_MARKER_PREFIX:
+            offset += 1
+            continue
+        marker = data[offset + 1]
+        if marker == 0x00 or JPEG_RESTART_FIRST <= marker <= JPEG_RESTART_LAST:
+            offset += 2  # stuffed 0xFF byte or restart marker
+            continue
+        return offset
+    return offset
 
 
 def _pair_decoded_errors(
@@ -391,9 +509,13 @@ def _validate_records(
             for choice in record.choices
         ):
             # Same context and question as another pair double-counts one
-            # item, however different the renders are.
+            # item, however different the renders are. Case, punctuation,
+            # and zero-width marks do not make it a different item.
+            folded = _normalize_leak_text(
+                f"{record.context or ''} {record.question}",
+            ).casefold()
             text_key = " ".join(
-                f"{record.context or ''} {record.question}".casefold().split(),
+                "".join(ch if ch.isalnum() else " " for ch in folded).split(),
             )
             owner = pair_texts.setdefault(text_key, record.id)
             if owner != record.id:
