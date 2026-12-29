@@ -1706,5 +1706,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=223s",
     "timestamp": 223
+  },
+  {
+    "id": "531f89a1-pair",
+    "image": null,
+    "context": "You are the red athlete kneeling over the blue athlete, who is on his back with one arm raised and held by your hand. Your goal is to keep him pinned on his back and stop him from turning back toward you to recover his arm and his position.",
+    "question": "Which visible configuration better stops him from turning back toward you?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/531f89a1-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/531f89a1-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "controls",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=b4Khpj4Hxg0&t=90s",
+    "timestamp": 90
   }
 ]

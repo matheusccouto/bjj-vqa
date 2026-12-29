@@ -385,3 +385,13 @@ together while lying on the side facing the kneeling passer, opening the
 eleventh round): with images accuracy 0.803, double_hit 0.721; no
 images 0.533/0.230, at the 25% guessing floor. The new pair itself
 double-hit with images and was side-biased A without.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 62 pairs (eleventh controls pair added, raised
+knee and shin wedged against the partner's near shoulder while
+kneeling over him holding his raised arm): with images accuracy
+0.839, double_hit 0.790, with one no-response at max_tokens on the
+new pair's swapped sample; an immediate repeat scored 0.815/0.742 and
+the new pair double-hit. No images 0.540/0.242, at the 25% guessing
+floor. The new pair itself also double-hit without images, on
+identical no-image prompts, so the flip is model noise.

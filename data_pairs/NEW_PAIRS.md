@@ -1307,3 +1307,44 @@ double-hit with images and was side-biased A without.
   Inference Providers, 61 pairs: with images accuracy 0.803,
   double_hit 0.721; no images 0.533/0.230, at the guessing floor.
   This pair double-hit with images and was side-biased A without.
+
+## 531f89a1-pair (controls, answer B, intermediate, gi)
+
+- Concept: raised knee and shin wedged against the partner while
+  kneeling over him holding his raised arm. Changed feature: red top
+  athlete's near knee raised high with the shin running vertically,
+  pressed tight against the blue athlete's near shoulder and upper arm
+  and the foot planted on the ground (B), versus the same knee dropped
+  all the way down to the ground beside the blue torso, both red knees
+  kneeling with a clear gap between the lowered knee and the blue
+  shoulder (A).
+- Why the wrong side is worse: with the knee down nothing wedges the
+  blue shoulder in place, so he can push back in, turn toward the red
+  athlete, and recover the held arm instead of staying pinned on his
+  back.
+- Source: frame f50a3d85 from data/,
+  https://www.youtube.com/watch?v=b4Khpj4Hxg0&t=90s (attribution added
+  to data_pairs/sources.json this round).
+- Audit: pair_diff 7.4%. A first wrong-side edit pulled the raised leg
+  back and lost it entirely, rejected; the wrong side was re-derived
+  with the knee dropped to the ground. Blind trace PASS on the wrong
+  side without correction. The correct side failed twice: the red
+  pant cuff ended on the blue planted foot, then the corrected shin
+  tapered to a pointed tip with no foot; completing the chain with a
+  planted red foot and removing a disconnected red tip closed it.
+  Final blind trace PASS, overlays viewed; two red hands and two red
+  feet, two blue hands and one visible blue foot per render, the
+  other blue foot occluded behind the red kneeling leg in B and
+  planted at the center in A. pose_check persons=2 on both sides.
+  Both sides re-encoded together, WebP q100, metadata stripped;
+  correct side larger file this time (tell now 51/62).
+- Residuals: the blue planted foot visible in A is occluded in B by
+  the red kneeling leg, and the red far sleeve is hidden behind the
+  blue raised leg in both sides, named in the traces.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 62 pairs: with images accuracy 0.839,
+  double_hit 0.790, with one no-response at max_tokens on this pair's
+  swapped sample; an immediate repeat scored 0.815/0.742 and this pair
+  double-hit. No images 0.540/0.242, at the guessing floor; this pair
+  also double-hit without images on identical prompts, so that flip
+  is model noise.
