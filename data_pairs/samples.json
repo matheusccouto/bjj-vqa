@@ -1314,5 +1314,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=80s",
     "timestamp": 80
+  },
+  {
+    "id": "75bd4327-pair",
+    "image": null,
+    "context": "You are the red athlete on your side with the blue athlete behind you, chest against your back, one arm reaching around your neck and the other around your torso while both your hands grip his hand near your chin. Your goal is to keep him from settling his control behind you so you can work free.",
+    "question": "Which visible configuration better keeps him from settling his control behind you?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/75bd4327-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/75bd4327-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=534s",
+    "timestamp": 534
   }
 ]

@@ -285,3 +285,11 @@ aggregate carries large run-to-run variance. The new pair itself was
 side-biased B with images and double-hit without in the first no-image
 run, then side-biased B in the repeat, on identical no-image prompts,
 so the flip is model noise.
+
+Gate check 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 48 pairs (eighth escapes pair added, near leg
+crossed over the attacker's leg sealing the hip space in back defense):
+with images accuracy 0.812, double_hit 0.771; no images 0.469/0.167,
+below the 25% guessing floor. The new pair itself was a consistent
+double miss with images and double-hit without on identical no-image
+prompts, so the no-image result is model noise.

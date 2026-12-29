@@ -910,3 +910,31 @@ aggregate carries large run-to-run variance. This pair was side-biased
 B with images and double-hit without in the first no-image run, then
 side-biased B in the repeat, on identical no-image prompts, so the flip
 is model noise, not a text leak.
+
+## 75bd4327-pair (gi, -oE5O-a6hMI t=534, correct B, added 2026-12-28)
+
+Concept: near leg crossed over the attacker's leg sealing the hip space
+while defending back control, eighth escapes pair, intermediate. Changed
+feature: red defender's near leg extended and crossed over the blue legs
+with the shin lying across them (B) vs the same leg bent at the knee,
+knee raised and foot planted on the ground clear of the blue legs (A).
+Crossed over, the leg seals the hip space and denies the attacker room
+to drop a second hook inside; knee raised and foot planted, that space
+opens. The frame already sat in `data/` labeled controls; the defender
+concept is escapes, and its source was already attributed. Changed-pixel
+share between sides 4.0%. Audit: first render had a third red pant leg
+at the mid-left, removed by single-detail edit before deriving the wrong
+side; first wrong-side edit lost the crossed leg and extended the bent
+leg, rejected and redone naming both red legs; blind trace then failed
+the wrong side for a disconnected blue pant leg, clarified by edit so
+the blue bent leg chains to its foot, re-trace PASS. Blind trace PASS on
+both final sides, exactly two red hands and two feet per athlete, one
+visible blue hand, pose_check persons=1 both sides. Both sides
+re-encoded together, WebP q100, metadata stripped; correct side smaller
+file again (tell now 41/48). Gate 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest
+via Hugging Face Inference Providers, 48 pairs: with images accuracy
+0.812 double_hit 0.771; no images 0.469/0.167, below the guessing floor.
+This pair was a consistent double miss with images, the wrong
+configuration chosen in both orders, and double-hit without on identical
+no-image prompts, so the no-image result is model noise; the with-image
+miss is a hard-item finding for the human ceiling to judge.
