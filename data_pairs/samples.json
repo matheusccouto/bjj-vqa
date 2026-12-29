@@ -2211,5 +2211,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=54s",
     "timestamp": 54
+  },
+  {
+    "id": "ecc0609c-pair",
+    "image": null,
+    "context": "You are the red athlete on top, lying chest-down across the blue athlete, who is on his back underneath you with knees bent and feet planted. Your goal is to keep the blue athlete pinned flat so he cannot turn toward you, insert a frame, and recover guard.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/ecc0609c-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/ecc0609c-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "controls",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=265s",
+    "timestamp": 265
   }
 ]

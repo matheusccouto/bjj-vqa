@@ -1911,3 +1911,29 @@ metadata stripped; correct side smaller file again (tell now 67/79). Gate
 Providers, 79 pairs: with images accuracy 0.835 double_hit 0.747; no
 images 0.487/0.215, below the guessing floor. This pair double-hit with
 images and was a consistent double miss without.
+
+## ecc0609c-pair (controls, answer B, intermediate, gi)
+
+Concept: far hand gripping cloth behind the pinned partner's back while
+lying chest-down across him, fourteenth controls pair. Changed feature:
+red top athlete's far hand curled in a fist gripping cloth at the far
+side of the blue athlete's back (B) vs the same hand released and
+resting open and idle flat on the red athlete's own hip, gripping
+nothing (A). Without the grip nothing anchors the chest connection on
+the far side, so the blue athlete can bridge, turn toward the red
+athlete, insert a frame, and recover guard. The frame already sat in
+`data/` as ecc0609c (66avj78ctR8 t=265) and its source was already
+attributed. Changed-pixel share between sides 0.9%. First render lost
+the red legs entirely behind an oversized head and was rejected; the
+second render named the kneeling layout behind the blue torso before
+deriving the wrong side. Blind trace PASS on both sides, overlays
+viewed, exactly two hands per athlete and two blue feet per render, one
+red foot visible with the far red leg occluded behind the near leg and
+the blue head, the red collar hand showing only fingers beside the blue
+fist. pose_check persons=1 on both sides (merged entangled pose). Both
+sides re-encoded together, WebP q100, metadata stripped; correct side
+smaller file again (tell now 68/80). Gate 2026-12-29,
+Qwen/Qwen4-35B-A3B:cheapest via Hugging Face Inference Providers, 80
+pairs: with images accuracy 0.806, double_hit 0.738; no images
+0.550/0.275, at the guessing floor. This pair was side-biased in both
+runs, B in both orders with images and A in both orders without.

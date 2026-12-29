@@ -523,3 +523,11 @@ grip breaking posture from underneath with both legs raised, opening the
 fourteenth round): with images accuracy 0.835, double_hit 0.747; no
 images 0.487/0.215, below the 25% guessing floor. The new pair itself
 double-hit with images and was a consistent double miss without.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 80 pairs (fourteenth controls pair added, far hand
+gripping cloth behind the pinned partner's back while lying chest-down
+across him): with images accuracy 0.806, double_hit 0.738; no images
+0.550/0.275, at the 25% guessing floor. The new pair itself was
+side-biased in both runs, B in both orders with images and A in both
+orders without.
