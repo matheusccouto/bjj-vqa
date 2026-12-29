@@ -447,3 +447,11 @@ head and neck from underneath): with images accuracy 0.804,
 double_hit 0.725; no images 0.457/0.145, below the 25% guessing
 floor. The new pair itself double-hit with images and also without,
 with identical no-image prompts, model noise.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 70 pairs (twelfth takedowns pair added, staggered
+front-to-back base while holding the captured leg): with images
+accuracy 0.807, double_hit 0.743; no images 0.443/0.157, below the 25%
+guessing floor. The new pair itself was a consistent double miss with
+images and without, the parallel-feet configuration picked in both
+orders.

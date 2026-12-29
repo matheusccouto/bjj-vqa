@@ -1585,3 +1585,33 @@ double-hit with images and was side-biased A without.
   double_hit 0.725; no images 0.457/0.145, below the guessing
   floor. This pair double-hit with images and also without, with
   identical no-image prompts, model noise, no text leak.
+
+## 7e35504c-pair (takedowns, answer B, intermediate, no_gi)
+
+- Concept: staggered front-to-back base while holding the captured
+  leg, twelfth takedowns pair. Changed feature: red bent-over
+  athlete's feet clearly staggered, front foot planted flat well
+  forward and rear foot planted well behind with the knee bent and
+  heel raised (B), versus the same athlete with both feet planted
+  side by side parallel on the same line under his hips (A).
+- Why the wrong side is worse: with both feet on one line there is
+  no front-to-back base, so the blue athlete hopping or pushing into
+  him knocks him straight over his toes or heels; the staggered feet
+  are what let him drive through the finish.
+- Source: frame 7e35504c from data/,
+  https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=74s (source already
+  attributed in data_pairs/sources.json).
+- Audit: pair_diff 3.9%. Blind trace PASS on both sides, overlays
+  viewed; two red hands clasped under the blue thigh, two blue hands
+  and two feet per athlete per render, no extra or impossible part.
+  pose_check persons=2 on both sides. Both sides re-encoded
+  together, WebP q100, metadata stripped; correct side smaller file
+  (tell now 59/70).
+- Residuals: the red far arm is occluded behind the torso and near
+  arm with only its hand visible at the clasp, named in the traces.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 70 pairs: with images accuracy 0.807,
+  double_hit 0.743; no images 0.443/0.157, below the guessing
+  floor. This pair was a consistent double miss with images (the
+  parallel-feet configuration picked in both orders) and without;
+  hard item for the human ceiling to judge.

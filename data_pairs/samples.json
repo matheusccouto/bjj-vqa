@@ -1930,5 +1930,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=7fEGY0YnlQs&t=168s",
     "timestamp": 168
+  },
+  {
+    "id": "7e35504c-pair",
+    "image": null,
+    "context": "You are the red athlete bent over holding the blue athlete's raised leg with both arms while he balances on his other leg and reaches over your back. Your goal is to keep your balance and drive through him to finish the takedown without being pushed or hopped off your base.",
+    "question": "Which visible configuration better keeps you balanced while you drive?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/7e35504c-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/7e35504c-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "no_gi",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=74s",
+    "timestamp": 74
   }
 ]
