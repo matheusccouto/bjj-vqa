@@ -2379,5 +2379,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=b4Khpj4Hxg0&t=44s",
     "timestamp": 44
+  },
+  {
+    "id": "3bbf744e-pair",
+    "image": null,
+    "context": "You are the red athlete on top, lying across the blue athlete's chest with your legs sprawled out behind you. Your goal is to keep him pinned flat so he cannot turn his hips toward you and recover guard.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/3bbf744e-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/3bbf744e-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "controls",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=65s",
+    "timestamp": 65
   }
 ]

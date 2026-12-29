@@ -2078,3 +2078,37 @@ and was a consistent double miss without.
   double_hit 0.718; no images 0.494/0.200, below the guessing floor.
   This pair double-hit with images and was a consistent double miss
   without.
+
+## 3bbf744e-pair (controls, answer B, beginner, gi)
+
+- Concept: near hand gripping the pant leg at the hip while pinning
+  across the chest, fifteenth controls pair. Changed feature: red top
+  athlete lying across the blue chest with legs sprawled behind, near
+  hand closed gripping the blue pant leg at the blue hip (B), versus
+  the same hand released and hovering idle in the air beside the blue
+  hip, touching nothing (A).
+- Why the wrong side is worse: the grip anchors the near hip, so the
+  bottom athlete cannot turn his hips toward the top athlete and
+  insert a knee to recover guard; with the hand hovering nothing
+  holds that hip and the turn is free.
+- Source: frame e13bce46 from data/,
+  https://www.youtube.com/watch?v=66avj78ctR8&t=65s (source already
+  attributed in data_pairs/sources.json; the e13bce46 seed pair from
+  the same frame changes hip height, not the hand).
+- Audit: pair_diff 2.2%. First render hid the blue head and left a
+  red knee mass ambiguous, rejected; second render with explicit
+  per-limb layout clean, wrong side derived by single-detail edit
+  releasing the grip. Blind trace PASS on both sides, overlays
+  viewed; one red hand and two red feet visible per render, no blue
+  hand visible (occluded) and two blue feet, no extra or impossible
+  part. pose_check persons=1 on both sides. Both sides re-encoded
+  together, WebP q100, metadata stripped; correct side smaller file
+  (tell now 73/86).
+- Residuals: the red far arm and both blue arms are occluded behind
+  the torsos and heads, and the blue neck junction is hidden by the
+  red head, all named in the traces.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 86 pairs: with images accuracy 0.791,
+  double_hit 0.698; no images 0.523/0.256, at the guessing floor.
+  This pair double-hit with images and also without, on identical
+  no-image prompts, model noise.

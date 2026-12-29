@@ -568,3 +568,11 @@ the fifteenth round): with images accuracy 0.800, double_hit 0.718;
 no images 0.494/0.200, below the 25% guessing floor. The new pair
 itself double-hit with images and was a consistent double miss
 without.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 86 pairs (fifteenth controls pair added, near
+hand gripping the pant leg at the hip while pinning across the
+chest): with images accuracy 0.791, double_hit 0.698; no images
+0.523/0.256, at the 25% guessing floor. The new pair itself
+double-hit with images and also without, on identical no-image
+prompts, model noise.
