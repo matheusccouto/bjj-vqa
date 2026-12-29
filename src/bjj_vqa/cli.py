@@ -111,12 +111,14 @@ SIDE_LEAK_RE = re.compile(
     r"\b(?:option|image|choice|photo|picture|configuration|side|panel|version|"
     r"variant)\s+(?:[ab]|one|two|1|2)\b"
     r"|\b(?:first|second|left|right|top|bottom|former|latter|upper|lower|"
-    r"leftmost|rightmost)\s+"
+    r"leftmost|rightmost|earlier|later|preceding|following|initial|final)\s+"
     r"(?:image|option|choice|photo|picture|configuration|one)\b"
     r"|\b(?:image|option|choice|photo|picture|configuration)\s+on\s+"
     r"(?:the|your)\s+(?:left|right)\b"
     r"|\b(?:image|option|choice|photo|picture|configuration)\s+(?:above|below)\b"
-    r"|\b(?:answer|pick|choose|select)(?:\s+is)?\s+[ab]\b",
+    r"|\b(?:answer|pick|choose|select)(?:\s+is)?\s+[ab]\b"
+    r"|\b(?:first|second)\s+shown\b|\bshown\s+(?:first|second)\b"
+    r"|\b(?:pick|choose|select)\s+the\s+(?:first|second)\b",
     re.IGNORECASE,
 )
 # A filename naming the verdict leaks wherever the dataset is browsed,
@@ -124,7 +126,17 @@ SIDE_LEAK_RE = re.compile(
 FILENAME_TELL_RE = re.compile(
     r"correct|wrong|answer"
     r"|(?<![a-z])(?:good|bad|better|worse|true|false|win|lose|winner|loser|"
-    r"best|worst|ideal|proper)(?![a-z])",
+    r"best|worst|ideal|proper|right|left|yes|no|pass|fail|valid|invalid|"
+    r"keep|drop)(?![a-z])",
+    re.IGNORECASE,
+)
+# A record id naming the verdict leaks wherever the dataset is browsed,
+# like a filename does. "bad" stays out: a hex id can start with it.
+ID_TELL_RE = re.compile(
+    r"correct|wrong|answer"
+    r"|(?<![a-z])(?:good|better|worse|true|false|win|lose|winner|loser|"
+    r"best|worst|ideal|proper|right|left|yes|no|pass|fail|valid|invalid|"
+    r"keep|drop)(?![a-z])",
     re.IGNORECASE,
 )
 
@@ -148,6 +160,22 @@ def _pair_errors(record: SampleRecord, root_dir: Path) -> list[str]:
         errors.append(f"  {record.id}: minimal pair must not set a main image")
     if not (record.context or "").strip():
         errors.append(f"  {record.id}: minimal pair needs a context")
+    errors.extend(_pair_leak_errors(record, choices))
+    if [c.id for c in choices] != ["a", "b"]:
+        errors.append(f"  {record.id}: minimal pair choice ids must be a, b")
+    paths = [str(c.image) for c in choices]
+    if len(set(paths)) != pair_size:
+        errors.append(f"  {record.id}: minimal pair images must differ")
+        return errors
+    files = [root_dir / path for path in paths if (root_dir / path).is_file()]
+    if len(files) == pair_size:
+        errors.extend(_pair_image_errors(record.id, files[0], files[1]))
+    return errors
+
+
+def _pair_leak_errors(record: SampleRecord, choices: list[Choice]) -> list[str]:
+    """Flag answer leaks in pair text, types, filenames, and the record id."""
+    errors: list[str] = []
     # Types print in the prompt header, so a type naming the answer leaks
     # exactly like context text does.
     prompt_text = " ".join(
@@ -163,15 +191,11 @@ def _pair_errors(record: SampleRecord, root_dir: Path) -> list[str]:
         errors.append(
             f"  {record.id}: minimal pair image filename names the verdict",
         )
-    if [c.id for c in choices] != ["a", "b"]:
-        errors.append(f"  {record.id}: minimal pair choice ids must be a, b")
-    paths = [str(c.image) for c in choices]
-    if len(set(paths)) != pair_size:
-        errors.append(f"  {record.id}: minimal pair images must differ")
-        return errors
-    files = [root_dir / path for path in paths if (root_dir / path).is_file()]
-    if len(files) == pair_size:
-        errors.extend(_pair_image_errors(record.id, files[0], files[1]))
+    if ID_TELL_RE.search(record.id):
+        errors.append(f"  {record.id}: minimal pair id names the verdict")
+    # A type that is just a side letter prints as "Type: A" in the prompt.
+    if any(value.strip().casefold() in {"a", "b"} for value in record.types):
+        errors.append(f"  {record.id}: minimal pair type names a side")
     return errors
 
 
@@ -376,6 +400,12 @@ def _validate_sources(
                 f"with source t={named}s",
             )
         vid = _youtube_video_id(record.source)
+        if vid is not None and named is None:
+            # No readable t= leaves the claimed moment unverifiable, so
+            # attribution can point at any frame of the video.
+            errors.append(
+                f"  {record.id}: source URL must name a readable t= timestamp",
+            )
         if vid is not None:
             if vid not in source_video_ids:
                 errors.append(

@@ -88,6 +88,9 @@ class SampleRecord(BaseModel):
         if not self.question.strip():
             msg = "question must not be blank"
             raise ValueError(msg)
+        if any(not value.strip() for value in self.types):
+            msg = "types must not be blank"
+            raise ValueError(msg)
         if "ABCD".index(self.answer) >= len(self.choices):
             msg = "answer must name one of the choices"
             raise ValueError(msg)
@@ -125,3 +128,11 @@ class Source(BaseModel):
     title: str = Field(min_length=1)
     creator: str = Field(min_length=1)
     license_type: SourceLicense
+
+    @model_validator(mode="after")
+    def validate_attribution(self) -> Source:
+        """Require attribution text, not whitespace padding."""
+        if not self.url.strip() or not self.title.strip() or not self.creator.strip():
+            msg = "source url, title, and creator must not be blank"
+            raise ValueError(msg)
+        return self

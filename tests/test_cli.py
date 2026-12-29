@@ -282,6 +282,29 @@ def _duplicate_json_key(data_dir: Path) -> None:
     path.write_text(text, encoding="utf-8")
 
 
+def _verdict_filename_pair(first: str, second: str) -> Callable[[Path], None]:
+    """Name the sides with verdict words instead of neutral filenames."""
+
+    def corrupt(data_dir: Path) -> None:
+        shutil.copyfile(data_dir / "images" / "00001.jpg", data_dir / "images" / first)
+        shutil.copyfile(data_dir / "images" / "00002.jpg", data_dir / "images" / second)
+        _pair_mutation(
+            choices=[
+                {"id": "a", "correct": True, "image": f"images/{first}"},
+                {"id": "b", "correct": False, "image": f"images/{second}"},
+            ],
+        )(data_dir)
+
+    return corrupt
+
+
+def _blank_source_attribution(data_dir: Path) -> None:
+    path = data_dir / "sources.json"
+    sources = json.loads(path.read_text(encoding="utf-8"))
+    sources[0].update(title=" ", creator="  ")
+    path.write_text(json.dumps(sources), encoding="utf-8")
+
+
 def _duplicate_source(data_dir: Path) -> None:
     path = data_dir / "sources.json"
     sources = json.loads(path.read_text(encoding="utf-8"))
@@ -425,6 +448,24 @@ def test_validate_accepts_two_image_choices_without_main_image(
         _corrupt_pair_image,
         _duplicate_json_key,
         lambda d: (d / "images" / "00001.jpg").write_bytes(b"not an image"),
+        # Planted 2026-12-29: each escaped validate before this round.
+        _pair_mutation(id="correct-side-pair"),
+        _pair_mutation(types=["a"]),
+        _pair_mutation(types=[" "]),
+        _pair_mutation(context="You are red. The first shown keeps the base."),
+        _pair_mutation(context="You are red. The earlier image keeps the base."),
+        _pair_mutation(context="You are red. Pick the first to keep the base."),
+        _verdict_filename_pair("right.jpg", "left.jpg"),
+        _verdict_filename_pair("yes.jpg", "no.jpg"),
+        _blank_source_attribution,
+        _pair_mutation(
+            source="https://youtube.com/watch?v=SzL_uObk8fk&t=abc",
+            timestamp=999,
+        ),
+        _pair_mutation(
+            source="https://youtube.com/watch?v=SzL_uObk8fk",
+            timestamp=999,
+        ),
     ],
 )
 def test_validate_rejects_broken_dataset(
