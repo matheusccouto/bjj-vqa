@@ -1937,3 +1937,26 @@ Qwen/Qwen4-35B-A3B:cheapest via Hugging Face Inference Providers, 80
 pairs: with images accuracy 0.806, double_hit 0.738; no images
 0.550/0.275, at the guessing floor. This pair was side-biased in both
 runs, B in both orders with images and A in both orders without.
+
+## 4ba5fa16-pair (submissions, answer A, intermediate, gi)
+
+Concept: legs extended long and straight behind while lying across the
+partner, fourteenth submissions pair. Changed feature: red top athlete's
+both legs extended long and straight behind him with feet apart (A) vs
+the same legs bent at the knees and gathered in close under his hips,
+feet tucked beside his buttocks (B). Without the long sprawl the weight
+sits back over his own hips instead of driving through the blue chest,
+so the blue athlete can turn in and recover guard. The frame already sat
+in `data/` as 4ba5fa16 (9pt9nMWSeeQ t=52) and its source was already
+attributed. Changed-pixel share between sides 6.8%. First render ended
+the blue sleeve in a red hand at the center; a single-detail edit
+recolored that hand blue before deriving the wrong side. Blind trace
+PASS on both sides, overlays viewed, exactly one red hand and two red
+feet visible per render, two blue hands and no blue foot visible (both
+occluded by the red head and torso). pose_check persons=1 both sides
+(merged entangled pose). Both sides re-encoded together, WebP q100,
+metadata stripped; correct side larger file this time (tell now 68/81).
+Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face Inference
+Providers, 81 pairs: with images accuracy 0.802 double_hit 0.716; no
+images 0.475/0.173, below the guessing floor. This pair double-hit with
+images and was a consistent double miss without.

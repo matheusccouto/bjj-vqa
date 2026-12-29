@@ -531,3 +531,10 @@ across him): with images accuracy 0.806, double_hit 0.738; no images
 0.550/0.275, at the 25% guessing floor. The new pair itself was
 side-biased in both runs, B in both orders with images and A in both
 orders without.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 81 pairs (fourteenth submissions pair added, legs
+extended long and straight behind while lying across the partner):
+with images accuracy 0.802, double_hit 0.716; no images 0.475/0.173,
+below the 25% guessing floor. The new pair itself double-hit with
+images and was a consistent double miss without.

@@ -2239,5 +2239,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=265s",
     "timestamp": 265
+  },
+  {
+    "id": "4ba5fa16-pair",
+    "image": null,
+    "context": "You are the red athlete on top, lying across the blue athlete's chest and shoulder line while he lies on his back underneath you. Your goal is to keep your weight driving through him so he stays flat and cannot turn in or recover guard.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/4ba5fa16-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/4ba5fa16-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=9pt9nMWSeeQ&t=52s",
+    "timestamp": 52
   }
 ]
