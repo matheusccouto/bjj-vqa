@@ -1791,3 +1791,30 @@ double-hit with images and was side-biased A without.
   the no-image aggregate carries large run-to-run variance. This
   pair double-hit with images and was side-biased A without in both
   no-image runs.
+
+## cf7b1794-pair (takedowns, answer B, beginner, no_gi)
+
+- Concept: forehead-to-forehead head position in the standing tie-up,
+  thirteenth takedowns pair. Changed feature: red standing athlete
+  bent over facing the blue athlete with his forehead pressed firmly
+  against the blue forehead, far hand cupped on the back of the blue
+  head and near hands clasped low between them (B), versus the same
+  athlete with his head pulled back and up, a clear gap of background
+  between the foreheads and the neck extended, grips unchanged (A).
+- Why the wrong side is worse: forehead pressure wins the inside
+  position, keeps the partner's posture broken and blocks his level
+  change; with the head pulled away there is space for him to posture,
+  snap down, or shoot under the tie-up.
+- Source: frame c9a180c7 from data/,
+  https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=46s (source already
+  attributed in data_pairs/sources.json). The a462d5f0 pair from the
+  same frame changes the hand behind the head, not the head position.
+- Audit: pair_diff 1.2%. Blind trace PASS on both sides, overlays
+  viewed; two hands and two feet per athlete per render, no extra or
+  impossible part. pose_check persons=2 on both sides. Both sides
+  re-encoded together, WebP q100, metadata stripped; correct side
+  smaller file (tell now 65/76).
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 76 pairs: with images accuracy 0.783,
+  double_hit 0.711; no images 0.493/0.224, below the guessing floor.
+  This pair was side-biased B in both runs.

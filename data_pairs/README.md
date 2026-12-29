@@ -495,3 +495,10 @@ but an immediate repeat of the no-image run scored 0.493/0.200, below
 the floor, so the no-image aggregate carries large run-to-run
 variance. The new pair itself double-hit with images and was
 side-biased A without in both no-image runs.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 76 pairs (thirteenth takedowns pair added,
+forehead-to-forehead head position in the standing tie-up): with
+images accuracy 0.783, double_hit 0.711; no images 0.493/0.224,
+below the 25% guessing floor. The new pair itself was side-biased B
+in both runs.
