@@ -271,6 +271,13 @@ def _corrupt_pair_image(data_dir: Path) -> None:
     (data_dir / "images" / "00002.jpg").write_bytes(b"not an image at all")
 
 
+def _trailing_bytes_pair(data_dir: Path) -> None:
+    """Append the verdict past the JPEG container end; pixels stay clean."""
+    _pair_mutation()(data_dir)
+    with (data_dir / "images" / "00001.jpg").open("ab") as image:
+        image.write(b"correct answer A")
+
+
 def _duplicate_json_key(data_dir: Path) -> None:
     _pair_mutation()(data_dir)
     path = data_dir / "samples.json"
@@ -466,6 +473,20 @@ def test_validate_accepts_two_image_choices_without_main_image(
             source="https://youtube.com/watch?v=SzL_uObk8fk",
             timestamp=999,
         ),
+        # Planted 2026-12-29 15:07: punctuation and marks evaded the
+        # side-leak pattern, and appended bytes hid past the container.
+        _pair_mutation(context="You are red. Option: A keeps the base."),
+        _pair_mutation(context="You are red. The answer: A."),
+        _pair_mutation(context="You are red. Choose (a) to keep the base."),
+        _pair_mutation(context="You are red. Image #1 keeps the base."),
+        _pair_mutation(context="You are red. The A configuration keeps base."),
+        _pair_mutation(context="You are red. A is the correct configuration."),
+        _pair_mutation(context="You are red. Image number one keeps base."),
+        _pair_mutation(context="You are red. The first of the two keeps base."),
+        _pair_mutation(context="You are red. The image on left keeps base."),
+        _pair_mutation(context="You are red. Option\u200bA keeps the base."),
+        _pair_mutation(context="You are red. Option \uff21 keeps the base."),
+        _trailing_bytes_pair,
     ],
 )
 def test_validate_rejects_broken_dataset(

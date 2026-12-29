@@ -9,6 +9,7 @@ import json
 import mimetypes
 import re
 import sys
+import unicodedata
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
@@ -109,16 +110,23 @@ PIXEL_DIFF_THRESHOLD = 40
 # a paid model run. Limb sides ("your left hand") stay allowed.
 SIDE_LEAK_RE = re.compile(
     r"\b(?:option|image|choice|photo|picture|configuration|side|panel|version|"
-    r"variant)\s+(?:[ab]|one|two|1|2)\b"
+    r"variant)\s*[:\-#]?\s*\(?['\"]?\s*(?:[ab]|one|two|1|2|left|right)\b"
     r"|\b(?:first|second|left|right|top|bottom|former|latter|upper|lower|"
-    r"leftmost|rightmost|earlier|later|preceding|following|initial|final)\s+"
+    r"leftmost|rightmost|uppermost|lowermost|earlier|later|preceding|"
+    r"following|initial|final)\s+"
     r"(?:image|option|choice|photo|picture|configuration|one)\b"
     r"|\b(?:image|option|choice|photo|picture|configuration)\s+on\s+"
-    r"(?:the|your)\s+(?:left|right)\b"
+    r"(?:(?:the|your)\s+)?(?:left|right)\b"
     r"|\b(?:image|option|choice|photo|picture|configuration)\s+(?:above|below)\b"
-    r"|\b(?:answer|pick|choose|select)(?:\s+is)?\s+[ab]\b"
-    r"|\b(?:first|second)\s+shown\b|\bshown\s+(?:first|second)\b"
-    r"|\b(?:pick|choose|select)\s+the\s+(?:first|second)\b",
+    r"|\b(?:image|option|choice|photo|picture|configuration)\s+number\s+"
+    r"(?:one|two|1|2)\b"
+    r"|\b(?:answer|pick|choose|select)(?:\s+is)?\s*[:\-]?\s*\(?['\"]?\s*[ab]\b"
+    r"|\b(?:first|second|initially|finally)\s+shown\b"
+    r"|\bshown\s+(?:first|second|initially|finally)\b"
+    r"|\b(?:pick|choose|select)\s+the\s+(?:first|second)\b"
+    r"|\b(?:first|second)\s+of\s+the\s+two\b"
+    r"|\bthe\s+(?-i:[AB])\s+(?:configuration|image|option|photo|picture)\b"
+    r"|\b(?-i:[AB])\s+is\s+(?:the\s+)?(?:correct|right|better)\b",
     re.IGNORECASE,
 )
 # A filename naming the verdict leaks wherever the dataset is browsed,
@@ -139,6 +147,12 @@ ID_TELL_RE = re.compile(
     r"keep|drop)(?![a-z])",
     re.IGNORECASE,
 )
+
+
+def _normalize_leak_text(text: str) -> str:
+    """Fold fullwidth letters and drop zero-width marks before leak checks."""
+    folded = unicodedata.normalize("NFKC", text)
+    return "".join(ch for ch in folded if ch not in "\u200b\u200c\u200d\ufeff")
 
 
 def _pair_errors(record: SampleRecord, root_dir: Path) -> list[str]:
@@ -178,8 +192,8 @@ def _pair_leak_errors(record: SampleRecord, choices: list[Choice]) -> list[str]:
     errors: list[str] = []
     # Types print in the prompt header, so a type naming the answer leaks
     # exactly like context text does.
-    prompt_text = " ".join(
-        [record.context or "", record.question, *record.types],
+    prompt_text = _normalize_leak_text(
+        " ".join([record.context or "", record.question, *record.types]),
     ).replace("_", " ")
     if SIDE_LEAK_RE.search(prompt_text) or FILENAME_TELL_RE.search(
         " ".join(record.types).replace("_", " "),
@@ -207,9 +221,32 @@ def _pair_image_errors(
     try:
         with Image.open(first_path) as first, Image.open(second_path) as second:
             errors.extend(_pair_decoded_errors(record_id, first, second))
+            # Bytes past the container end decode invisibly and can carry
+            # the verdict where no metadata check looks.
+            if _has_trailing_bytes(first_path, first.format) or _has_trailing_bytes(
+                second_path,
+                second.format,
+            ):
+                errors.append(
+                    f"  {record_id}: minimal pair image has bytes after the image data",
+                )
     except OSError:
         errors.append(f"  {record_id}: minimal pair image does not decode")
     return errors
+
+
+def _has_trailing_bytes(path: Path, image_format: str | None) -> bool:
+    """Report bytes appended past the WebP, JPEG, or PNG container end."""
+    data = path.read_bytes()
+    riff_header = 8  # "RIFF" plus the little-endian size field
+    if image_format == "WEBP" and data[:4] == b"RIFF" and len(data) >= riff_header:
+        return len(data) > int.from_bytes(data[4:8], "little") + riff_header
+    if image_format == "JPEG":
+        return len(data) > data.rfind(b"\xff\xd9") + 2
+    if image_format == "PNG":
+        end = data.rfind(b"IEND")
+        return end >= 0 and len(data) > end + riff_header
+    return False
 
 
 def _pair_decoded_errors(
@@ -228,11 +265,13 @@ def _pair_decoded_errors(
             f"  {record_id}: minimal pair image metadata differs, a visual tell",
         )
     # Identical metadata on both sides can still name the verdict.
-    metadata_text = " ".join(
-        str(value)
-        for part in metadata
-        for value in part.values()
-        if isinstance(value, (str, bytes))
+    metadata_text = _normalize_leak_text(
+        " ".join(
+            str(value)
+            for part in metadata
+            for value in part.values()
+            if isinstance(value, (str, bytes))
+        ),
     )
     if SIDE_LEAK_RE.search(metadata_text) or FILENAME_TELL_RE.search(metadata_text):
         errors.append(
