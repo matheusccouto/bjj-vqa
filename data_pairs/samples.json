@@ -2351,5 +2351,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=507s",
     "timestamp": 507
+  },
+  {
+    "id": "f7838b7e-pair",
+    "image": null,
+    "context": "You are the red athlete on your back underneath the blue athlete, who is bent over you on his feet with his weight coming forward. Your goal is to keep his weight loaded over your hips so he cannot step free and come around your legs.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/f7838b7e-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/f7838b7e-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=b4Khpj4Hxg0&t=44s",
+    "timestamp": 44
   }
 ]

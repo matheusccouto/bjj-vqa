@@ -2040,3 +2040,41 @@ and was a consistent double miss without.
   double_hit 0.643; no images 0.470/0.262, at the guessing floor.
   This pair double-hit with images and was a consistent double
   miss without.
+
+## f7838b7e-pair (guard, answer A, intermediate, gi)
+
+- Concept: raised leg hooked behind the standing partner's leg from
+  bottom guard, fifteenth guard pair, opening the fifteenth round.
+  Changed feature: red bottom athlete's raised leg with the bare foot
+  flexed and hooked behind the blue athlete's near thigh (A), versus
+  the same foot unhooked and hanging free in the air in front of the
+  blue leg, touching nothing (B).
+- Why the wrong side is worse: the hook is what carries the standing
+  athlete's weight over the bottom hips and stops the step free; with
+  the foot hanging in the air nothing connects the raised leg to the
+  partner, so he steps out and comes around the legs.
+- Source: frame f7838b7e from data/,
+  https://www.youtube.com/watch?v=b4Khpj4Hxg0&t=44s (source already
+  attributed in data_pairs/sources.json).
+- Audit: pair_diff 1.8%. First candidate this round, e3b867a7 collar
+  grip, was rendered clean then rejected as a duplicate of the seed
+  pair e3b867a7-choice, which the NEW_PAIRS.md scan missed; the skill
+  now also scans samples.json ids and source timestamps. First render
+  of this frame was entangled and ambiguous, rejected; second render
+  with explicit per-limb layout had a duplicated raised-leg pant tube
+  ending in an empty cuff, caught by blind trace and removed by
+  single-detail edit, and the gripping cluster was completed with a
+  connected blue hand before deriving the wrong side. Blind trace
+  PASS on both final sides, overlays viewed; one red hand and two
+  red feet visible per render, two blue hands and two blue feet, no
+  extra or impossible part. pose_check persons=2 on both sides. Both
+  sides re-encoded together, WebP q100, metadata stripped; correct
+  side smaller file (tell now 72/85).
+- Residuals: the red far arm is occluded behind the torso, the blue
+  near wrist behind the red hand, and the blue far knee behind the
+  raised red leg, all named in the traces.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 85 pairs: with images accuracy 0.800,
+  double_hit 0.718; no images 0.494/0.200, below the guessing floor.
+  This pair double-hit with images and was a consistent double miss
+  without.

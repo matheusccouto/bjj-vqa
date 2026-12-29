@@ -560,3 +560,11 @@ on top, closing the fourteenth round): with images accuracy 0.744,
 double_hit 0.643; no images 0.470/0.262, at the 25% guessing floor.
 The new pair itself double-hit with images and was a consistent
 double miss without.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 85 pairs (fifteenth guard pair added, raised leg
+hooked behind the standing partner's leg from bottom guard, opening
+the fifteenth round): with images accuracy 0.800, double_hit 0.718;
+no images 0.494/0.200, below the 25% guessing floor. The new pair
+itself double-hit with images and was a consistent double miss
+without.

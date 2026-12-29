@@ -18,6 +18,7 @@ Releasing one hand of a clasp leaves a hand-to-forearm grip, itself a taught loc
 Reject concepts that need motion, that a text description resolves, or that ask whose limb is whose, since limb ownership is generic perception and stays out.
 Check coverage before authoring: spread pairs across subjects, levels, and gi versus no-gi, and alternate the correct side so A and B stay balanced.
 `data_pairs/NEW_PAIRS.md` is the concept inventory; scan its entries so the new detail does not repeat a concept already in the set, since the record text deliberately never names the detail.
+Scan `data_pairs/samples.json` ids and source timestamps too, since the seed pairs carry `-choice` ids, live in `data_pilot/manifest.json`, and never appear in `NEW_PAIRS.md`; a collar-grip pair was rendered clean on both sides before the seed covering that exact frame and concept turned up.
 
 Done when the changed detail, the better side, and the one-sentence mechanical reason are written down before any image exists.
 
