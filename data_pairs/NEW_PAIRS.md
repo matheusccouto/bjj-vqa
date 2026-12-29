@@ -829,3 +829,32 @@ Qwen/Qwen4-35B-A3B:cheapest via Hugging Face Inference Providers, 44
 pairs: with images accuracy 0.841 double_hit 0.773; no images
 0.455/0.182, below the guessing floor. This pair double-hit with
 images and was side-biased A without.
+
+## 38c5e246-pair (gi, 66avj78ctR8 t=140, correct A, added 2026-12-28)
+
+Concept: near leg stepped over the head pinning it while finishing from
+on top, eighth submissions pair, intermediate. Changed feature: red top
+athlete's near thigh crossing above the blue head with the shin dropping
+down beside it and the foot planted flat on the ground in the foreground
+(A) vs the same shin and foot lifted clear of the ground, foot hovering
+in the air touching nothing (B). Without the planted foot anchoring that
+leg, nothing stops the blue head turning back and unwinding the tension,
+and the hovering leg has no base. The frame already sat in `data/` as
+38c5e246 and its source was already attributed in
+`data_pairs/sources.json`. Changed-pixel share between sides 5.3%.
+Audit: first blind trace FAILed both sides, a blue sleeve cuff beside
+the blue head emitting the red forearm with no blue hand, plus a small
+blue nub behind the blue head; a cleanup edit on the correct side
+removed the nub and turned the cuff into plain folded gi fabric, and
+the wrong side was re-derived from the fixed render. Blind trace PASS
+on both final sides, overlays viewed, exactly two red hands and two red
+feet, one visible blue hand and no visible blue foot per render.
+Residuals: red head only partly visible behind the near leg and blue
+hand, blue far arm and far leg occluded by the torsos, all named in the
+traces. pose_check persons=1 both sides (merged entangled pose). Both
+sides re-encoded together, WebP q100, metadata stripped; correct side
+smaller file again (tell now 38/45). Gate 2026-12-28,
+Qwen/Qwen4-35B-A3B:cheapest via Hugging Face Inference Providers, 45
+pairs: with images accuracy 0.811 double_hit 0.756; no images
+0.556/0.289, near the 25% guessing floor. This pair double-hit with
+images and was a consistent double miss without.

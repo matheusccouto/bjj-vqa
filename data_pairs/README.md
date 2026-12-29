@@ -257,3 +257,10 @@ raised tight beside the partner's hip while holding from behind):
 with images accuracy 0.841, double_hit 0.773; no images 0.455/0.182,
 below the 25% guessing floor. The new pair itself double-hit with
 images and was side-biased A without.
+
+Gate check 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 45 pairs (eighth submissions pair added, near leg
+stepped over the head pinning it while finishing from on top): with
+images accuracy 0.811, double_hit 0.756; no images 0.556/0.289, near
+the 25% guessing floor. The new pair itself double-hit with images and
+was a consistent double miss without.

@@ -1230,5 +1230,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=NZInR7zw9A4&t=169s",
     "timestamp": 169
+  },
+  {
+    "id": "38c5e246-pair",
+    "image": null,
+    "context": "You are the red athlete arched over the blue athlete, who lies on his back underneath you with his head turned sideways and your grips already set around his neck. Your goal is to keep his head from turning back so the tension you have built stays locked in while you finish.",
+    "question": "Which visible configuration better keeps his head from turning back so the tension stays locked in?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/38c5e246-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/38c5e246-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=140s",
+    "timestamp": 140
   }
 ]
