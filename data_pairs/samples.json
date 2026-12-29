@@ -1818,5 +1818,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=60s",
     "timestamp": 60
+  },
+  {
+    "id": "4c9513c1-pair",
+    "image": null,
+    "context": "You are the red athlete standing bent over the blue athlete, who is lying on the mat with one leg raised over your back and shoulder line while you grip near his hips. Your goal is to stay standing and balanced instead of being pulled down and rolled over.",
+    "question": "Which visible configuration better keeps you standing?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/4c9513c1-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/4c9513c1-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=214s",
+    "timestamp": 214
   }
 ]

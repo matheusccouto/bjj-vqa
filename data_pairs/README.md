@@ -417,3 +417,10 @@ toes tucked under while kneeling and driving forward past the legs):
 with images accuracy 0.831, double_hit 0.769; no images 0.562/0.292,
 near the 25% guessing floor. The new pair itself was a consistent
 double miss with images and side-biased A without.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 66 pairs (eleventh escapes pair added, wide base
+leg planted far out to the side while standing bent over defending):
+with images accuracy 0.841, double_hit 0.773; no images 0.508/0.197,
+below the 25% guessing floor. The new pair itself was side-biased B
+with images and a consistent double miss without.

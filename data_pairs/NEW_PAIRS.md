@@ -1446,3 +1446,40 @@ double-hit with images and was side-biased A without.
   double_hit 0.769; no images 0.562/0.292, near the guessing floor.
   This pair was a consistent double miss with images (the flat-foot
   configuration picked in both orders) and side-biased A without.
+
+## 4c9513c1-pair (escapes, answer B, intermediate, gi)
+
+- Concept: wide base leg planted far out to the side while standing
+  bent over defending, eleventh escapes pair, closing the eleventh
+  round. Changed feature: red standing athlete's far leg extended far
+  out to the side with the foot planted flat wide away from the body
+  (B), versus the same leg bent and tucked in close under the hips
+  with the foot planted beside the blue athlete's hip (A). An earlier
+  attempt at this concept (29725421, 2026-12-28 18:07) was rejected
+  for a third red hand; this render fixed that class of defect by
+  removing a third blue hand gripping the red wrist before deriving
+  the wrong side.
+- Why the wrong side is worse: with both feet tucked under the hips
+  the base is narrow in the direction of the pull, so the raised leg
+  over the back drags the standing athlete down and over instead of
+  being braced against.
+- Source: frame 29725421 from data/,
+  https://www.youtube.com/watch?v=DDtR7gEI3hc&t=214s (source already
+  attributed in data_pairs/sources.json).
+- Audit: pair_diff 5.2%. Blind trace PASS on both sides after the
+  extra-hand correction, overlays viewed; two red hands and one red
+  foot visible per render with the near foot occluded behind the blue
+  raised leg, two blue hands and one blue foot visible per render
+  with the far foot tucked under the foreground thigh, no extra or
+  impossible part. pose_check persons=2/1. Both sides re-encoded
+  together, WebP q100, metadata stripped; correct side smaller file
+  (tell now 55/66).
+- Residuals: the red near pant leg ends behind the blue raised leg
+  with its foot occluded in both sides, and the blue far forearm is
+  largely occluded by the red hand and blue thigh, both named in the
+  traces.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 66 pairs: with images accuracy 0.841,
+  double_hit 0.773; no images 0.508/0.197, below the guessing floor.
+  This pair was side-biased B with images and a consistent double
+  miss without.
