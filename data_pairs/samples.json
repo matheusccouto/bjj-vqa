@@ -2407,5 +2407,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=65s",
     "timestamp": 65
+  },
+  {
+    "id": "914f0aa3-pair",
+    "image": null,
+    "context": "You are the red athlete on your back underneath the blue athlete, who is bent over you with his hips raised high and his head and one arm trapped against your chest. Your goal is to keep him folded over you so he cannot posture up and pull free.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/914f0aa3-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/914f0aa3-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "no_gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=7fEGY0YnlQs&t=84s",
+    "timestamp": 84
   }
 ]

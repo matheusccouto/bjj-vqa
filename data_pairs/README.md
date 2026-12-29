@@ -576,3 +576,14 @@ chest): with images accuracy 0.791, double_hit 0.698; no images
 0.523/0.256, at the 25% guessing floor. The new pair itself
 double-hit with images and also without, on identical no-image
 prompts, model noise.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 87 pairs (fifteenth submissions pair added,
+raised leg pressed across the bent-over partner's back while
+squeezing his head and arm from underneath): no images accuracy
+0.471, double_hit 0.172, below the 25% guessing floor, and the new
+pair itself was a consistent double miss without images. The
+with-image run hit HTTP 402 at 160 of 174 samples (partial accuracy
+0.813, double_hit 0.779 over 77 complete pairs) before reaching the
+new pair, and a retry hit 402 again, so its with-image gate is
+pending until Hugging Face credit is restored.

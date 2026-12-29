@@ -2112,3 +2112,39 @@ and was a consistent double miss without.
   double_hit 0.698; no images 0.523/0.256, at the guessing floor.
   This pair double-hit with images and also without, on identical
   no-image prompts, model noise.
+
+## 914f0aa3-pair (submissions, answer A, intermediate, no_gi)
+
+- Concept: raised leg pressed across the bent-over partner's back
+  while squeezing his head and arm from underneath, fifteenth
+  submissions pair. Changed feature: red bottom athlete's raised
+  shin and foot pressed tight across the blue athlete's upper back
+  (A), versus the same leg lifted clear and extended straight up
+  in the air, touching nothing, with white background between shin
+  and back (B).
+- Why the wrong side is worse: the leg across the back keeps the
+  partner folded and stops him posturing up to pull his head and
+  arm free; lifted clear, nothing holds him down and he postures
+  out of the squeeze.
+- Source: frame 914f0aa3 from data/,
+  https://www.youtube.com/watch?v=7fEGY0YnlQs&t=84s (source already
+  attributed in data_pairs/sources.json).
+- Audit: pair_diff 2.7%. First render had a third red foot at the
+  center; removing it left a stump shin, and a second single-detail
+  edit made the raised leg one continuous chain before deriving
+  the wrong side. Blind trace PASS on both final sides, overlays
+  viewed; two red hands clasped and two red feet per render, no
+  blue hand visible and one blue foot, no extra or impossible
+  part. pose_check persons=1 on both sides. Both sides re-encoded
+  together, WebP q100, metadata stripped; correct side smaller
+  file (tell now 74/87).
+- Residuals: the blue far arm and far foot are occluded behind the
+  torsos and red thigh, named in the traces.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 87 pairs: no images accuracy 0.471,
+  double_hit 0.172, below the guessing floor, and this pair was a
+  consistent double miss without images. With images the run hit
+  HTTP 402 at 160 of 174 samples (partial accuracy 0.813,
+  double_hit 0.779 over 77 complete pairs) before reaching this
+  pair, and a retry hit 402 again, so the with-image gate for this
+  pair is pending until Hugging Face credit is restored.
