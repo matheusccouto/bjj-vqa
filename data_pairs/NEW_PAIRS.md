@@ -882,3 +882,31 @@ repeat of the no-image run scored 0.478/0.196, so the aggregate carries
 large run-to-run variance. This pair double-hit with images and also
 without, where the two prompts are identical text, so the flip is model
 noise, not a text leak.
+
+## 858c7bc9-pair (no_gi, cYXPvpmAmdk t=80, correct A, added 2026-12-28)
+
+Concept: upright posture kneeling inside the closed guard, eighth passing
+pair, beginner. Changed feature: red kneeling athlete's torso fully
+upright and vertical with the head high above his hips (A) vs the same
+athlete bent forward at the waist, back rounded and head lowered toward
+the blue chest in front of his hips (B). With the posture broken forward
+the blue athlete can pull him down, control his head and attack instead
+of having his legs opened; upright, there is no broken posture to pull
+on. This is a correct-side-less-contact concept, against the
+more-contact-wins heuristic. The frame already sat in `data/` labeled
+guard; the passer-side concept is passing, and its source was already
+attributed. Changed-pixel share between sides 4.1%. Audit: blind trace
+PASS on both sides with no correction, overlays viewed, exactly two blue
+hands and two feet per athlete in each render, red hands clasped inside
+the blue grip cluster (visible in A, occluded in B), red far arm and
+blue far knee occluded, all named in the traces. pose_check persons=2
+both sides. Both sides re-encoded together, WebP q100, metadata
+stripped; correct side smaller file again (tell now 40/47). Gate
+2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face Inference
+Providers, 47 pairs: with images accuracy 0.830 double_hit 0.766; no
+images 0.553/0.362, above the guessing floor, but an immediate repeat
+of the no-image run scored 0.564/0.277, near the floor, so the
+aggregate carries large run-to-run variance. This pair was side-biased
+B with images and double-hit without in the first no-image run, then
+side-biased B in the repeat, on identical no-image prompts, so the flip
+is model noise, not a text leak.

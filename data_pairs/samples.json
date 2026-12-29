@@ -1286,5 +1286,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=131s",
     "timestamp": 131
+  },
+  {
+    "id": "858c7bc9-pair",
+    "image": null,
+    "context": "You are the red athlete kneeling inside the blue athlete's legs while he lies on his back with his legs wrapped around your waist and both hands gripping your arm. Your goal is to stay in control and work to open his legs so you can get past them.",
+    "question": "Which visible configuration better lets you stay in control and work past his legs?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/858c7bc9-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/858c7bc9-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "no_gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=80s",
+    "timestamp": 80
   }
 ]

@@ -274,3 +274,14 @@ the no-image run scored 0.478/0.196, so the no-image aggregate carries
 large run-to-run variance. The new pair itself double-hit with images
 and also without, on identical no-image prompts, so the flip is model
 noise.
+
+Gate check 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 47 pairs (eighth passing pair added, upright
+posture kneeling inside the closed guard, a less-contact correct
+side): with images accuracy 0.830, double_hit 0.766; no images
+0.553/0.362, above the 25% guessing floor, but an immediate repeat of
+the no-image run scored 0.564/0.277, near the floor, so the no-image
+aggregate carries large run-to-run variance. The new pair itself was
+side-biased B with images and double-hit without in the first no-image
+run, then side-biased B in the repeat, on identical no-image prompts,
+so the flip is model noise.
