@@ -1348,3 +1348,35 @@ double-hit with images and was side-biased A without.
   double-hit. No images 0.540/0.242, at the guessing floor; this pair
   also double-hit without images on identical prompts, so that flip
   is model noise.
+
+## 0b0c4b28-pair (submissions, answer A, intermediate, gi)
+
+- Concept: near shin pressed across the top athlete's neck and shoulder
+  from underneath, eleventh submissions pair. Changed feature: red
+  bottom athlete's near leg raised with the shin tight across the blue
+  athlete's neck and the foot high in the air (A), versus the same leg
+  dropped to the ground beside the blue athlete's head, foot planted
+  flat at the left with a clear gap between the leg and the blue neck
+  (B).
+- Why the wrong side is worse: with the leg down nothing blocks the
+  blue athlete's head and shoulders, so he drives forward through the
+  space, settles his weight on top, and the attack from underneath
+  dies.
+- Source: frame 361a233d from data/,
+  https://www.youtube.com/watch?v=SzL_uObk8fk&t=92s (source already
+  attributed in data_pairs/sources.json).
+- Audit: pair_diff 8.9%. Blind trace PASS on both sides without
+  correction, overlays viewed; two red hands and two red feet, one
+  blue hand visible and no blue foot per render, the other blue hand
+  and the blue lower limbs occluded behind the red thigh and torso.
+  pose_check persons=1 on both sides. Both sides re-encoded together,
+  WebP q100, metadata stripped; correct side smaller file (tell now
+  52/63).
+- Residuals: the far red foot is cropped by the top edge in both
+  sides, as in the source frame, and the red hands grip red fabric at
+  the center rather than a blue collar.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 63 pairs: with images accuracy 0.770,
+  double_hit 0.683; no images 0.476/0.190, below the guessing floor.
+  This pair double-hit with images and also without, on identical
+  no-image prompts, so that flip is model noise.

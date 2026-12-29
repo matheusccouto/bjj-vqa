@@ -1734,5 +1734,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=b4Khpj4Hxg0&t=90s",
     "timestamp": 90
+  },
+  {
+    "id": "0b0c4b28-pair",
+    "image": null,
+    "context": "You are the red athlete on your back underneath the blue athlete, who is kneeling and leaning over you with his weight driving forward. Your goal is to stop him from driving through and settling on top of you, and to keep your attack from underneath alive.",
+    "question": "Which visible configuration better stops him from driving through?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/0b0c4b28-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/0b0c4b28-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=92s",
+    "timestamp": 92
   }
 ]
