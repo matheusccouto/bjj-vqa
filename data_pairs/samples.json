@@ -1538,5 +1538,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=155s",
     "timestamp": 155
+  },
+  {
+    "id": "b64537db-pair",
+    "image": null,
+    "context": "You are the red athlete behind the blue athlete on the ground, holding him from behind while he curls up in front of you. Your goal is to keep him stretched out and unable to curl tighter or turn in to escape.",
+    "question": "Which visible configuration better keeps him stretched out so he cannot curl up and turn in?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/b64537db-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/b64537db-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "controls",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=256s",
+    "timestamp": 256
   }
 ]

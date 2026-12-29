@@ -1117,3 +1117,33 @@ double-hit with images and was side-biased A without.
   far knee occluded by the blue torso, blue far shorts leg not separately
   delineated. First render rejected before deriving the wrong side: blue
   shin ending in a red foot and a red hand cluster at the grip.
+
+## b64537db-pair (controls, answer B, intermediate, gi)
+
+- Concept: leg clamp stretching the curled defender out from behind.
+  Changed feature: red top foot pressed flat against the front of the
+  blue shin, clamping the curled blue legs (B) versus the same foot
+  lifted clear and dangling idle in the air to the left of the blue
+  legs, touching nothing, with empty background between foot and shin
+  (A).
+- Why the wrong side is worse: with the foot off the shin nothing
+  stretches the defender out, so he stays curled tight, keeps his knees
+  to his chest, and can turn in to escape instead of being opened up
+  for hip control.
+- Source: frame b64537db from data/, https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=256s
+  (already attributed in data_pairs/sources.json).
+- Audit: pair_diff 3.1%. Blind trace PASS on both sides without
+  correction, overlays viewed; exactly one visible red foot and the
+  two red hands clasped in one mass at the blue chest, two blue hands
+  and two blue feet per render, no extra or impossible part.
+  pose_check persons=1 both sides (merged entangled pose); chain audit
+  decides. Both sides re-encoded together, WebP q100, metadata
+  stripped; correct side smaller file again (tell now 47/56).
+- Residuals: red far arm and far leg entirely occluded by the blue
+  torso and legs, second red hand merged into the clasp mass, small
+  red segment showing between the upper blue hand's fingers where the
+  red sleeve passes behind it, all named in the traces.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 56 pairs: with images accuracy 0.804,
+  double_hit 0.768; no images 0.491/0.214. This pair side-biased A in
+  both orders with images and without.

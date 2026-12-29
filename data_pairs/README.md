@@ -343,3 +343,10 @@ with its foot planted on the ground in front of the kneeling partner's
 knees): with images accuracy 0.827, double_hit 0.727; no images
 0.500/0.255, at the 25% guessing floor. The new pair itself was
 side-biased A with images and a consistent double miss without.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 56 pairs (tenth controls pair added, foot pressed
+against the curled partner's shin stretching him out from behind):
+with images accuracy 0.804, double_hit 0.768; no images 0.491/0.214,
+below the 25% guessing floor. The new pair itself was side-biased A
+with images and without.
