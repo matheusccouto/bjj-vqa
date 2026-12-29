@@ -1426,5 +1426,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=246s",
     "timestamp": 246
+  },
+  {
+    "id": "38f4ea97-pair",
+    "image": null,
+    "context": "You are the red athlete kneeling low in front of the blue athlete, who is bent over with his head down and both hands posted on the ground while your chest presses over his back. Your goal is to keep him pinned down in that bent-over position so he cannot lift his head, turn out, and recover to standing.",
+    "question": "Which visible configuration better keeps him pinned down so he cannot lift his head and recover to standing?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/38f4ea97-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/38f4ea97-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "both",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=575s",
+    "timestamp": 575
   }
 ]

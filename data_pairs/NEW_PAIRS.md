@@ -1023,3 +1023,25 @@ pairs: with images accuracy 0.784 double_hit 0.686; no images
 double miss with images (the lifted-hips configuration chosen in
 both orders) and the same without; a hard item for the human ceiling
 to judge.
+
+## 38f4ea97-pair (both, isOH_Dipwnk t=575, correct B, added 2026-12-29)
+
+Concept: sleeve grip pinning the posted arm while covering the bent-over
+partner, ninth takedowns pair, intermediate. Changed feature: red kneeling
+athlete's near hand gripping the blue sleeve on the near upper arm, pinning
+that posted arm in place (B) vs the same hand released and resting idle flat
+on his own near thigh, the blue sleeve untouched (A). Without the grip
+nothing pins that arm, so the blue athlete can withdraw it, turn out from
+under the chest pressure, and lift his head to recover to standing. A leg
+detail was considered first and rejected: raising one knee with the foot
+planted close is a taught combat base, not unambiguously worse. The frame
+already sat in `data/` and its source was already attributed.
+Changed-pixel share between sides 1.7%. Audit: blind trace PASS on both
+sides without correction, overlays viewed, exactly one visible red hand,
+two blue hands posted, and two feet per athlete in each render, red far arm
+occluded behind the torsos. pose_check persons=2 both sides. Both sides
+re-encoded together, WebP q100, metadata stripped; correct side smaller
+file again (tell now 44/52). Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest
+via Hugging Face Inference Providers, 52 pairs: with images accuracy
+0.788, double_hit 0.673; no images 0.442/0.115, below the guessing floor.
+This pair double-hit with images and was side-biased A without.

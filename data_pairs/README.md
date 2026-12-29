@@ -315,3 +315,10 @@ with legs extended behind while finishing across the seated partner's
 neck): with images accuracy 0.784, double_hit 0.686; no images
 0.539/0.294, near the 25% guessing floor. The new pair itself was a
 consistent double miss with images and without.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 52 pairs (ninth takedowns pair added, sleeve grip
+pinning the posted arm while covering the bent-over partner): with images
+accuracy 0.788, double_hit 0.673; no images 0.442/0.115, below the 25%
+guessing floor. The new pair itself double-hit with images and was
+side-biased A without.
