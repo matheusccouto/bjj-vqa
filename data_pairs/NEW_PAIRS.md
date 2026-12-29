@@ -1719,3 +1719,40 @@ double-hit with images and was side-biased A without.
   Inference Providers, 73 pairs: with images accuracy 0.781,
   double_hit 0.699; no images 0.534/0.205, below the guessing floor.
   This pair was side-biased A in both runs.
+
+## b9c247c7-pair (controls, answer B, intermediate, gi)
+
+- Concept: seatbelt grip holding the partner from behind, thirteenth
+  controls pair. Changed feature: red athlete behind the blue athlete
+  with one arm over the near shoulder across the chest and the other
+  arm under the far armpit, hands clasped together in front of the
+  blue chest (B), versus the same athlete with the under-armpit arm
+  withdrawn and that hand posted flat on the ground beside his own
+  torso, the over-shoulder hand resting alone on the chest with no
+  clasp (A). A both-arms-over-the-shoulders wrong side was tried
+  first and rejected: one edit did not move the arm, the next created
+  a third red hand.
+- Why the wrong side is worse: the seatbelt locks the torso between
+  the over-shoulder and under-armpit arms so the partner cannot turn
+  into the attacker; with the underhook gone and one hand posted on
+  the ground, nothing stops him turning to face the attacker and
+  escaping the back control.
+- Source: frame b9c247c7 from data/,
+  https://www.youtube.com/watch?v=9pt9nMWSeeQ&t=153s (source already
+  attributed in data_pairs/sources.json).
+- Audit: pair_diff 2.5%. Blind trace 1 failed the correct side: the
+  lower red hand in the clasp was indistinct; a single-detail edit
+  made its fingers visible and the wrong side was re-derived from the
+  corrected render. Blind trace 2 PASS on both sides, overlays
+  viewed; two hands and two feet per athlete per render, no extra or
+  impossible part. pose_check persons=1 on both sides. Both sides
+  re-encoded together, WebP q100, metadata stripped; correct side
+  smaller file (tell now 63/74).
+- Residuals: the red hips are occluded behind the blue torso, and the
+  far blue foot shows heel and toes around the near pant leg, named
+  in the traces.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 74 pairs: with images accuracy 0.791,
+  double_hit 0.689; no images 0.493/0.243, at the guessing floor.
+  This pair double-hit with images and was a consistent double miss
+  without.

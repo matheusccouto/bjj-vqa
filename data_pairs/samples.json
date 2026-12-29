@@ -2043,4 +2043,33 @@
     "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=155s",
     "timestamp": 155
   }
+  ,
+  {
+    "id": "b9c247c7-pair",
+    "image": null,
+    "context": "You are the red athlete behind the blue athlete, who is lying in front of you with his back to your chest. Your goal is to keep control of his upper body so he cannot turn to face you or escape.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/b9c247c7-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/b9c247c7-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "controls",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=9pt9nMWSeeQ&t=153s",
+    "timestamp": 153
+  }
 ]
