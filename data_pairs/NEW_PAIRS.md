@@ -1095,3 +1095,25 @@ WebP q100, metadata stripped; correct side smaller file again (tell now
 Inference Providers, 54 pairs: with images accuracy 0.778, double_hit
 0.722; no images 0.463/0.185, below the guessing floor. This pair
 double-hit with images and was side-biased A without.
+
+## 4164dda0-pair (guard, answer A, intermediate, no_gi)
+
+- Concept: lower leg loaded with its foot planted flat on the ground in
+  front of the kneeling partner's knees while the other shin crosses his
+  hip line. Changed feature: planted foot and bent lower leg (correct)
+  versus the same leg lifted off the ground and straightened out in the
+  air (wrong).
+- Why the wrong side is worse: a floating straight leg gives the hips
+  nothing to drive against, so the reversal loses its push and the
+  partner can settle past the legs.
+- Source: frame ec2aa8f6 from data/, https://www.youtube.com/watch?v=cYXPvpmAmdk&t=155s
+  (already attributed in data_pairs/sources.json).
+- Audit: pair_diff 4.5%. Blind trace PASS on both sides, overlays viewed;
+  red 2 hands and 2 feet visible per side, blue 1 hand and 2 feet
+  visible per side, no extra or impossible part. pose_check persons=2
+  (correct side) and 3 (wrong side), detector splitting the entangled
+  pose; chain audit decides.
+- Residuals: blue far arm entirely occluded behind the blue torso, red
+  far knee occluded by the blue torso, blue far shorts leg not separately
+  delineated. First render rejected before deriving the wrong side: blue
+  shin ending in a red foot and a red hand cluster at the grip.

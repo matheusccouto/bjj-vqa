@@ -17,6 +17,7 @@ Check the wrong configuration is not itself a taught variant before rendering: a
 Releasing one hand of a clasp leaves a hand-to-forearm grip, itself a taught lock, and releasing both hands in edits lost a hand from the render, so a clasp concept needs a wrong side where no grip remains and both hands stay accounted for.
 Reject concepts that need motion, that a text description resolves, or that ask whose limb is whose, since limb ownership is generic perception and stays out.
 Check coverage before authoring: spread pairs across subjects, levels, and gi versus no-gi, and alternate the correct side so A and B stay balanced.
+`data_pairs/NEW_PAIRS.md` is the concept inventory; scan its entries so the new detail does not repeat a concept already in the set, since the record text deliberately never names the detail.
 
 Done when the changed detail, the better side, and the one-sentence mechanical reason are written down before any image exists.
 
@@ -37,6 +38,7 @@ Regenerate from the template plus source only when repeated edits fail to move t
 A limb crossing the opponent's body line resists editing away, since every intermediate position still crosses that line; two edits of an armbar leg over the face only straightened it across the neck, so plan such a wrong side as a regeneration or pick a detail with somewhere unambiguous to go.
 Name the files `data_pairs/images/<id>-pair-a.webp` and `<id>-pair-b.webp`, with `<id>` an 8-char hex string.
 Both sides share pixel dimensions and encoding pipeline, since a size or quality difference between sides is a visual tell; `validate` rejects mismatched dimensions.
+Re-encode both final sides together through Pillow, `Image.open(side).convert("RGB").save(side, "WEBP", quality=100)`, which strips metadata and puts both sides in RGB mode at the same quality.
 The wrong side tends to carry more image entropy (extra space or a raised limb), so its file is usually larger, 9 of the first 10 pairs; that is content, not encoding, and no padding trick fixes it honestly.
 
 Done when the two renders differ only in the chosen detail, or every extra difference is named as a residual.
@@ -79,8 +81,10 @@ Append one record to `data_pairs/samples.json` matching `SampleRecord` in `src/b
 
 The context names the perspective and the goal, and the question asks which visible configuration serves that goal.
 Neither text names the changed detail, the technique, or anything that lets a reader answer without the images.
+Enumerated values: `subject` is guard, controls, submissions, takedowns, passing, or escapes; `experience_level` is beginner, intermediate, or advanced; `category` is gi, no_gi, or both.
+Append the record by editing the JSON text in place, never by loading and re-dumping the whole file, which reformats every existing record.
 Add the source to `data_pairs/sources.json` when it is not already there.
-Log the pair in `data_pairs/NEW_PAIRS.md`: concept, changed feature, why the wrong side is worse, audit outcome, and residuals.
+Log the pair at the end of `data_pairs/NEW_PAIRS.md` under a `## <id>-pair (<subject>, answer <A or B>, <level>, <category>)` heading: concept, changed feature, why the wrong side is worse, source, audit outcome with hand and foot counts, gate outcome, and residuals.
 
 Done when the record, attribution, and log entry exist and the text alone gives nothing away.
 
@@ -88,7 +92,7 @@ Done when the record, attribution, and log entry exist and the text alone gives 
 
 ```bash
 uv run bjj-vqa validate --data-dir data_pairs
-export HF_TOKEN="$(op read 'op://Muse/Hugging Face/credencial')"
+export HF_TOKEN="$(~/.local/bin/op read 'op://Muse/Hugging Face/credencial')"
 BJJ_VQA_DATA_DIR=$PWD/data_pairs uv run inspect eval \
   src/bjj_vqa/task.py@bjj_vqa_pairs_no_images \
   --model 'hf-inference-providers/Qwen/Qwen4-35B-A3B:cheapest' \
@@ -111,6 +115,7 @@ as noisy.
 `validate` enforces the pair invariants: exactly two distinct image choices with ids a and b, equal dimensions, format, mode, and image metadata, sides differing in 0.1-15% of pixels (a re-encode of one render is not a pair, and a regenerated composition at 16.7% is not minimal), no image reused across pairs, no main image, non-blank context, record timestamp agreeing with the source URL, no unknown record fields, no side named in the text, the printed types, or the image metadata, and no verdict named in a filename or metadata, since any of those leaks the answer without looking, no animated or undecodable image, no duplicate JSON key silently overriding a field, no pair text duplicated from another pair, and no duplicated source entry leaving attribution ambiguous.
 The no-image ablation is the acceptance gate: double-hit stays near the 25% guessing floor, otherwise the text leaks and the pair gets rewritten or dropped.
 The with-image run shows the item is solvable by looking; a pair no model can solve while the anatomy audit passes is a finding about the model, and a pair a human cannot solve is a defect in the item.
-Record both numbers with the model name and date in `data_pairs/README.md`.
+Read how the new pair itself scored from the newest `.eval` log per task in `logs/`: `inspect_ai.log.read_eval_log` gives samples whose metadata carries `pair_id` and `variant` (original or swapped), with the model answer in the output completion.
+Record both aggregates with the model name, date, pair count, and the new pair's own outcome in both runs, appended to `data_pairs/README.md` in the established gate-check paragraph format.
 
 Done when validation passes, the no-image double-hit sits near chance, and the numbers are recorded.
