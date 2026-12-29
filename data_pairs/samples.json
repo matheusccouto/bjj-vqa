@@ -1986,5 +1986,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=30s",
     "timestamp": 30
+  },
+  {
+    "id": "f385bc28-pair",
+    "image": null,
+    "context": "You are the red athlete on your knees underneath the blue athlete, who is draped over your back with his weight on you. Your goal is to keep your neck and arms safe and stop him from settling behind you while you work to recover a better position.",
+    "question": "Which visible configuration better protects you underneath?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/f385bc28-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/f385bc28-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=175s",
+    "timestamp": 175
   }
 ]

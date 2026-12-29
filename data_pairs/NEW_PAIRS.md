@@ -1647,3 +1647,40 @@ double-hit with images and was side-biased A without.
   Inference Providers, 71 pairs: with images accuracy 0.803,
   double_hit 0.746; no images 0.563/0.296, near the guessing floor.
   This pair double-hit with images and was side-biased B without.
+
+## f385bc28-pair (escapes, answer B, beginner, gi)
+
+- Concept: both hands flat in front of the head with elbows tucked
+  tight to the body while defending underneath on the knees, twelfth
+  escapes pair, closing the twelfth round. Changed feature: red
+  athlete on his knees under the blue athlete draped over his back,
+  both red hands flat side by side on the ground in front of his
+  head and both elbows tucked against his knees and ribs (B), versus
+  the same athlete with one hand posted flat far out to the side,
+  elbow flared away from the body with empty ground between elbow
+  and torso (A). A first candidate this round, free leg extended
+  versus folded with the foot planted close while being stacked
+  (4327ee69), was rejected before publishing: the planted foot is
+  itself a bridging base, so the wrong side was arguably better.
+- Why the wrong side is worse: the wide posted hand leaves the neck
+  unguarded and separates elbow from knee, opening the space the top
+  athlete needs to thread an arm around the neck or take the back;
+  hands in front and elbows tight close every gap.
+- Source: frame f385bc28 from data/ (labelled controls there, the
+  defender's concept is escapes),
+  https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=175s (source already
+  attributed in data_pairs/sources.json).
+- Audit: pair_diff 2.2%. Blind trace PASS on both sides, overlays
+  viewed; two red hands and one red foot visible per render, no blue
+  hand visible (both occluded behind the red head and arm, named in
+  the traces) and one blue foot visible, no extra or impossible
+  part. pose_check persons=1 on both sides. Both sides re-encoded
+  together, WebP q100, metadata stripped; correct side smaller file
+  (tell now 61/72).
+- Residuals: the blue far leg and far red leg are occluded behind
+  the red torso and near legs, named in the traces.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 72 pairs: with images accuracy 0.771,
+  double_hit 0.694; no images 0.507/0.208, below the guessing floor.
+  This pair was side-biased B with images and a consistent double
+  miss without.

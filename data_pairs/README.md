@@ -463,3 +463,11 @@ his guard, every subject now at twelve pairs except escapes at eleven): with
 images accuracy 0.803, double_hit 0.746; no images 0.563/0.296, near
 the 25% guessing floor. The new pair itself double-hit with images
 and was side-biased B without.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 72 pairs (twelfth escapes pair added, both hands
+flat in front of the head with elbows tucked while defending
+underneath on the knees, every subject now at twelve pairs): with
+images accuracy 0.771, double_hit 0.694; no images 0.507/0.208, below
+the 25% guessing floor. The new pair itself was side-biased B with
+images and a consistent double miss without.
