@@ -471,3 +471,10 @@ underneath on the knees, every subject now at twelve pairs): with
 images accuracy 0.771, double_hit 0.694; no images 0.507/0.208, below
 the 25% guessing floor. The new pair itself was side-biased B with
 images and a consistent double miss without.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 73 pairs (thirteenth guard pair added, foot
+hooked behind the standing partner's near ankle while seated in
+front of him, opening the thirteenth round): with images accuracy
+0.781, double_hit 0.699; no images 0.534/0.205, below the 25%
+guessing floor. The new pair itself was side-biased A in both runs.

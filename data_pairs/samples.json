@@ -2014,5 +2014,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=175s",
     "timestamp": 175
+  },
+  {
+    "id": "dfc669cf-pair",
+    "image": null,
+    "context": "You are the red athlete seated on the mat in front of the standing blue athlete, who is bent over you. Your goal is to off-balance him forward and bring him down to the mat.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/dfc669cf-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/dfc669cf-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=155s",
+    "timestamp": 155
   }
 ]

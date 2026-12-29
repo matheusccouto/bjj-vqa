@@ -1684,3 +1684,38 @@ double-hit with images and was side-biased A without.
   double_hit 0.694; no images 0.507/0.208, below the guessing floor.
   This pair was side-biased B with images and a consistent double
   miss without.
+
+## dfc669cf-pair (guard, answer A, intermediate, gi)
+
+- Concept: foot hooked behind the standing partner's near ankle
+  while seated in front of him, thirteenth guard pair, opening the
+  thirteenth round. Changed feature: red athlete seated on the mat
+  gripping the blue athlete's collar and near pant cuff, one red
+  foot hooked behind the blue near ankle with the sole facing the
+  camera and toes pointing up (A), versus the same athlete with
+  that foot unhooked and planted flat on the ground beside the blue
+  near foot, no contact with the blue leg (B). Remaining guard
+  frames in data/ repeat covered concepts or cut off heads, and
+  fetching a new CC frame still fails, so this reuses frame
+  dfc669cf.
+- Why the wrong side is worse: the hook behind the ankle blocks the
+  standing athlete from stepping back to recover base while the
+  collar grip pulls him forward, so the two forces trip him; with
+  the foot flat on the ground he simply steps back out of the
+  pull.
+- Source: frame dfc669cf from data/,
+  https://www.youtube.com/watch?v=aL8RfesQL5k&t=155s (source already
+  attributed in data_pairs/sources.json).
+- Audit: pair_diff 0.9%, the most minimal pair yet. Blind trace
+  PASS on both sides, overlays viewed; one red hand and one red
+  foot visible per render, one blue fist and two blue feet visible,
+  no extra or impossible part. pose_check persons=2 on both sides.
+  Both sides re-encoded together, WebP q100, metadata stripped;
+  correct side smaller file (tell now 62/73).
+- Residuals: the red far hand and far foot are occluded behind the
+  blue near shin and the red torso, and the blue far forearm tapers
+  behind the red head, all named in the traces.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 73 pairs: with images accuracy 0.781,
+  double_hit 0.699; no images 0.534/0.205, below the guessing floor.
+  This pair was side-biased A in both runs.
