@@ -1958,5 +1958,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=74s",
     "timestamp": 74
+  },
+  {
+    "id": "6dfe9013-pair",
+    "image": null,
+    "context": "You are the red athlete squatting low in front of the seated blue athlete, who grips your collar with one hand and posts the other hand behind him on the ground. Your goal is to get past his legs and settle on top without being swept or tangled up in his guard.",
+    "question": "Which visible configuration better sets up your pass?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/6dfe9013-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/6dfe9013-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=30s",
+    "timestamp": 30
   }
 ]

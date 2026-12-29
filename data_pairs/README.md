@@ -455,3 +455,11 @@ accuracy 0.807, double_hit 0.743; no images 0.443/0.157, below the 25%
 guessing floor. The new pair itself was a consistent double miss with
 images and without, the parallel-feet configuration picked in both
 orders.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 71 pairs (twelfth passing pair added, hand
+gripping the seated partner's near ankle while squatting in front of
+his guard, every subject now at twelve pairs except escapes at eleven): with
+images accuracy 0.803, double_hit 0.746; no images 0.563/0.296, near
+the 25% guessing floor. The new pair itself double-hit with images
+and was side-biased B without.

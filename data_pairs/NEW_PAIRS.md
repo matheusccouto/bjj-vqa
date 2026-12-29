@@ -1615,3 +1615,35 @@ double-hit with images and was side-biased A without.
   floor. This pair was a consistent double miss with images (the
   parallel-feet configuration picked in both orders) and without;
   hard item for the human ceiling to judge.
+
+## 6dfe9013-pair (passing, answer A, beginner, gi)
+
+- Concept: hand gripping the seated partner's near ankle while
+  squatting in front of his guard, twelfth passing pair. Changed
+  feature: red squatting athlete's near hand gripping the blue
+  seated athlete's near ankle just above the foot, pinning that foot
+  to the ground (A), versus the same hand lifted off and hovering
+  idle beside the red athlete's own near knee, touching nothing,
+  with a visible gap to the untouched blue ankle (B).
+- Why the wrong side is worse: with no hand on the leg the seated
+  athlete is free to lift that foot onto the hip, hook, or stand,
+  and the collar grip he already holds turns into a sweep; pinning
+  the ankle is what keeps the leg on the ground so the pass can
+  start around it.
+- Source: frame 6dfe9013 from data/ (labelled submissions there,
+  the passer's concept is passing),
+  https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=30s (source already
+  attributed in data_pairs/sources.json).
+- Audit: pair_diff 1.1%. Blind trace PASS on both sides, overlays
+  viewed; two hands and two feet per athlete per render, two sleeve
+  cuffs and two pant legs per athlete, no extra or impossible part.
+  pose_check persons=2 on both sides. Both sides re-encoded
+  together, WebP q100, metadata stripped; correct side smaller file
+  (tell now 60/71).
+- Residuals: the blue folded leg along the floor shows no distinct
+  pant cuff, occluded by the leg mass itself, with its foot visible
+  behind it, named in the traces.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 71 pairs: with images accuracy 0.803,
+  double_hit 0.746; no images 0.563/0.296, near the guessing floor.
+  This pair double-hit with images and was side-biased B without.
