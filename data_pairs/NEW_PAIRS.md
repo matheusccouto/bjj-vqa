@@ -1960,3 +1960,26 @@ Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face Inference
 Providers, 81 pairs: with images accuracy 0.802 double_hit 0.716; no
 images 0.475/0.173, below the guessing floor. This pair double-hit with
 images and was a consistent double miss without.
+
+## 9c4e7a21-pair (takedowns, answer B, intermediate, no_gi)
+
+Concept: captured leg kept lifted high while finishing standing,
+fourteenth takedowns pair. Changed feature: blue athlete's captured leg
+held up with the thigh roughly horizontal at hip height and the foot well
+clear of the ground (B) vs the same leg lowered, thigh angled down
+steeply, shin hanging nearly vertical and the foot just above the ground
+beside the red shin, the red clasped hands moving down with it (A).
+Lowered, the blue athlete can replant that foot, recover his base, and
+defend instead of balancing on one leg. The frame already sat in `data/`
+as f3895215 (fwDHb2y6Xqw t=131) and its source was already attributed;
+the 2e043449 pair from the same frame changes head height, not the leg.
+Changed-pixel share between sides 3.4%. Blind trace PASS on both sides
+without correction, overlays viewed, exactly two hands and two feet per
+athlete in each render, the blue shoulder hand occluded behind the red
+neck. pose_check persons=2 both sides. Both sides re-encoded together,
+WebP q100, metadata stripped; correct side smaller file again (tell now
+69/82). Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 82 pairs: with images accuracy 0.780, double_hit
+0.683; no images 0.421/0.183, below the guessing floor. This pair was
+side-biased B with images and double-hit without, on identical no-image
+prompts, model noise.

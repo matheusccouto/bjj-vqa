@@ -538,3 +538,10 @@ extended long and straight behind while lying across the partner):
 with images accuracy 0.802, double_hit 0.716; no images 0.475/0.173,
 below the 25% guessing floor. The new pair itself double-hit with
 images and was a consistent double miss without.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 82 pairs (fourteenth takedowns pair added, captured
+leg kept lifted high while finishing standing): with images accuracy
+0.780, double_hit 0.683; no images 0.421/0.183, below the 25% guessing
+floor. The new pair itself was side-biased B with images and double-hit
+without, with identical no-image prompts, model noise.
