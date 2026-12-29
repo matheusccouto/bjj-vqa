@@ -2071,5 +2071,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=9pt9nMWSeeQ&t=153s",
     "timestamp": 153
+  },
+  {
+    "id": "e5f068b0-pair",
+    "image": null,
+    "context": "You are the red athlete lying on your back underneath the kneeling blue athlete, with your legs raised around his head and one of his arms. Your goal is to keep him from posturing up and slipping out before you finish.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/e5f068b0-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/e5f068b0-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=166s",
+    "timestamp": 166
   }
 ]

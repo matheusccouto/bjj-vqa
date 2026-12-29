@@ -485,3 +485,13 @@ grip with hands clasped in front of the chest while holding the partner
 from behind): with images accuracy 0.791, double_hit 0.689; no images
 0.493/0.243, at the 25% guessing floor. The new pair itself double-hit
 with images and was a consistent double miss without.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 75 pairs (thirteenth submissions pair added, hand
+gripping behind the trapped partner's head while the legs are raised
+around his head and arm from underneath): with images accuracy 0.800,
+double_hit 0.733; no images 0.560/0.307, above the 25% guessing floor,
+but an immediate repeat of the no-image run scored 0.493/0.200, below
+the floor, so the no-image aggregate carries large run-to-run
+variance. The new pair itself double-hit with images and was
+side-biased A without in both no-image runs.

@@ -1756,3 +1756,38 @@ double-hit with images and was side-biased A without.
   double_hit 0.689; no images 0.493/0.243, at the guessing floor.
   This pair double-hit with images and was a consistent double miss
   without.
+
+## e5f068b0-pair (submissions, answer A, beginner, gi)
+
+- Concept: hand gripping behind the trapped partner's head while the
+  legs are raised around his head and arm from underneath, thirteenth
+  submissions pair. Changed feature: red athlete on his back with both
+  legs raised and ankles crossed over the kneeling blue athlete, one
+  red hand gripping in the center just above the blue head, pulling
+  him down into the legs (A), versus the same athlete with that hand
+  released and resting flat and idle on his own belly, with a clear
+  gap between the hand and the blue head (B).
+- Why the wrong side is worse: the grip behind the head keeps the
+  partner's posture broken down inside the legs so he cannot posture
+  up and slip his head out; with the hand idle on the belly nothing
+  stops him posturing up and escaping the trap before the finish.
+- Source: frame e5f068b0 from data/,
+  https://www.youtube.com/watch?v=SzL_uObk8fk&t=166s (source already
+  attributed in data_pairs/sources.json).
+- Audit: pair_diff 2.3%. Blind trace PASS on both sides, overlays
+  viewed; one red hand and two red feet visible per render, two blue
+  hands clasped together and no blue foot fully visible, no extra or
+  impossible part. pose_check persons=3 on both sides, detector
+  splitting the entangled pose, chain audit decides. Both sides
+  re-encoded together, WebP q100, metadata stripped; correct side
+  smaller file (tell now 64/75).
+- Residuals: the far red hand is occluded behind the blue head, and
+  the blue feet and far knee are occluded by the near blue leg and
+  the red legs, named in the traces.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 75 pairs: with images accuracy 0.800,
+  double_hit 0.733; no images 0.560/0.307, above the guessing floor,
+  but an immediate repeat scored 0.493/0.200, below the floor, so
+  the no-image aggregate carries large run-to-run variance. This
+  pair double-hit with images and was side-biased A without in both
+  no-image runs.
