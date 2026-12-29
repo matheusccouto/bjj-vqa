@@ -545,3 +545,10 @@ leg kept lifted high while finishing standing): with images accuracy
 0.780, double_hit 0.683; no images 0.421/0.183, below the 25% guessing
 floor. The new pair itself was side-biased B with images and double-hit
 without, with identical no-image prompts, model noise.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 83 pairs (fourteenth passing pair added, far leg
+extended wide as a base post while passing standing): with images
+accuracy 0.825, double_hit 0.783; no images 0.458/0.169, below the 25%
+guessing floor. The new pair itself double-hit with images and was a
+consistent double miss without.

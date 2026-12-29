@@ -2295,5 +2295,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=131s",
     "timestamp": 131
+  },
+  {
+    "id": "dc8d727a-pair",
+    "image": null,
+    "context": "You are the red athlete standing bent over the blue athlete, who is on his back with his legs raised between you. Your goal is to move past his legs while staying balanced against his attempts to off-balance you.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/dc8d727a-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/dc8d727a-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=88s",
+    "timestamp": 88
   }
 ]

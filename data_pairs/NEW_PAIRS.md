@@ -1983,3 +1983,28 @@ Inference Providers, 82 pairs: with images accuracy 0.780, double_hit
 0.683; no images 0.421/0.183, below the guessing floor. This pair was
 side-biased B with images and double-hit without, on identical no-image
 prompts, model noise.
+
+## dc8d727a-pair (passing, answer A, beginner, gi)
+
+Concept: far leg extended wide as a base post while passing standing,
+fourteenth passing pair. Changed feature: red standing athlete's far leg
+extended long and straight diagonally out to the side with the foot
+planted flat far from his hips (A) vs the same leg gathered in under his
+body, knee bent and foot planted flat directly under his hips beside the
+other foot, no leg posted out (B). With both feet gathered under him
+there is no base on that side, so the blue athlete underneath can
+off-balance him toward it instead of being passed. The frame already sat
+in `data/` as 8275ffce (-oE5O-a6hMI t=88) and its source was already
+attributed; the 8ed909b6 pair from the same frame changes the hand on
+the raised knee, not the base leg. Changed-pixel share between sides
+5.5%. Blind trace PASS on both sides without correction, overlays
+viewed, exactly one red hand visible per render (the other occluded
+behind the blue hand and torso), one red foot visible in the correct
+side and two counting a partial far foot in the wrong side, two blue
+hands and one visible blue foot per render. pose_check persons=2 both
+sides. Both sides re-encoded together, WebP q100, metadata stripped;
+correct side smaller file again (tell now 70/83). Gate 2026-12-29,
+Qwen/Qwen4-35B-A3B:cheapest via Hugging Face Inference Providers, 83
+pairs: with images accuracy 0.825, double_hit 0.783; no images
+0.458/0.169, below the guessing floor. This pair double-hit with images
+and was a consistent double miss without.
