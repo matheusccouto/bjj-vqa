@@ -587,3 +587,10 @@ with-image run hit HTTP 402 at 160 of 174 samples (partial accuracy
 0.813, double_hit 0.779 over 77 complete pairs) before reaching the
 new pair, and a retry hit 402 again, so its with-image gate is
 pending until Hugging Face credit is restored.
+
+Gate check 2026-12-29, 88 pairs (fifteenth takedowns pair added,
+forehead pressed to the partner's forehead holding head position
+standing): both gate runs pending. Hugging Face Inference Providers
+returned HTTP 402 immediately on the no-image run, no samples
+completed, credit still exhausted, so this pair and the 914f0aa3
+with-image gate both wait for credit to be restored.

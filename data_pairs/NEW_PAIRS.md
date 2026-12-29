@@ -2148,3 +2148,35 @@ and was a consistent double miss without.
   double_hit 0.779 over 77 complete pairs) before reaching this
   pair, and a retry hit 402 again, so the with-image gate for this
   pair is pending until Hugging Face credit is restored.
+
+## 5ef41f13-pair (takedowns, answer B, beginner, no_gi)
+
+- Concept: forehead pressed to the partner's forehead holding head
+  position standing, fifteenth takedowns pair. Changed feature: red
+  athlete's forehead pressed firmly against the blue forehead with no
+  gap (B), versus the same head lifted and pulled back with white
+  background between the heads and the chin raised (A); the hand
+  behind the blue head and the low wrist grip are identical.
+- Why the wrong side is worse: forehead contact holds the distance
+  and blocks the partner from dropping under the grips; head pulled
+  back opens the space he needs to shoot or snap the red athlete
+  down.
+- Source: frame c9a180c7 from data/,
+  https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=46s (source already
+  attributed in data_pairs/sources.json; the a462d5f0 pair from the
+  same frame changes the hand behind the head, not the head
+  position).
+- Audit: pair_diff 1.2%. Blind trace PASS on both sides, overlays
+  viewed; exactly two hands and two feet per athlete per render, no
+  extra or impossible part. pose_check persons=2 on both sides.
+  Both sides re-encoded together, WebP q100, metadata stripped;
+  correct side smaller file (tell now 75/88).
+- Residuals: red far elbow occluded by the blue head on both sides,
+  hand re-emerging on the skull; red torso slightly more upright on
+  the wrong side, a consequence of the raised head.
+- Gate 2026-12-29: both runs pending. Hugging Face Inference
+  Providers returned HTTP 402 immediately on the no-image run, no
+  samples completed, credit still exhausted; the 914f0aa3 with-image
+  gate from the previous round is pending for the same reason. Run
+  both gates for both pairs when credit is restored, before
+  treating either as validated.
