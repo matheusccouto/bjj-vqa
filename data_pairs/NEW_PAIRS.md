@@ -1273,3 +1273,37 @@ double-hit with images and was side-biased A without.
   Inference Providers, 60 pairs: with images accuracy 0.800,
   double_hit 0.700; no images 0.542/0.267, at the guessing floor.
   This pair double-hit with images and double-missed without.
+
+## 9c41f2a7-pair (guard, answer A, beginner, gi)
+
+- Concept: knees stacked together as one barrier while lying on the side
+  facing the kneeling passer. Changed feature: red athlete on his side
+  with both knees bent and stacked touching each other, shins parallel
+  and both feet raised toward the blue athlete (A), versus the same
+  athlete with the lower knee dropped away from the upper knee, knees
+  spread apart with a clear gap between the thighs and the lower foot
+  raised off to the side (B).
+- Why the wrong side is worse: with the knees spread there is an open
+  lane between the legs for the passer to come through the middle,
+  instead of one stacked barrier he has to clear.
+- Source: frame 0af166ef from data/,
+  https://www.youtube.com/watch?v=aL8RfesQL5k&t=223s (already
+  attributed in data_pairs/sources.json).
+- Audit: pair_diff 3.4%. The first renders already had the knees spread,
+  so the correct side was edited from the spread render by lifting the
+  lower leg until the knees touched; a first edit grew a third red leg
+  and was rejected, a second naming the exact leg count and the empty
+  space left behind produced the stacked side. Blind trace PASS on both
+  sides, overlays viewed; two red hands and two red feet per render,
+  one blue hand fully visible with the far hand occluded behind the red
+  feet, one blue foot tip visible behind the kneeling leg, no extra or
+  impossible part. pose_check persons=2 on both sides. Both sides
+  re-encoded together, WebP q100, metadata stripped; correct side
+  larger file this time (tell now 51/61).
+- Residuals: the red head and neck render elongated in both sides, and
+  the blue athlete kneels without touching the red athlete, as in the
+  source frame.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 61 pairs: with images accuracy 0.803,
+  double_hit 0.721; no images 0.533/0.230, at the guessing floor.
+  This pair double-hit with images and was side-biased A without.

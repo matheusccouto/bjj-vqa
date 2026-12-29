@@ -378,3 +378,10 @@ close to the hips with knees bent while pinned underneath, completing
 ten pairs in every subject): with images accuracy 0.800, double_hit
 0.700; no images 0.542/0.267, at the 25% guessing floor. The new pair
 itself double-hit with images and double-missed without.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 61 pairs (eleventh guard pair added, knees stacked
+together while lying on the side facing the kneeling passer, opening the
+eleventh round): with images accuracy 0.803, double_hit 0.721; no
+images 0.533/0.230, at the 25% guessing floor. The new pair itself
+double-hit with images and was side-biased A without.
