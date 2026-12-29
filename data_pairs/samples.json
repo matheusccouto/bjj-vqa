@@ -1650,5 +1650,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=AybfgO8HO6o&t=60s",
     "timestamp": 60
+  },
+  {
+    "id": "71b46313-pair",
+    "image": null,
+    "context": "You are the red athlete on your back underneath the blue athlete, whose chest is pressed across your torso and whose arm is across your neck. Your goal is to create the movement you need to escape from underneath his weight.",
+    "question": "Which visible configuration better lets you move your hips to escape?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/71b46313-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/71b46313-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=115s",
+    "timestamp": 115
   }
 ]

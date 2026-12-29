@@ -371,3 +371,10 @@ wedged tight against the partner's near hip while passing, completing
 ten pairs in every subject except escapes): with images accuracy
 0.814, double_hit 0.729; no images 0.449/0.153, below the 25% guessing
 floor. The new pair itself was side-biased B with images and without.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 60 pairs (tenth escapes pair added, feet planted
+close to the hips with knees bent while pinned underneath, completing
+ten pairs in every subject): with images accuracy 0.800, double_hit
+0.700; no images 0.542/0.267, at the 25% guessing floor. The new pair
+itself double-hit with images and double-missed without.

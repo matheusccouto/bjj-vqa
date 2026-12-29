@@ -1244,3 +1244,32 @@ double-hit with images and was side-biased A without.
   Inference Providers, 59 pairs: with images accuracy 0.814,
   double_hit 0.729; no images 0.449/0.153, below the guessing floor.
   This pair was side-biased B with images and without.
+
+## 71b46313-pair (escapes, answer B, beginner, gi)
+
+- Concept: feet planted close to the hips with knees bent while pinned
+  underneath. Changed feature: red athlete on his back with both knees
+  bent and raised and both feet planted flat on the ground close to his
+  hips (B) versus the same athlete with both legs extended straight and
+  flat along the ground, feet relaxed at the far end (A).
+- Why the wrong side is worse: with the legs extended flat there is
+  nothing loaded to bridge or hip-escape with, so the top athlete's
+  weight pins the hips in place instead of being moved by a bridge and
+  a shrimp.
+- Source: frame 41355e13 from data/ (labeled controls; the defender's
+  leg configuration is the escapes concept),
+  https://www.youtube.com/watch?v=66avj78ctR8&t=115s (already
+  attributed in data_pairs/sources.json).
+- Audit: pair_diff 8.2% (the detail moves both legs). Blind trace PASS
+  on both sides without correction, overlays viewed; one red hand and
+  two red feet visible per render, one blue hand and no blue foot
+  visible, no extra or impossible part. pose_check persons=1 on both
+  sides. Both sides re-encoded together, WebP q100, metadata stripped;
+  correct side smaller file again (tell now 51/60).
+- Residuals: the blue athlete's legs stay hidden behind the red
+  athlete, as in the source frame, so no blue foot is visible; the red
+  near hand and the blue choking hand are occluded in the neck cluster.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 60 pairs: with images accuracy 0.800,
+  double_hit 0.700; no images 0.542/0.267, at the guessing floor.
+  This pair double-hit with images and double-missed without.
