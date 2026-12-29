@@ -802,3 +802,30 @@ pairs: with images accuracy 0.826 double_hit 0.744; no images
 0.512/0.256, at the 25% guessing floor. This pair double-hit with
 images and also without, where the two prompts are identical text, so
 the flip is model noise, not a text leak.
+
+## c7774475-pair (gi, NZInR7zw9A4 t=169, correct B, added 2026-12-28)
+
+Concept: near knee raised tight beside the partner's hip while holding
+from behind, eighth controls pair, intermediate. Changed feature: red
+rear athlete's near knee raised up tight against the blue hip with the
+foot planted in the foreground (B) vs the same leg withdrawn and
+lowered, knee low near the ground well away from the blue hip, shin
+along the ground and foot flat in the foreground, empty ground between
+knee and hip (A). Without the knee wedged beside the hip nothing
+stabilizes it, so the blue athlete can bridge and turn his hips out of
+the control. An earlier candidate this round (2b0d0fa7, cheek-to-cheek
+head position, L9Pl-4-fhvw t=294) was rejected: every render grew a
+third blue hand in the hand cluster at the neck, and recolor/removal
+edits did not fix it. Changed-pixel share between sides 6.6%. Audit:
+blind trace PASS on both sides with no correction, overlays viewed,
+two red hands clasped and one visible blue hand, two feet per athlete
+in each render. Residuals: red far arm and blue far arm occluded by
+the torsos, red far leg occluded with only its foot peeking behind the
+blue leg, a small blue belt tab under the blue hip, all named in the
+traces. pose_check persons=1 both sides (merged entangled pose). Both
+sides re-encoded together, WebP q100, metadata stripped; correct side
+smaller file again (tell now 37/44). Gate 2026-12-28,
+Qwen/Qwen4-35B-A3B:cheapest via Hugging Face Inference Providers, 44
+pairs: with images accuracy 0.841 double_hit 0.773; no images
+0.455/0.182, below the guessing floor. This pair double-hit with
+images and was side-biased A without.

@@ -250,3 +250,10 @@ the standing passer's hip from seated guard): with images accuracy
 0.826, double_hit 0.744; no images 0.512/0.256, at the 25% guessing
 floor. The new pair itself double-hit with images and without, on
 identical no-image prompts, so the flip is model noise.
+
+Gate check 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 44 pairs (eighth controls pair added, near knee
+raised tight beside the partner's hip while holding from behind):
+with images accuracy 0.841, double_hit 0.773; no images 0.455/0.182,
+below the 25% guessing floor. The new pair itself double-hit with
+images and was side-biased A without.
