@@ -1454,5 +1454,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=575s",
     "timestamp": 575
+  },
+  {
+    "id": "d4b44176-pair",
+    "image": null,
+    "context": "You are the red athlete standing bent over the blue athlete, who lies on his back with his legs raised between you and him while one of his hands grips your collar. Your goal is to get past his legs and settle on top before he can use them to keep you away or off-balance you.",
+    "question": "Which visible configuration better lets you get past his legs and settle on top?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/d4b44176-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/d4b44176-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=130s",
+    "timestamp": 130
   }
 ]

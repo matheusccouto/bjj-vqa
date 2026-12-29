@@ -1045,3 +1045,29 @@ file again (tell now 44/52). Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest
 via Hugging Face Inference Providers, 52 pairs: with images accuracy
 0.788, double_hit 0.673; no images 0.442/0.115, below the guessing floor.
 This pair double-hit with images and was side-biased A without.
+
+## d4b44176-pair (gi, DDtR7gEI3hc t=130, correct A, added 2026-12-29)
+
+Concept: pant-cuff grip holding the raised leg down while passing
+standing, ninth passing pair, beginner. Changed feature: red standing
+athlete's right-side hand gripping the blue pant cuff at the ankle of
+the raised leg, holding it down beside the blue foot sole (A) vs the
+same hand released and resting idle beside his own red thigh, the blue
+pant cuff untouched with clear space between hand and blue leg (B).
+Without the grip nothing pins that leg, so the blue athlete can keep
+the foot in play to frame, hook, and off-balance the passer instead of
+being passed. The frame already sat in `data/` as 957fe3ae labeled
+guard; the passer-side concept is passing, and the source was already
+attributed. A first wrong-side edit rested the hand partly on the blue
+knee, which reads as a knee pin, and was redone with the hand high
+beside the red thigh. Changed-pixel share between sides 7.3%. Audit:
+blind trace PASS on both sides with no correction, overlays viewed,
+exactly two red hands, one visible blue hand gripping the red collar,
+one visible foot per athlete, the small red point under the red head
+identified in both traces as collar fabric, not a fingertip.
+pose_check persons=1 correct, 2 wrong. Both sides re-encoded together,
+WebP q100, metadata stripped; correct side smaller file again (tell
+now 45/53). Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging
+Face Inference Providers, 53 pairs: with images accuracy 0.811,
+double_hit 0.755; no images 0.528/0.283, near the guessing floor. This
+pair: side-biased B with images, side-biased A without.
