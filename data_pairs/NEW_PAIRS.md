@@ -1071,3 +1071,27 @@ now 45/53). Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging
 Face Inference Providers, 53 pairs: with images accuracy 0.811,
 double_hit 0.755; no images 0.528/0.283, near the guessing floor. This
 pair: side-biased B with images, side-biased A without.
+
+## e7b85dba-pair (gi, jH06hsViwI4 t=45, correct B, added 2026-12-29)
+
+Concept: near knee raised and wedged between the bodies while escaping
+underneath a passer settling on top, ninth escapes pair, intermediate.
+Changed feature: red bottom athlete's near knee bent sharply upward in
+the center with the shin wedged against the blue athlete's hip and chest
+(B) vs the same leg straightened flat along the ground toward the left
+with nothing between the two bodies (A). Without the raised knee nothing
+keeps the blue athlete's weight off, so he settles chest to chest and
+the bottom athlete loses the space needed to recover. The frame already
+sat in `data/` labeled passing; the defender-side concept is escapes, and
+the source was already attributed. The first wrong-side edit kept the red
+toes peeking behind the blue back alongside two red feet at the left, a
+third foot, removed by a single-detail edit before publishing.
+Changed-pixel share between sides 6.0%. Audit: blind trace PASS on both
+sides, overlays viewed, exactly two hands per athlete, two red feet and
+one visible blue foot per render, blue far foot occluded behind the red
+legs. pose_check persons=2 both sides. Both sides re-encoded together,
+WebP q100, metadata stripped; correct side smaller file again (tell now
+46/54). Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 54 pairs: with images accuracy 0.778, double_hit
+0.722; no images 0.463/0.185, below the guessing floor. This pair
+double-hit with images and was side-biased A without.

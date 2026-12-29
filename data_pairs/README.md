@@ -329,3 +329,10 @@ holding the raised leg down while passing standing): with images
 accuracy 0.811, double_hit 0.755; no images 0.528/0.283, near the 25%
 guessing floor. The new pair itself was side-biased B with images and
 side-biased A without.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 54 pairs (ninth escapes pair added, near knee
+raised and wedged between the bodies while escaping underneath, every
+subject now at nine pairs): with images accuracy 0.778, double_hit
+0.722; no images 0.463/0.185, below the 25% guessing floor. The new
+pair itself double-hit with images and was side-biased A without.

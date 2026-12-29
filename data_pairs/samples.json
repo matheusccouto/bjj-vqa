@@ -1482,5 +1482,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=130s",
     "timestamp": 130
+  },
+  {
+    "id": "e7b85dba-pair",
+    "image": null,
+    "context": "You are the red athlete on your back underneath the blue athlete, who is leaning over you from above with one leg stepped through toward the camera and a grip on your collar while you grip his collar in return. Your goal is to keep him from settling his weight on top of you so you can recover space and get back to a safer position underneath.",
+    "question": "Which visible configuration better keeps him from settling on top of you?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/e7b85dba-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/e7b85dba-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=jH06hsViwI4&t=45s",
+    "timestamp": 45
   }
 ]
