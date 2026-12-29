@@ -2323,5 +2323,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=88s",
     "timestamp": 88
+  },
+  {
+    "id": "99dec474-pair",
+    "image": null,
+    "context": "You are the red athlete on top, angled across the blue athlete, who is underneath you with an arm wrapped around your neck and his hands clasped together. Your goal is to free your head and neck from the squeeze and settle your weight on top.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/99dec474-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/99dec474-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "advanced",
+    "category": "no_gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=507s",
+    "timestamp": 507
   }
 ]

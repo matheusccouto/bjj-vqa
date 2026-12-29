@@ -2008,3 +2008,35 @@ Qwen/Qwen4-35B-A3B:cheapest via Hugging Face Inference Providers, 83
 pairs: with images accuracy 0.825, double_hit 0.783; no images
 0.458/0.169, below the guessing floor. This pair double-hit with images
 and was a consistent double miss without.
+
+## 99dec474-pair (escapes, answer B, advanced, no_gi)
+
+- Concept: near hand posted flat on the ground while escaping the
+  neck squeeze from on top, fourteenth escapes pair, closing the
+  fourteenth round. Changed feature: red athlete angled across the
+  blue athlete with his head trapped in the clasp, near hand posted
+  flat on the ground beside the blue head with fingers spread (B),
+  versus the same hand lifted off and hovering idle in the air over
+  the blue torso, touching nothing (A).
+- Why the wrong side is worse: the posted hand is the base that lets
+  the top athlete drive his weight cross-side and keep the angle
+  that clears the squeeze; with the hand hovering there is nothing
+  bracing that drive, so the bottom athlete can roll him back
+  toward the choke side and keep the neck trapped.
+- Source: frame 99dec474 from data/,
+  https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=507s (source already
+  attributed in data_pairs/sources.json).
+- Audit: pair_diff 3.6%. Blind trace PASS on both sides, overlays
+  viewed; one red hand and one red foot visible per render, one to
+  two blue hands in the clasp and one blue foot visible, no extra
+  or impossible part. pose_check persons=1 on both sides. Both
+  sides re-encoded together, WebP q100, metadata stripped; correct
+  side smaller file (tell now 71/84).
+- Residuals: the red far arm and far leg and the blue far leg are
+  occluded behind the torsos and raised blue knees, and the red
+  head renders large, all named in the traces.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 84 pairs: with images accuracy 0.744,
+  double_hit 0.643; no images 0.470/0.262, at the guessing floor.
+  This pair double-hit with images and was a consistent double
+  miss without.

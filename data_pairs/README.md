@@ -552,3 +552,11 @@ extended wide as a base post while passing standing): with images
 accuracy 0.825, double_hit 0.783; no images 0.458/0.169, below the 25%
 guessing floor. The new pair itself double-hit with images and was a
 consistent double miss without.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 84 pairs (fourteenth escapes pair added, near
+hand posted flat on the ground while escaping the neck squeeze from
+on top, closing the fourteenth round): with images accuracy 0.744,
+double_hit 0.643; no images 0.470/0.262, at the 25% guessing floor.
+The new pair itself double-hit with images and was a consistent
+double miss without.
