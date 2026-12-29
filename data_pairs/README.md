@@ -300,3 +300,11 @@ and locked behind the standing partner's back while hanging in guard):
 with images accuracy 0.786, double_hit 0.714; no images 0.439/0.204,
 below the 25% guessing floor. The new pair itself double-hit with
 images and was a consistent double miss without.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 50 pairs (ninth controls pair added, outside leg
+extended wide as a base post while holding from behind the kneeling
+partner, fiftieth pair overall): with images accuracy 0.830,
+double_hit 0.740; no images 0.440/0.200, below the 25% guessing floor.
+The new pair itself was a consistent double miss with images and
+side-biased A without.

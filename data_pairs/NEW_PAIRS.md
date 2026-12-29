@@ -964,3 +964,34 @@ Qwen/Qwen4-35B-A3B:cheapest via Hugging Face Inference Providers, 49
 pairs: with images accuracy 0.786 double_hit 0.714; no images
 0.439/0.204, below the 25% guessing floor. This pair double-hit with
 images and was a consistent double miss without.
+
+## 3d54413f-pair (gi, NZInR7zw9A4 t=34, correct B, added 2026-12-29)
+
+Concept: outside leg extended wide as a base post while holding from
+behind the kneeling partner, ninth controls pair, beginner, fiftieth
+pair overall. Changed feature: red rear athlete's outside leg extended
+long and straight diagonally out to the side with the foot planted flat
+far from the bodies (B) vs the same leg withdrawn and folded under him,
+knee down gathered narrowly beside the other knee and foot tucked
+hidden behind it, no leg reaching out (A). Without the wide planted leg
+nothing braces that side, so the blue athlete can roll or turn toward
+it and shake the red athlete off his back instead of being held from
+behind. The frame already sat in `data/` and its source was already
+attributed. Changed-pixel share between sides 3.7%. Audit: first blind
+trace of the wrong side FAILed on an empty red sleeve cuff hanging
+beside the blue torso with the second red fist disconnected under the
+gripping hand; a first fix edit left the cuff, a second removed the
+cuff flap so the second wrist runs behind the blue torso, and the
+wrong side was re-derived from the fixed render. Blind trace PASS on
+both final sides, overlays viewed, exactly two red hands clasped at the
+blue chest and two blue fists on the ground in each render, one visible
+red foot planted in the correct side and none in the wrong side, blue
+feet and red far arm occluded by the torsos and folded legs, all named
+in the traces. pose_check persons=2 both sides. Both sides re-encoded
+together, WebP q100, metadata stripped; correct side larger file this
+time (tell now 42/50). Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via
+Hugging Face Inference Providers, 50 pairs: with images accuracy 0.830
+double_hit 0.740; no images 0.440/0.200, below the 25% guessing floor.
+This pair was a consistent double miss with images (the folded-knees
+configuration chosen in both orders) and side-biased A without; a hard
+item for the human ceiling to judge.
