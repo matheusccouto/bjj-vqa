@@ -1622,5 +1622,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=50s",
     "timestamp": 50
+  },
+  {
+    "id": "51fdd767-pair",
+    "image": null,
+    "context": "You are the red athlete on top, kneeling over the blue athlete who is on his back with his legs between you and a clear pass. Your goal is to keep his hips pinned so he cannot turn in or recover his guard while you work past his legs.",
+    "question": "Which visible configuration better keeps his hips pinned while you pass?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/51fdd767-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/51fdd767-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=AybfgO8HO6o&t=60s",
+    "timestamp": 60
   }
 ]

@@ -1211,3 +1211,36 @@ double-hit with images and was side-biased A without.
   Inference Providers, 58 pairs: with images accuracy 0.819,
   double_hit 0.776; no images 0.526/0.172, below the guessing floor.
   This pair double-hit with images and was side-biased A without.
+
+## 51fdd767-pair (passing, answer A, intermediate, gi)
+
+- Concept: near knee wedged tight against the partner's near hip while
+  passing. Changed feature: red near knee down on the ground pressed
+  tight against the blue near hip and thigh (A) versus the same knee
+  pulled back away from the blue body with a visible wedge of
+  background between the red knee and thigh and the blue hip (B).
+- Why the wrong side is worse: with the knee pulled back nothing blocks
+  the near hip, so the blue athlete can hip-escape toward that side,
+  turn in, and recover his guard instead of staying pinned flat while
+  the pass works past his legs.
+- Source: frame 5dc13603 from data/,
+  https://www.youtube.com/watch?v=AybfgO8HO6o&t=60s (already attributed
+  in data_pairs/sources.json).
+- Audit: pair_diff 4.7%. First render rejected before deriving the
+  wrong side: a third blue leg across the red athlete. Blind trace 1
+  failed both sides on a smooth blue belt-knot blob below the red fist
+  reading as a third blue hand; the blob was flattened to belt fabric
+  on both sides and the blue gripping hand the fix dropped on the
+  correct side was restored. Blind trace 2 PASS on both sides,
+  overlays viewed; one red hand and two blue hands per render, two
+  blue feet per render, red feet two visible on the correct side and
+  one on the wrong side with the far foot occluded. pose_check
+  persons=2 on both sides. Both sides re-encoded together, WebP q100,
+  metadata stripped; correct side smaller file again (tell now 50/59).
+- Residuals: red far arm entirely occluded behind the red torso and
+  the raised blue leg; the source frame's shin-across-the-hip contact
+  rendered as a knee wedge instead, and the concept follows the render.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 59 pairs: with images accuracy 0.814,
+  double_hit 0.729; no images 0.449/0.153, below the guessing floor.
+  This pair was side-biased B with images and without.
