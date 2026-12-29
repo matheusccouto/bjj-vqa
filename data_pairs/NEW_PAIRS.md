@@ -1147,3 +1147,37 @@ double-hit with images and was side-biased A without.
   Inference Providers, 56 pairs: with images accuracy 0.804,
   double_hit 0.768; no images 0.491/0.214. This pair side-biased A in
   both orders with images and without.
+
+## 2a6009d6-pair (submissions, answer A, intermediate, gi)
+
+- Concept: opponent's free hand kept off the ground while his arm is
+  trapped by the raised legs. Changed feature: blue free hand hanging
+  in the air beside his stepped leg with empty space under the
+  fingertips (A) versus the same hand planted flat on the ground,
+  palm down, arm straight and bearing weight (B). Correct side has
+  less contact, against the more-contact-wins heuristic.
+- Why the wrong side is worse: a planted hand is a post that steadies
+  him on that side, so he can base out, posture up, and pull the
+  trapped arm free instead of being rolled through the finish.
+- Source: frame c152bcc9 from data/, https://www.youtube.com/watch?v=DDtR7gEI3hc&t=222s
+  (already attributed in data_pairs/sources.json).
+- Audit: pair_diff 3.3%. First render hid the blue free arm behind
+  the red leg; a single-detail edit exposed it hanging beside the
+  stepped leg before deriving the wrong side. Blind trace PASS on
+  both sides, overlays viewed; two red hands (grip on the blue pant
+  cuff plus fingertips at the center) and two red feet at the top,
+  one blue hand visible per render (hanging in A, planted in B) with
+  the trapped blue hand occluded behind the red thigh, one blue foot
+  planted and the far blue foot occluded by the red torso, no extra
+  or impossible part. pose_check persons=2 both sides. Both sides
+  re-encoded together, WebP q100, metadata stripped; correct side
+  smaller file again (tell now 48/57).
+- Residuals: far red pant cuff peeking west of the blue torso with
+  its shin occluded behind the near red leg and the blue torso, far
+  blue ankle descending behind the red torso with toes occluded,
+  single blue fingertip peeking west of the red thigh fold, all
+  named in the traces.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 57 pairs: with images accuracy 0.833,
+  double_hit 0.754; no images 0.491/0.175. This pair double-hit with
+  images and was side-biased A without.

@@ -1566,5 +1566,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=256s",
     "timestamp": 256
+  },
+  {
+    "id": "2a6009d6-pair",
+    "image": null,
+    "context": "You are the red athlete on your back underneath the blue athlete, who stands bent over you with one arm trapped by your raised legs. Your goal is to finish the attack on his trapped arm before he can steady himself and posture back up.",
+    "question": "Which visible configuration better lets you finish before he can steady himself and posture up?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/2a6009d6-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/2a6009d6-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=222s",
+    "timestamp": 222
   }
 ]

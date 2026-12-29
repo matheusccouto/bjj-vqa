@@ -350,3 +350,10 @@ against the curled partner's shin stretching him out from behind):
 with images accuracy 0.804, double_hit 0.768; no images 0.491/0.214,
 below the 25% guessing floor. The new pair itself was side-biased A
 with images and without.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 57 pairs (tenth submissions pair added, opponent's
+free hand kept off the ground while his arm is trapped by the raised
+legs): with images accuracy 0.833, double_hit 0.754; no images
+0.491/0.175, below the 25% guessing floor. The new pair itself
+double-hit with images and was side-biased A without.
