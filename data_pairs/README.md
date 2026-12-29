@@ -502,3 +502,10 @@ forehead-to-forehead head position in the standing tie-up): with
 images accuracy 0.783, double_hit 0.711; no images 0.493/0.224,
 below the 25% guessing floor. The new pair itself was side-biased B
 in both runs.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 77 pairs (thirteenth passing pair added, hips
+settled back with chest upright and clear of the raised shin while
+kneeling to pass): with images accuracy 0.825, double_hit 0.740; no
+images 0.526/0.234, below the 25% guessing floor. The new pair itself
+was side-biased B with images and A without.

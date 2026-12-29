@@ -1818,3 +1818,34 @@ double-hit with images and was side-biased A without.
   Inference Providers, 76 pairs: with images accuracy 0.783,
   double_hit 0.711; no images 0.493/0.224, below the guessing floor.
   This pair was side-biased B in both runs.
+
+## f1a1a126-pair (passing, answer A, intermediate, no_gi)
+
+- Concept: hips settled back with chest upright and clear of the
+  raised shin while kneeling to pass, thirteenth passing pair.
+  Changed feature: red kneeling athlete with hips settled back
+  toward his heels, chest upright and head high, clear space
+  between his chest and the blue shin wedged across his midsection
+  (A), versus the same athlete with hips driven forward, chest
+  dropped down resting directly on that blue shin and head lowered
+  beside the blue chest, back rounded over (B).
+- Why the wrong side is worse: loading his weight onto the raised
+  shin hands the bottom athlete a lever to elevate and sweep him
+  and breaks his posture; settled back and upright he keeps his
+  base and his hands free to clear the legs.
+- Source: frame f1a1a126 from data/,
+  https://www.youtube.com/watch?v=cYXPvpmAmdk&t=55s (source already
+  attributed in data_pairs/sources.json).
+- Audit: pair_diff 6.3%. Blind trace PASS on both sides, overlays
+  viewed; two blue hands and two blue feet, one full red hand plus
+  the far red hand tip behind the blue torso, and one red foot
+  visible per render, far red shin and foot occluded by the blue
+  body, no extra or impossible part. pose_check persons=2 on the
+  correct side, 3 on the wrong side (detector splits the entangled
+  pose, chain audit decides). Both sides re-encoded together, WebP
+  q100, metadata stripped; correct side larger file (tell now
+  65/77).
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 77 pairs: with images accuracy 0.825,
+  double_hit 0.740; no images 0.526/0.234, below the guessing
+  floor. This pair was side-biased B with images and A without.

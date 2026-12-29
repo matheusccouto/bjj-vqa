@@ -2127,5 +2127,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=46s",
     "timestamp": 46
+    },
+  {
+    "id": "f1a1a126-pair",
+    "image": null,
+    "context": "You are the red athlete kneeling in front of the blue athlete, who is on his back with his legs raised between you. Your goal is to get past his legs without giving him the leverage to sweep you or recover his guard.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/f1a1a126-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/f1a1a126-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "no_gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=55s",
+    "timestamp": 55
   }
 ]
