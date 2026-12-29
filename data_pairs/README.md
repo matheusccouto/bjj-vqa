@@ -293,3 +293,10 @@ with images accuracy 0.812, double_hit 0.771; no images 0.469/0.167,
 below the 25% guessing floor. The new pair itself was a consistent
 double miss with images and double-hit without on identical no-image
 prompts, so the no-image result is model noise.
+
+Gate check 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 49 pairs (ninth guard pair added, ankles crossed
+and locked behind the standing partner's back while hanging in guard):
+with images accuracy 0.786, double_hit 0.714; no images 0.439/0.204,
+below the 25% guessing floor. The new pair itself double-hit with
+images and was a consistent double miss without.

@@ -938,3 +938,29 @@ This pair was a consistent double miss with images, the wrong
 configuration chosen in both orders, and double-hit without on identical
 no-image prompts, so the no-image result is model noise; the with-image
 miss is a hard-item finding for the human ceiling to judge.
+
+## 0528857d-pair (gi, DDtR7gEI3hc t=84, correct A, added 2026-12-28)
+
+Concept: ankles crossed and locked behind the standing partner's back
+while hanging in guard, ninth guard pair and first subject past eight,
+beginner. Changed feature: red bottom athlete's feet pressed together
+with ankles crossed and locked behind the blue back (A) vs the same two
+feet uncrossed and hanging apart above the blue back with empty
+background between them (B). Locked, the legs form a closed loop around
+the waist that ties the blue athlete in; uncrossed and apart, nothing
+closes the loop, so he can step back, posture up, and free himself from
+the legs. The frame already sat in `data/` and its source was already
+attributed. Changed-pixel share between sides 1.2%. Audit: first
+wrong-side edit grew a third red foot and pant leg at the mid-left and
+was rejected; re-edit naming exactly two red feet total, both staying
+above the blue back, separated them cleanly. Blind trace PASS on both
+sides with no correction, overlays viewed, exactly two red hands and
+two red feet, one visible blue hand gripping the red wrist and one
+visible blue foot planted, blue far hand and far foot occluded, all
+named in the traces. pose_check persons=1 both sides (merged entangled
+pose). Both sides re-encoded together, WebP q100, metadata stripped;
+correct side smaller file again (tell now 42/49). Gate 2026-12-28,
+Qwen/Qwen4-35B-A3B:cheapest via Hugging Face Inference Providers, 49
+pairs: with images accuracy 0.786 double_hit 0.714; no images
+0.439/0.204, below the 25% guessing floor. This pair double-hit with
+images and was a consistent double miss without.
