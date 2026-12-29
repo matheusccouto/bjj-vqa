@@ -424,3 +424,10 @@ leg planted far out to the side while standing bent over defending):
 with images accuracy 0.841, double_hit 0.773; no images 0.508/0.197,
 below the 25% guessing floor. The new pair itself was side-biased B
 with images and a consistent double miss without.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 67 pairs (twelfth guard pair added, foot hooked
+behind the standing passer's thigh from underneath): with images
+accuracy 0.813, double_hit 0.761; no images 0.530/0.254, at the 25%
+guessing floor. The new pair itself double-hit with images and was
+side-biased B without.

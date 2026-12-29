@@ -1846,5 +1846,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=214s",
     "timestamp": 214
+  },
+  {
+    "id": "8634adeb-pair",
+    "image": null,
+    "context": "You are the red athlete on the ground underneath the blue athlete, who is standing bent over you in a wide stance trying to free himself and move past your legs. Your goal is to stay connected to him so he cannot simply step away, reset, and come around your guard.",
+    "question": "Which visible configuration better keeps you connected to him?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/8634adeb-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/8634adeb-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=b4Khpj4Hxg0&t=75s",
+    "timestamp": 75
   }
 ]

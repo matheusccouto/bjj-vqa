@@ -1483,3 +1483,35 @@ double-hit with images and was side-biased A without.
   double_hit 0.773; no images 0.508/0.197, below the guessing floor.
   This pair was side-biased B with images and a consistent double
   miss without.
+
+## 8634adeb-pair (guard, answer A, intermediate, gi)
+
+- Concept: foot hooked behind the standing passer's thigh from
+  underneath, twelfth guard pair, opening the twelfth round. Changed
+  feature: red athlete on the ground with one foot hooked firmly
+  behind the blue standing athlete's right thigh just above the back
+  of the knee, sole facing the camera (A), versus the same leg
+  unhooked and lowered with the foot planted flat on the ground just
+  beside the blue athlete's right foot and a clear gap behind the
+  blue thigh (B).
+- Why the wrong side is worse: with the foot on the ground there is
+  no connection to that leg, so the standing athlete steps that foot
+  free, resets his stance, and comes around the guard instead of
+  being held in place by the hook.
+- Source: frame 93536fe1 from data/,
+  https://www.youtube.com/watch?v=b4Khpj4Hxg0&t=75s (source already
+  attributed in data_pairs/sources.json).
+- Audit: pair_diff 2.5%. Blind trace PASS on both sides without
+  correction, overlays viewed; no red hand visible and one blue hand
+  visible between the legs per render, two pant legs and two feet
+  per athlete per render, no extra or impossible part. pose_check
+  persons=3/1. Both sides re-encoded together, WebP q100, metadata
+  stripped; correct side smaller file (tell now 56/67).
+- Residuals: the red athlete's head and arms are mostly occluded
+  behind the blue athlete's torso and legs in both sides, as in the
+  source frame, and the red pant cuff hangs loose below the hooked
+  ankle in A.
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 67 pairs: with images accuracy 0.813,
+  double_hit 0.761; no images 0.530/0.254, at the guessing floor.
+  This pair double-hit with images and was side-biased B without.
