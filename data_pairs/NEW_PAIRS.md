@@ -1849,3 +1849,38 @@ double-hit with images and was side-biased A without.
   Inference Providers, 77 pairs: with images accuracy 0.825,
   double_hit 0.740; no images 0.526/0.234, below the guessing
   floor. This pair was side-biased B with images and A without.
+
+## 49cb0561-pair (escapes, answer B, intermediate, gi)
+
+- Concept: chin tucked tight down toward the chest while held from
+  behind on the side, thirteenth escapes pair, closing the
+  thirteenth round. Changed feature: red athlete lying on his side
+  in front of the blue athlete with his head lifted and tilted back,
+  a long exposed red neck and a visible gap between his chin and
+  the blue arm wrapping his neck (A), versus the same athlete with
+  his chin tucked down tight toward his chest and the blue arm,
+  almost no neck exposed (B).
+- Why the wrong side is worse: a lifted head opens the front of the
+  neck to the arm already wrapped around it; chin down, the jaw
+  blocks that arm from sliding under the chin.
+- Source: frame 49cb0561 from data/,
+  https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=272s (source already
+  attributed in data_pairs/sources.json).
+- Audit: pair_diff 2.2%. First render had one clear red hand in the
+  grip cluster; one edit adding a second hand beside it created a
+  third red hand and was discarded, a second edit ended the upper
+  red sleeve in a hand gripping the blue leg at the waist, and a
+  third removed the empty center sleeve tube the earlier edits had
+  left. Blind trace PASS on both sides, overlays viewed; two red
+  hands, two blue hands, two red feet and one blue foot visible per
+  render, far blue leg occluded under the red pelvis, no extra or
+  impossible part. pose_check persons=1 on both sides (detector
+  merges the entangled pose, chain audit decides). Both sides
+  re-encoded together, WebP q100, metadata stripped; correct side
+  smaller file (tell now 66/78).
+- Gate 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+  Inference Providers, 78 pairs: with images accuracy 0.801,
+  double_hit 0.718; no images 0.436/0.167, below the guessing
+  floor. This pair was a consistent double miss in both runs, the
+  raised-head configuration chosen in both orders; hard item for
+  the human ceiling to judge.

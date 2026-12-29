@@ -509,3 +509,10 @@ settled back with chest upright and clear of the raised shin while
 kneeling to pass): with images accuracy 0.825, double_hit 0.740; no
 images 0.526/0.234, below the 25% guessing floor. The new pair itself
 was side-biased B with images and A without.
+
+Gate check 2026-12-29, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 78 pairs (thirteenth escapes pair added, chin
+tucked tight toward the chest while held from behind on the side):
+with images accuracy 0.801, double_hit 0.718; no images 0.436/0.167,
+below the 25% guessing floor. The new pair itself was a consistent
+double miss in both runs.

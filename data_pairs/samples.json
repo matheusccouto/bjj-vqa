@@ -2155,5 +2155,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=55s",
     "timestamp": 55
+  },
+  {
+    "id": "49cb0561-pair",
+    "image": null,
+    "context": "You are the red athlete lying on your side with the blue athlete behind you, holding you around the upper body with his legs hooked around yours. Your goal is to keep him from finishing around your neck while you work to escape his control.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/49cb0561-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/49cb0561-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=272s",
+    "timestamp": 272
   }
 ]
