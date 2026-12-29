@@ -858,3 +858,27 @@ Qwen/Qwen4-35B-A3B:cheapest via Hugging Face Inference Providers, 45
 pairs: with images accuracy 0.811 double_hit 0.756; no images
 0.556/0.289, near the 25% guessing floor. This pair double-hit with
 images and was a consistent double miss without.
+
+## 2e043449-pair (no_gi, fwDHb2y6Xqw t=131, correct B, added 2026-12-28)
+
+Concept: head held high and clear while holding the captured leg, eighth
+takedowns pair. Changed feature: red standing athlete's head held high on
+an extended neck, clearly separated from the blue chest (B) vs the same
+head lowered and tilted forward with the forehead pressed flat against
+the blue chest and the neck bent and exposed (A). With the head buried
+down the posture breaks, the blue athlete can wrap the exposed neck and
+drive his weight down on it instead of being finished; held high and
+clear, there is nothing to wrap. This is a correct-side-less-contact
+concept, against the more-contact-wins heuristic. Changed-pixel share
+between sides 1.3%. Audit: blind trace PASS on both sides with no
+correction, overlays viewed, exactly two hands and two feet per athlete
+in each render, the red far elbow occluded by the blue raised thigh in
+both. pose_check persons=2 both sides. Both sides re-encoded together,
+WebP q100, metadata stripped; correct side smaller file again (tell now
+39/46). Gate 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 46 pairs: with images accuracy 0.826 double_hit
+0.739; no images 0.609/0.348, above the guessing floor, but an immediate
+repeat of the no-image run scored 0.478/0.196, so the aggregate carries
+large run-to-run variance. This pair double-hit with images and also
+without, where the two prompts are identical text, so the flip is model
+noise, not a text leak.

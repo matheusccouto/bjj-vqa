@@ -264,3 +264,13 @@ stepped over the head pinning it while finishing from on top): with
 images accuracy 0.811, double_hit 0.756; no images 0.556/0.289, near
 the 25% guessing floor. The new pair itself double-hit with images and
 was a consistent double miss without.
+
+Gate check 2026-12-28, Qwen/Qwen4-35B-A3B:cheapest via Hugging Face
+Inference Providers, 46 pairs (eighth takedowns pair added, head held
+high and clear while holding the captured leg, a less-contact correct
+side): with images accuracy 0.826, double_hit 0.739; no images
+0.609/0.348, above the 25% guessing floor, but an immediate repeat of
+the no-image run scored 0.478/0.196, so the no-image aggregate carries
+large run-to-run variance. The new pair itself double-hit with images
+and also without, on identical no-image prompts, so the flip is model
+noise.
