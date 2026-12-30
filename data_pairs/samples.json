@@ -2546,6 +2546,33 @@
             "minimal_pair"
         ],
         "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=114s",
-        "timestamp": 114
+        "timestamp": 114    },
+    {
+        "id": "03d980c1-pair",
+        "image": null,
+        "context": "You are the red athlete lying behind the blue athlete on your sides, chest against his back and arms wrapped around his upper body while he grips your arm at his chin. Your goal is to stop him turning to face you or sliding his hips free while you work toward a finish.",
+        "question": "Which visible configuration better serves that goal?",
+        "choices": [
+            {
+                "id": "a",
+                "correct": false,
+                "image": "images/03d980c1-pair-a.webp"
+            },
+            {
+                "id": "b",
+                "correct": true,
+                "image": "images/03d980c1-pair-b.webp"
+            }
+        ],
+        "answer": "B",
+        "experience_level": "beginner",
+        "category": "gi",
+        "subject": "controls",
+        "types": [
+            "image_choice",
+            "minimal_pair"
+        ],
+        "source": "https://www.youtube.com/watch?v=NZInR7zw9A4&t=311s",
+        "timestamp": 311
     }
 ]

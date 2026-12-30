@@ -2299,3 +2299,47 @@ and was a consistent double miss without.
   with-image gate and both 5ef41f13, 4327ee69, and 4c332d26 gates
   are pending for the same reason. Run all pending gates when credit
   is restored, before treating any of these pairs as validated.
+
+## 03d980c1-pair (controls, answer B, beginner, gi)
+
+- Concept: top hook inside the partner's thigh holding back control,
+  sixteenth controls pair. Changed feature: red athlete behind the
+  blue athlete with the top red leg bent over the blue hip and the
+  red foot hooked inside the blue far thigh (B), versus the same top
+  red leg extended diagonally past the blue knees with the red foot
+  planted flat on the ground beyond the blue feet and a visible gap
+  where the hook was (A); the lower red leg, both arm wraps, and the
+  blue grip at the chin are identical. An earlier candidate this
+  round, the partner's head turned away by a crossface in a pin
+  (41355e13), was rejected before deriving a wrong side: the render
+  lost the top athlete's legs and a featureless head does not read
+  its turning direction.
+- Why the wrong side is worse: the hook inside the thigh ties the
+  attacker's hips to the defender's hips, so turning or sliding the
+  hips free has to drag the attacker's whole body; with that leg
+  extended to the ground past the knees nothing ties the hips on
+  that side, and the defender can turn toward the open side and
+  clear the remaining hook.
+- Source: frame 75896196 from data/,
+  https://www.youtube.com/watch?v=NZInR7zw9A4&t=311s (source already
+  attributed in data_pairs/sources.json; the earlier pair from the
+  same frame changes hook crossing, not hook presence).
+- Audit: pair_diff 5.0%. Blind trace PASS on both sides, overlays
+  viewed; one clear red fist plus a fingertip in the clasp and one
+  blue gripping hand per render, two feet per athlete per render,
+  two red sleeves and two red pant legs, one blue cuff visible with
+  the far blue arm occluded by the torsos, no extra or impossible
+  part. pose_check persons=1 on both sides, the detector merging
+  the entangled bodies; the chain audit decides. Both sides
+  re-encoded together, WebP q100, metadata stripped; correct side
+  smaller file (tell now 79/92).
+- Residuals: red torso and hips occluded behind the blue athlete on
+  both sides; blue far arm and near ankle occluded, named in the
+  traces.
+- Gate 2026-12-29: both runs pending. Hugging Face Inference
+  Providers returned HTTP 402 immediately on a limited no-image run,
+  no samples completed, credit still exhausted; the 914f0aa3
+  with-image gate and both 5ef41f13, 4327ee69, 4c332d26, and
+  928a290a gates are pending for the same reason. Run all pending
+  gates when credit is restored, before treating any of these pairs
+  as validated.
