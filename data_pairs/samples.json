@@ -2658,5 +2658,33 @@
         ],
         "source": "https://www.youtube.com/watch?v=jH06hsViwI4&t=45s",
         "timestamp": 45
+    },
+    {
+        "id": "37078772-pair",
+        "image": null,
+        "context": "You are the red athlete on your back underneath the blue athlete, whose chest is pressed across your torso and whose head is pressed low against your chest. Your goal is to protect yourself and create the space you need to escape from underneath his weight.",
+        "question": "Which visible configuration better serves that goal?",
+        "choices": [
+            {
+                "id": "a",
+                "correct": false,
+                "image": "images/37078772-pair-a.webp"
+            },
+            {
+                "id": "b",
+                "correct": true,
+                "image": "images/37078772-pair-b.webp"
+            }
+        ],
+        "answer": "B",
+        "experience_level": "intermediate",
+        "category": "gi",
+        "subject": "escapes",
+        "types": [
+            "image_choice",
+            "minimal_pair"
+        ],
+        "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=378s",
+        "timestamp": 378
     }
 ]

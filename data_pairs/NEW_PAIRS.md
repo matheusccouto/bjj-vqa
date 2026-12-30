@@ -2459,3 +2459,46 @@ and was a consistent double miss without.
   03d980c1, 6880a45e, and 391b7dc9 gates are pending for the same
   reason. Run all pending gates when credit is restored, before
   treating any of these pairs as validated.
+
+## 37078772-pair (escapes, answer B, intermediate, gi)
+
+- Concept: near arm kept bent in front of the chest while pinned
+  underneath, sixteenth escapes pair, closing the sixteenth round.
+  Changed feature: red athlete on his back under the blue athlete
+  sprawled across his torso, near elbow bent on the ground beside his
+  ribs with the forearm raised and the hand gripping under the blue
+  head (B), versus the same arm straightened out away from the body,
+  elbow locked, hand open and flat on the ground far from the torso
+  with empty ground between arm and ribs (A). The far hand gripping
+  the collar beside the blue head is identical.
+- Why the wrong side is worse: an arm extended straight away from the
+  body under side control frames nothing and can be isolated and
+  pinned to the ground; kept bent in front of the chest, the forearm
+  stays connected to the torso and protects the neck and ribs while
+  the hips work.
+- Source: frame 8f1c7fb5 from data/ (labelled passing there, the
+  defender's concept is escapes),
+  https://www.youtube.com/watch?v=-oE5O-a6hMI&t=378s (source already
+  attributed in data_pairs/sources.json; the seed pair from the same
+  frame changes the top athlete's head height, not the defender's
+  arm). The render also tucks the defender's far arm in front of his
+  chest where the source reaches it over the back, identical on both
+  sides.
+- Audit: pair_diff 2.6%. Blind trace PASS on both sides, overlays
+  viewed; two red hands and two red feet (one partial) per render,
+  two blue hands and one blue foot visible with the far blue leg
+  occluded behind the red torso and legs, no extra or impossible
+  part. pose_check persons=1 on both sides, the detector merging the
+  entangled bodies; the chain audit decides. Both sides re-encoded
+  together, WebP q100, metadata stripped; correct side smaller file
+  (tell now 83/96).
+- Residuals: flat pointed red gi-skirt tail visible under the blue
+  arm on both sides, no toes or ankle, named in the traces; far blue
+  leg occluded.
+- Gate 2026-12-30: both runs pending. Hugging Face Inference
+  Providers returned HTTP 402 immediately on a limited no-image run,
+  no samples completed, credit still exhausted; the 914f0aa3
+  with-image gate and both 5ef41f13, 4327ee69, 4c332d26, 928a290a,
+  03d980c1, 6880a45e, 391b7dc9, and 16ba0d52 gates are pending for
+  the same reason. Run all pending gates when credit is restored,
+  before treating any of these pairs as validated.
