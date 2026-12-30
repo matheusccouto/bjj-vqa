@@ -2491,5 +2491,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=b4Khpj4Hxg0&t=64s",
     "timestamp": 64
-  }
+  },
+    {
+        "id": "4c332d26-pair",
+        "image": null,
+        "context": "You are the red athlete bent over at the waist with your head lowered, the blue athlete kneeling beside you with his chest over your back and a hand gripping your arm, and your near hand posted on the ground. Your goal is to keep your base under his weight so he cannot flatten you or drive you over, and work your way out from underneath.",
+        "question": "Which visible configuration better serves that goal?",
+        "choices": [
+            {
+                "id": "a",
+                "correct": false,
+                "image": "images/4c332d26-pair-a.webp"
+            },
+            {
+                "id": "b",
+                "correct": true,
+                "image": "images/4c332d26-pair-b.webp"
+            }
+        ],
+        "answer": "B",
+        "experience_level": "intermediate",
+        "category": "gi",
+        "subject": "escapes",
+        "types": [
+            "image_choice",
+            "minimal_pair"
+        ],
+        "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=575s",
+        "timestamp": 575
+    }
 ]

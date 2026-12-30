@@ -2224,3 +2224,39 @@ and was a consistent double miss without.
   gate and both 5ef41f13 gates are pending for the same reason. Run
   all pending gates when credit is restored, before treating any of
   these pairs as validated.
+
+## 4c332d26-pair (escapes, answer B, intermediate, gi)
+
+- Concept: wide staggered base while bent over underneath a sprawl,
+  fifteenth escapes pair, closing the fifteenth round. Changed
+  feature: red athlete's far leg extended far out to the side with
+  the foot planted flat wide, the other foot under his hips (B),
+  versus the same leg brought inward bent with both red feet close
+  together under his hips in a narrow base (A); the posted near hand
+  and the blue grip on his arm are identical.
+- Why the wrong side is worse: the wide staggered foot is the brace
+  that stops the sprawling weight driving him sideways and flattening
+  him; feet together narrow the base to a line under the hips, so the
+  chest weight over his back topples him and he cannot circle out.
+- Source: frame 38f4ea97 from data/,
+  https://www.youtube.com/watch?v=isOH_Dipwnk&t=575s (source already
+  attributed in data_pairs/sources.json; the takedowns pair from the
+  same frame changes the sprawler's sleeve grip, not the base). An
+  earlier candidate this round, hands clasped defending from on top
+  (a3148b9e, SzL_uObk8fk t=118), was rejected at render: three red
+  hands visible and no blue hand, nothing published from it.
+- Audit: pair_diff 5.7%. Blind trace PASS on both sides, overlays
+  viewed; one hand and two feet per athlete visible per render, plus
+  red far fingertips peeking under the belt on the correct side, the
+  second red hand occluded by his far thigh, named in the trace; no
+  extra or impossible part. pose_check persons=2 on both sides. Both
+  sides re-encoded together, WebP q100, metadata stripped; correct
+  side smaller file (tell now 77/90).
+- Residuals: blue far arm occluded behind both torsos and red far
+  arm behind his torso on both sides, named in the traces.
+- Gate 2026-12-29: both runs pending. Hugging Face Inference
+  Providers returned HTTP 402 immediately on the no-image run, no
+  samples completed, credit still exhausted; the 914f0aa3 with-image
+  gate and both 5ef41f13 and 4327ee69 gates are pending for the same
+  reason. Run all pending gates when credit is restored, before
+  treating any of these pairs as validated.
