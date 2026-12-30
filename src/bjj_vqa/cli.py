@@ -162,14 +162,33 @@ SIDE_LEAK_RE = re.compile(
     r"(?:first|second|former|latter)\b"
     r"|\b(?-i:[AB])\s+wins\b"
     r"|\b(?:correct|right|better)\s+(?:choice|option|answer|image|"
-    r"configuration)\s+is\s+(?:the\s+)?(?-i:[AB])\b",
+    r"configuration)\s+is\s+(?:the\s+)?(?-i:[AB])\b"
+    r"|\b(?:option|image|choice|photo|picture|configuration|side|panel|"
+    r"version|variant)\s+(?:alpha|beta)\b"
+    r"|\b(?:alpha|beta)\s+(?:configuration|image|option|photo|picture|"
+    r"choice|side|panel|version|variant|one)\b"
+    r"|\b(?:answer|pick|choose|select|prefer|take|go\s+with)"
+    r"(?:\s+is)?\s*[:\-]?\s*(?:the\s+)?(?:alpha|beta)\b"
+    r"|\b(?:penultimate|foremost)\s+(?:image|option|choice|photo|"
+    r"picture|configuration|one|side|panel|version|variant)\b"
+    r"|\bsecond\s+to\s+last\s+(?:image|option|choice|photo|picture|"
+    r"configuration|one|side|panel|version|variant)\b"
+    r"|\b(?:superior|optimal|ideal|champion)\s+(?:configuration|image|"
+    r"option|choice|photo|picture|one|side|panel|version|variant)\b"
+    r"|\b(?:image|option|choice|photo|picture|configuration|one)\s+"
+    r"(?:at|on)\s+(?:the\s+)?(?:top|bottom)\b"
+    r"|\bone\s+(?:above|below)\b"
+    r"|\bshown\s+(?:above|below)\b"
+    r"|\b(?:choose|pick|select)\s+the\s+(?:left|right)\b"
+    r"|\b(?:prefer|take|go\s+with)\s+the\s+(?:top|bottom|upper|lower)"
+    r"\s*(?:[.!?,;:]|$)",
     re.IGNORECASE,
 )
 # A filename naming the verdict leaks wherever the dataset is browsed,
 # even when the prompt itself only embeds pixels.
 FILENAME_TELL_RE = re.compile(
     r"correct|wrong|answer|winning|chosen|preferred|selected"
-    r"|(?<![a-z])(?:good|bad|better|worse|true|false|win|lose|winner|loser|previous|next|"
+    r"|(?<![a-z])(?:good|bad|better|worse|true|false|win|lose|winner|loser|previous|next|superior|optimal|champion|"
     r"best|worst|ideal|proper|right|left|yes|no|pass|fail|valid|invalid|"
     r"keep|drop)(?![a-z])",
     re.IGNORECASE,
@@ -177,7 +196,7 @@ FILENAME_TELL_RE = re.compile(
 # A filename naming an order or position ("first-image") leaks like a
 # verdict word; a bare side letter ("pair-a", "choice-b") is just a label.
 FILENAME_SIDE_RE = re.compile(
-    r"\b(?:first|second|former|latter|one|two|1|2)\b"
+    r"\b(?:first|second|former|latter|one|two|1|2|top|bottom|upper|lower|alpha|beta|penultimate)\b"
     r"|\b(?:first|second|former|latter|upper|lower|top|bottom|leftmost|"
     r"rightmost|uppermost|lowermost|topmost|bottommost|earlier|later|"
     r"initial|final|previous|next|1st|2nd)(?:\s+hand)?\s+"
@@ -190,14 +209,14 @@ FILENAME_SIDE_RE = re.compile(
 # Bare order words in metadata name a side; bare digits stay allowed
 # there, since generator XMP carries version numbers like "1.1".
 ORDER_WORD_RE = re.compile(
-    r"\b(?:first|second|former|latter|one|two)\b",
+    r"\b(?:first|second|former|latter|one|two|top|bottom|alpha|beta)\b",
     re.IGNORECASE,
 )
 # A record id naming the verdict leaks wherever the dataset is browsed,
 # like a filename does. "bad" stays out: a hex id can start with it.
 ID_TELL_RE = re.compile(
     r"correct|wrong|answer|winning|chosen|preferred|selected"
-    r"|(?<![a-z])(?:good|better|worse|true|false|win|lose|winner|loser|first|second|former|latter|one|two|"
+    r"|(?<![a-z])(?:good|better|worse|true|false|win|lose|winner|loser|first|second|former|latter|one|two|top|bottom|upper|lower|alpha|beta|superior|optimal|champion|penultimate|"
     r"best|worst|ideal|proper|right|left|yes|no|pass|fail|valid|invalid|"
     r"keep|drop)(?![a-z])",
     re.IGNORECASE,
@@ -319,6 +338,13 @@ def _pair_leak_errors(record: SampleRecord, choices: list[Choice]) -> list[str]:
         "following",
         "one",
         "two",
+        "alpha",
+        "beta",
+        "superior",
+        "optimal",
+        "champion",
+        "penultimate",
+        "foremost",
     }
     if any(value.strip().casefold() in side_words for value in record.types):
         errors.append(f"  {record.id}: minimal pair type names a side")
@@ -451,9 +477,9 @@ def _pair_decoded_errors(
     # Identical metadata on both sides can still name the verdict.
     metadata_text = _normalize_leak_text(
         " ".join(
-            str(value)
+            f"{key} {value}"
             for part in metadata
-            for value in part.values()
+            for key, value in part.items()
             if isinstance(value, (str, bytes))
         ),
     )

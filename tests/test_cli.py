@@ -606,6 +606,30 @@ def test_validate_accepts_two_image_choices_without_main_image(
         _pair_mutation(id="first-pair"),
         _identical_metadata_pair("first"),
         _verdict_filename_pair("render-a.jpg", "render-b.png"),
+        # Planted 2026-12-30 04:37: top/bottom position, alpha/beta
+        # labels, penultimate and verdict adjectives, bare position
+        # filenames and ids, and a verdict in a metadata key escaped.
+        _pair_mutation(context="You are red. The one at the top keeps base."),
+        _pair_mutation(context="You are red. The image at the bottom is wrong."),
+        _pair_mutation(context="You are red. Choose the left to keep base."),
+        _pair_mutation(context="You are red. Prefer the top."),
+        _pair_mutation(context="You are red. Option alpha keeps the base."),
+        _pair_mutation(context="You are red. The beta configuration is wrong."),
+        _pair_mutation(context="You are red. Answer alpha."),
+        _pair_mutation(context="You are red. The penultimate image keeps base."),
+        _pair_mutation(context="You are red. The second-to-last image is wrong."),
+        _pair_mutation(context="You are red. The superior configuration wins."),
+        _pair_mutation(context="You are red. The optimal image keeps base."),
+        _pair_mutation(context="You are red. The ideal one keeps the base."),
+        _pair_mutation(context="You are red. The one above keeps the base."),
+        _verdict_filename_pair("top.jpg", "bottom.jpg"),
+        _verdict_filename_pair("alpha.jpg", "beta.jpg"),
+        _verdict_filename_pair("superior.jpg", "render-b.jpg"),
+        _pair_mutation(id="alpha-pair"),
+        _pair_mutation(id="top-pair"),
+        _pair_mutation(types=["alpha"]),
+        _pair_mutation(types=["superior"]),
+        _identical_metadata_pair("alpha"),
     ],
 )
 def test_validate_rejects_broken_dataset(
