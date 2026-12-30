@@ -2798,5 +2798,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=575s",
     "timestamp": 575
+  },
+  {
+    "id": "e31943bb-pair",
+    "image": null,
+    "context": "You are the red athlete kneeling upright inside the blue athlete's legs, which are wrapped around your waist while he lies on his back holding your hands. Your goal is to open his legs and pass without giving him an isolated arm to attack.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/e31943bb-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/e31943bb-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "no_gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=80s",
+    "timestamp": 80
   }
 ]

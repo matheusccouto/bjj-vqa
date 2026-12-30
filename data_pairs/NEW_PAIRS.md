@@ -2665,3 +2665,40 @@ and was a consistent double miss without.
   d4542700, and 089899b6 gates are pending for the same reason.
   Run all pending gates when credit is restored, before treating
   any of these pairs as validated.
+
+## e31943bb-pair (passing, answer A, beginner, no_gi)
+
+- Concept: both arms kept inside the partner's legs while kneeling
+  to pass, seventeenth passing pair. Changed feature: red kneeling
+  athlete upright inside the blue legs wrapped around his waist,
+  both red elbows tucked inside the blue thighs and both red hands
+  together in front of his chest (A), versus the same athlete with
+  the near arm taken outside the blue thigh that crosses his waist,
+  elbow below that thigh and hand posted flat on the ground beside
+  the blue hip while the far hand stays in front of the chest (B).
+- Why the wrong side is worse: one arm inside and one arm outside
+  the legs is exactly the configuration that isolates the inside
+  arm for a triangle; both elbows inside keep the arms connected to
+  the torso and wedge the legs open instead of feeding one arm to
+  the guard.
+- Source: frame 858c7bc9 from data/,
+  https://www.youtube.com/watch?v=cYXPvpmAmdk&t=80s (source already
+  attributed in data_pairs/sources.json; the earlier pair from the
+  same frame changes torso posture, not arm placement).
+- Audit: pair_diff 3.3%. First wrong-side edit kept two stacked red
+  fists in the hand cluster beside the posted hand, a third red
+  hand; a single-detail correction removed the upper fist before
+  publishing. Blind trace PASS on both final sides, overlays
+  viewed, two hands and two feet per athlete per render, no extra
+  or impossible part. pose_check persons=2/3, the detector
+  splitting the entangled pose on the wrong side; the chain audit
+  decides. Both sides re-encoded together, WebP q100, metadata
+  stripped; correct side smaller file (tell now 88/101).
+- Gate 2026-12-30: both runs pending. Hugging Face Inference
+  Providers returned HTTP 402 immediately on a limited no-image
+  run, no samples completed, credit still exhausted; the 914f0aa3
+  with-image gate and both 5ef41f13, 4327ee69, 4c332d26, 928a290a,
+  03d980c1, 6880a45e, 391b7dc9, 16ba0d52, 37078772, 7c251861,
+  d4542700, and 089899b6 gates are pending for the same reason.
+  Run all pending gates when credit is restored, before treating
+  any of these pairs as validated.
