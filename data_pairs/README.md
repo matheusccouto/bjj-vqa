@@ -608,3 +608,11 @@ pending. Hugging Face Inference Providers returned HTTP 402
 immediately on the no-image run, no samples completed, credit still
 exhausted, so this pair, both 5ef41f13 and 4327ee69 gates, and the
 914f0aa3 with-image gate all wait for credit to be restored.
+
+Gate check 2026-12-29, 91 pairs (sixteenth guard pair added, hips
+turned on the side facing the kneeling partner from bottom guard,
+opening the sixteenth round): both gate runs pending. Hugging Face
+Inference Providers returned HTTP 402 immediately on a limited
+no-image run, no samples completed, credit still exhausted, so this
+pair, both 5ef41f13, 4327ee69, and 4c332d26 gates, and the 914f0aa3
+with-image gate all wait for credit to be restored.

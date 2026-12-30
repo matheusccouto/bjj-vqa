@@ -2260,3 +2260,42 @@ and was a consistent double miss without.
   gate and both 5ef41f13 and 4327ee69 gates are pending for the same
   reason. Run all pending gates when credit is restored, before
   treating any of these pairs as validated.
+
+## 928a290a-pair (guard, answer A, beginner, gi)
+
+- Concept: hips turned on the side facing the kneeling partner from
+  bottom guard, sixteenth guard pair, opening the sixteenth round.
+  Changed feature: red bottom athlete lying on his side with hips
+  turned sideways toward the blue athlete and head raised facing him
+  (A), versus the same athlete rolled flat onto his back, square to
+  the blue athlete, chest facing up and the back of his head resting
+  on the ground (B); the collar grip, the hand pinning the posted
+  wrist, and the bent knee between the bodies are the same.
+- Why the wrong side is worse: on his side the bottom athlete keeps
+  his knees and frames between the bodies, can move his hips away,
+  and denies the partner a flat surface to settle weight on; flat on
+  his back and square, his hips are pinned under the partner's
+  drive, his legs stop being a barrier, and he cannot shrimp or
+  recover angle before the pass settles chest-to-chest.
+- Source: frame bb6f9f80 from data/,
+  https://www.youtube.com/watch?v=aL8RfesQL5k&t=114s (source already
+  attributed in data_pairs/sources.json; the earlier pair from the
+  same frame changes the wrist pin, not the hip orientation).
+- Audit: pair_diff 10.4%, large because the changed detail rotates
+  the whole torso and head. Blind trace PASS on both sides,
+  overlays viewed; one red hand fully visible plus fingertips at the
+  collar, one blue hand and one blue foot visible per render, one
+  red foot visible on the correct side and none on the wrong side,
+  the far hands and feet occluded by the torsos and named in the
+  traces; no extra or impossible part. pose_check persons=2 on both
+  sides. Both sides re-encoded together, WebP q100, metadata
+  stripped; correct side smaller file (tell now 78/91).
+- Residuals: red far foot visibility differs between sides, a
+  consequence of the torso rotation; blue far arm reads as a sleeve
+  segment behind the red arm on both sides, named in the traces.
+- Gate 2026-12-29: both runs pending. Hugging Face Inference
+  Providers returned HTTP 402 immediately on a limited no-image run,
+  no samples completed, credit still exhausted; the 914f0aa3
+  with-image gate and both 5ef41f13, 4327ee69, and 4c332d26 gates
+  are pending for the same reason. Run all pending gates when credit
+  is restored, before treating any of these pairs as validated.

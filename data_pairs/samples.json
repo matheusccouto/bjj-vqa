@@ -2519,5 +2519,33 @@
         ],
         "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=575s",
         "timestamp": 575
+    },
+    {
+        "id": "928a290a-pair",
+        "image": null,
+        "context": "You are the red athlete on the bottom in guard, holding the blue athlete's collar and posted wrist while he kneels over you trying to drive past your legs. Your goal is to keep your legs between you and him, deny him chest-to-chest weight, and stay mobile enough to recover or attack.",
+        "question": "Which visible configuration better serves that goal?",
+        "choices": [
+            {
+                "id": "a",
+                "correct": true,
+                "image": "images/928a290a-pair-a.webp"
+            },
+            {
+                "id": "b",
+                "correct": false,
+                "image": "images/928a290a-pair-b.webp"
+            }
+        ],
+        "answer": "A",
+        "experience_level": "beginner",
+        "category": "gi",
+        "subject": "guard",
+        "types": [
+            "image_choice",
+            "minimal_pair"
+        ],
+        "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=114s",
+        "timestamp": 114
     }
 ]
