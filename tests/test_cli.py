@@ -351,6 +351,49 @@ def _verdict_filename_pair(first: str, second: str) -> Callable[[Path], None]:
     return corrupt
 
 
+def _transparent_pair(data_dir: Path) -> None:
+    """Hide half of side B behind transparency; RGB pixels stay clean."""
+    names = []
+    for source, stem in (("00001.jpg", "render-a"), ("00002.jpg", "render-b")):
+        name = f"{stem}.png"
+        with Image.open(data_dir / "images" / source) as image:
+            rgba = image.convert("RGBA")
+            if stem == "render-b":
+                alpha = rgba.getchannel("A")
+                alpha.paste(0, (0, 0, rgba.width // 2, rgba.height))
+                rgba.putalpha(alpha)
+            rgba.save(data_dir / "images" / name)
+        names.append(name)
+    _pair_mutation(
+        choices=[
+            {"id": "a", "correct": True, "image": f"images/{names[0]}"},
+            {"id": "b", "correct": False, "image": f"images/{names[1]}"},
+        ],
+    )(data_dir)
+
+
+def _exotic_format_pair(suffix: str) -> Callable[[Path], None]:
+    """Append the verdict past a container validate does not walk."""
+
+    def corrupt(data_dir: Path) -> None:
+        names = []
+        for source, stem in (("00001.jpg", "render-a"), ("00002.jpg", "render-b")):
+            name = f"{stem}.{suffix}"
+            with Image.open(data_dir / "images" / source) as image:
+                image.save(data_dir / "images" / name)
+            names.append(name)
+        _pair_mutation(
+            choices=[
+                {"id": "a", "correct": True, "image": f"images/{names[0]}"},
+                {"id": "b", "correct": False, "image": f"images/{names[1]}"},
+            ],
+        )(data_dir)
+        with (data_dir / "images" / names[0]).open("ab") as image:
+            image.write(b"correct side verdict")
+
+    return corrupt
+
+
 def _blank_source_attribution(data_dir: Path) -> None:
     path = data_dir / "sources.json"
     sources = json.loads(path.read_text(encoding="utf-8"))
@@ -630,6 +673,34 @@ def test_validate_accepts_two_image_choices_without_main_image(
         _pair_mutation(types=["alpha"]),
         _pair_mutation(types=["superior"]),
         _identical_metadata_pair("alpha"),
+        # Planted 2026-12-30 06:07: last/opening/closing and compass
+        # position, mentioned-order, Portuguese side names, a verdict
+        # without a side noun, transparent pixels, and containers the
+        # trailing-byte walk does not cover escaped validate.
+        _pair_mutation(context="You are red. The last image keeps base."),
+        _pair_mutation(context="You are red. The opening configuration is wrong."),
+        _pair_mutation(context="You are red. The closing image keeps base."),
+        _pair_mutation(context="You are red. The image on the west keeps base."),
+        _pair_mutation(context="You are red. The north configuration is wrong."),
+        _pair_mutation(context="You are red. The first-mentioned image keeps base."),
+        _pair_mutation(context="You are red. The image shown last is wrong."),
+        _pair_mutation(context="You are red. The left is correct."),
+        _pair_mutation(context="You are red. The stronger configuration keeps base."),
+        _pair_mutation(context="Voce e o vermelho. A primeira imagem mantem a base."),
+        _pair_mutation(
+            context="Voce e o vermelho. A imagem da esquerda mantem a base."
+        ),
+        _pair_mutation(context="Voce e o vermelho. A opcao A mantem a base."),
+        _verdict_filename_pair("last.jpg", "render-b.jpg"),
+        _verdict_filename_pair("west.jpg", "render-b.jpg"),
+        _verdict_filename_pair("primeira.jpg", "render-b.jpg"),
+        _pair_mutation(id="last-pair"),
+        _pair_mutation(types=["last"]),
+        _pair_mutation(types=["west"]),
+        _identical_metadata_pair("last"),
+        _transparent_pair,
+        _exotic_format_pair("bmp"),
+        _exotic_format_pair("tiff"),
     ],
 )
 def test_validate_rejects_broken_dataset(

@@ -181,7 +181,27 @@ SIDE_LEAK_RE = re.compile(
     r"|\bshown\s+(?:above|below)\b"
     r"|\b(?:choose|pick|select)\s+the\s+(?:left|right)\b"
     r"|\b(?:prefer|take|go\s+with)\s+the\s+(?:top|bottom|upper|lower)"
-    r"\s*(?:[.!?,;:]|$)",
+    r"\s*(?:[.!?,;:]|$)"
+    r"|\b(?:last|opening|closing|antecedent|subsequent|north|south|east|west)\s+"
+    r"(?:image|option|choice|photo|picture|configuration|one|side|panel|"
+    r"version|variant)\b"
+    r"|\b(?:first|last|earlier|later)\s+mentioned\s+"
+    r"(?:image|option|choice|photo|picture|configuration|one|side|panel|"
+    r"version|variant)\b"
+    r"|\b(?:image|option|choice|photo|picture|configuration)\s+"
+    r"(?:on|at|to)\s+(?:(?:the|your)\s+)?(?:north|south|east|west)\b"
+    r"|\bone\s+(?:on|at|to)\s+(?:the\s+)?(?:north|south|east|west)\b"
+    r"|\b(?:shown|presented|displayed|listed)\s+last\b"
+    r"|\blast\s+(?:shown|presented|displayed|listed)\b"
+    r"|\b(?:left|right)(?:\s+one)?\s+is\s+(?:the\s+)?"
+    r"(?:correct|right|better)\b"
+    r"|\b(?:stronger|proper|sound)\s+"
+    r"(?:configuration|image|option|choice|photo|picture|one|side|panel|"
+    r"version|variant)\b"
+    r"|\b(?:primeira|segunda|ultima|última)\s+"
+    r"(?:imagem|configuracao|configuração|opcao|opção|foto)\b"
+    r"|\b(?:imagem|configuracao|configuração|opcao|opção|foto)\s+"
+    r"(?:da\s+(?:esquerda|direita)|de\s+(?:cima|baixo)|[ab12])\b",
     re.IGNORECASE,
 )
 # A filename naming the verdict leaks wherever the dataset is browsed,
@@ -196,7 +216,7 @@ FILENAME_TELL_RE = re.compile(
 # A filename naming an order or position ("first-image") leaks like a
 # verdict word; a bare side letter ("pair-a", "choice-b") is just a label.
 FILENAME_SIDE_RE = re.compile(
-    r"\b(?:first|second|former|latter|one|two|1|2|top|bottom|upper|lower|alpha|beta|penultimate)\b"
+    r"\b(?:first|second|former|latter|one|two|1|2|top|bottom|upper|lower|alpha|beta|penultimate|last|opening|closing|north|south|east|west|antecedent|subsequent|primeira|segunda|ultima|esquerda|direita)\b"
     r"|\b(?:first|second|former|latter|upper|lower|top|bottom|leftmost|"
     r"rightmost|uppermost|lowermost|topmost|bottommost|earlier|later|"
     r"initial|final|previous|next|1st|2nd)(?:\s+hand)?\s+"
@@ -209,14 +229,16 @@ FILENAME_SIDE_RE = re.compile(
 # Bare order words in metadata name a side; bare digits stay allowed
 # there, since generator XMP carries version numbers like "1.1".
 ORDER_WORD_RE = re.compile(
-    r"\b(?:first|second|former|latter|one|two|top|bottom|alpha|beta)\b",
+    r"\b(?:first|second|former|latter|one|two|top|bottom|alpha|beta|last|"
+    r"opening|closing|north|south|east|west|antecedent|subsequent|primeira|"
+    r"segunda|ultima|esquerda|direita)\b",
     re.IGNORECASE,
 )
 # A record id naming the verdict leaks wherever the dataset is browsed,
 # like a filename does. "bad" stays out: a hex id can start with it.
 ID_TELL_RE = re.compile(
     r"correct|wrong|answer|winning|chosen|preferred|selected"
-    r"|(?<![a-z])(?:good|better|worse|true|false|win|lose|winner|loser|first|second|former|latter|one|two|top|bottom|upper|lower|alpha|beta|superior|optimal|champion|penultimate|"
+    r"|(?<![a-z])(?:good|better|worse|true|false|win|lose|winner|loser|first|second|former|latter|one|two|top|bottom|upper|lower|alpha|beta|superior|optimal|champion|penultimate|last|opening|closing|north|south|east|west|antecedent|subsequent|primeira|segunda|ultima|esquerda|direita|"
     r"best|worst|ideal|proper|right|left|yes|no|pass|fail|valid|invalid|"
     r"keep|drop)(?![a-z])",
     re.IGNORECASE,
@@ -345,6 +367,20 @@ def _pair_leak_errors(record: SampleRecord, choices: list[Choice]) -> list[str]:
         "champion",
         "penultimate",
         "foremost",
+        "last",
+        "opening",
+        "closing",
+        "north",
+        "south",
+        "east",
+        "west",
+        "antecedent",
+        "subsequent",
+        "primeira",
+        "segunda",
+        "ultima",
+        "esquerda",
+        "direita",
     }
     if any(value.strip().casefold() in side_words for value in record.types):
         errors.append(f"  {record.id}: minimal pair type names a side")
@@ -469,6 +505,7 @@ def _pair_decoded_errors(
         # A second frame can carry the verdict or the changed detail where
         # the still-image checks never look.
         errors.append(f"  {record_id}: minimal pair image is animated")
+    errors.extend(_pair_encoding_errors(record_id, first, second))
     metadata = (dict(first.info), dict(first.getexif()))
     if metadata != (dict(second.info), dict(second.getexif())):
         errors.append(
@@ -518,6 +555,37 @@ def _pair_decoded_errors(
                 f"  {record_id}: minimal pair images differ in "
                 f"{share:.1%} of pixels, not one detail",
             )
+    return errors
+
+
+def _pair_encoding_errors(
+    record_id: str,
+    first: Image.Image,
+    second: Image.Image,
+) -> list[str]:
+    """Flag containers and transparency the pixel checks cannot see into."""
+    errors: list[str] = []
+    if first.format not in {"WEBP", "JPEG", "PNG"} or second.format not in {
+        "WEBP",
+        "JPEG",
+        "PNG",
+    }:
+        # Only these containers are walked for appended bytes; a BMP or
+        # TIFF side can carry the verdict past its pixel data unchecked.
+        errors.append(
+            f"  {record_id}: minimal pair image format is not WebP, JPEG, or PNG",
+        )
+    for image in (first, second):
+        # Transparent pixels composite invisibly over the page, so a side
+        # can hide part of the scene the RGB checks still measure.
+        alpha = image.getchannel("A") if "A" in image.getbands() else None
+        if image.info.get("transparency") is not None or (
+            alpha is not None and any(alpha.histogram()[:-1])
+        ):
+            errors.append(
+                f"  {record_id}: minimal pair image has transparent pixels",
+            )
+            break
     return errors
 
 
