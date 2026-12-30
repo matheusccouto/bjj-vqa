@@ -2463,5 +2463,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=46s",
     "timestamp": 46
+  },
+  {
+    "id": "4327ee69-pair",
+    "image": null,
+    "context": "You are the red athlete kneeling over the blue athlete, who lies on his back with one leg raised between you and one arm raised toward you, and you hold his raised leg and his raised sleeve. Your goal is to keep your base heavy and stable so you can move past his legs without being pulled or lifted off balance.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/4327ee69-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/4327ee69-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=b4Khpj4Hxg0&t=64s",
+    "timestamp": 64
   }
 ]

@@ -2180,3 +2180,47 @@ and was a consistent double miss without.
   gate from the previous round is pending for the same reason. Run
   both gates for both pairs when credit is restored, before
   treating either as validated.
+
+## 4327ee69-pair (passing, answer A, beginner, gi)
+
+- Concept: hips settled low and heavy while kneeling to pass,
+  fifteenth passing pair. Changed feature: red kneeling athlete's
+  hips dropped low toward his heels with his torso upright over his
+  base (A), versus the same hips lifted high off his heels with his
+  butt up and back, thighs sloping steeply down to his knees, torso
+  pitched forward, and white background visible in the gap under his
+  raised hips (B); both grips, on the raised pant leg and on the
+  raised sleeve cuff, are identical.
+- Why the wrong side is worse: low hips keep the passer's weight
+  through his base so the raised leg and the sleeve grip cannot pull
+  or lift him off balance; hips high off the heels unload the base,
+  pitch his weight onto his grips, and open the space underneath for
+  the bottom athlete to insert a knee and recover guard. A first
+  wrong-side edit stood him up bent over, a taught standing pass, and
+  was rejected; the published wrong side stays kneeling with the
+  butt up.
+- Source: frame 4327ee69 from data/,
+  https://www.youtube.com/watch?v=b4Khpj4Hxg0&t=64s (source already
+  attributed in data_pairs/sources.json).
+- Audit: pair_diff 4.3%. First render cropped the blue raised foot
+  at the top edge, fixed by a camera pull-back edit before deriving
+  the wrong side. Blind trace 1 passed the correct side and failed
+  the wrong side: no blue hand emerged from the gripped sleeve cuff,
+  an apparently empty cuff. A single-detail edit exposing the blue
+  fist above the red grip was applied identically to both sides;
+  blind trace 2 PASS on both final sides, overlays viewed, exactly
+  two hands per athlete and two blue feet per render, no red foot
+  visible (both occluded by the blue athlete), no extra or
+  impossible part. pose_check persons=3 on both sides, the detector
+  splitting the entangled bodies; the chain audit decides. Both
+  sides re-encoded together, WebP q100, metadata stripped; correct
+  side smaller file (tell now 76/89).
+- Residuals: red feet and near knee occluded behind the blue
+  athlete on both sides; red far hand reads as fingers beneath the
+  blue cuff, named in the traces.
+- Gate 2026-12-29: both runs pending. Hugging Face Inference
+  Providers returned HTTP 402 immediately on the no-image run, no
+  samples completed, credit still exhausted; the 914f0aa3 with-image
+  gate and both 5ef41f13 gates are pending for the same reason. Run
+  all pending gates when credit is restored, before treating any of
+  these pairs as validated.

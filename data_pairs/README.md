@@ -594,3 +594,10 @@ standing): both gate runs pending. Hugging Face Inference Providers
 returned HTTP 402 immediately on the no-image run, no samples
 completed, credit still exhausted, so this pair and the 914f0aa3
 with-image gate both wait for credit to be restored.
+
+Gate check 2026-12-29, 89 pairs (fifteenth passing pair added, hips
+settled low and heavy while kneeling to pass): both gate runs
+pending. Hugging Face Inference Providers returned HTTP 402
+immediately on the no-image run, no samples completed, credit still
+exhausted, so this pair, both 5ef41f13 gates, and the 914f0aa3
+with-image gate all wait for credit to be restored.
