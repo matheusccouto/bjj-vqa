@@ -2343,3 +2343,38 @@ and was a consistent double miss without.
   928a290a gates are pending for the same reason. Run all pending
   gates when credit is restored, before treating any of these pairs
   as validated.
+
+## 6880a45e-pair (submissions, answer A, intermediate, gi)
+
+- Concept: feet apart and uncrossed while sprawled on top finishing,
+  sixteenth submissions pair. Changed feature: red top athlete's both
+  legs extended long behind him with the two feet clearly apart and
+  uncrossed (A), versus the same legs crossed at the ankles, one foot
+  hooked over the other ankle with the feet close together (B); the
+  wide posted hand and the cloth grip beside the blue head are
+  identical.
+- Why the wrong side is worse: feet apart give the sprawl a wide base
+  the curled partner cannot tip, so the weight stays driving through
+  him; crossed ankles narrow the base to one point and he can roll
+  the top athlete toward the crossed side and come up underneath.
+- Source: frame c20bd395 from data/,
+  https://www.youtube.com/watch?v=66avj78ctR8&t=178s (source already
+  attributed in data_pairs/sources.json; the earlier pair from the
+  same frame changes the posted hand, not the feet).
+- Audit: pair_diff 2.9%. Blind trace PASS on both sides without
+  correction, overlays viewed; exactly two red hands and two red feet
+  and two blue hands per render, no complete blue foot visible (one
+  partial foot, toes occluded by the blue head), no extra or
+  impossible part. pose_check persons=1 on both sides, the detector
+  merging the entangled bodies; the chain audit decides. Both sides
+  re-encoded together, WebP q100, metadata stripped; correct side
+  smaller file (tell now 80/93).
+- Residuals: blue legs tucked under the torso, far blue pant leg
+  partial behind the red arm, named in the traces.
+- Gate 2026-12-30: both runs pending. Hugging Face Inference
+  Providers returned HTTP 402 immediately on a limited no-image run,
+  no samples completed, credit still exhausted; the 914f0aa3
+  with-image gate and both 5ef41f13, 4327ee69, 4c332d26, 928a290a,
+  and 03d980c1 gates are pending for the same reason. Run all pending
+  gates when credit is restored, before treating any of these pairs
+  as validated.

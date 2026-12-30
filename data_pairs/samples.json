@@ -2574,5 +2574,33 @@
         ],
         "source": "https://www.youtube.com/watch?v=NZInR7zw9A4&t=311s",
         "timestamp": 311
+    },
+    {
+        "id": "6880a45e-pair",
+        "image": null,
+        "context": "You are the red athlete on top, sprawled across the blue athlete who is curled underneath you, one hand gripping cloth beside his head and the other posted wide on the ground. Your goal is to keep your weight driving through him and your base stable so he cannot roll you off while you work toward a finish.",
+        "question": "Which visible configuration better serves that goal?",
+        "choices": [
+            {
+                "id": "a",
+                "correct": true,
+                "image": "images/6880a45e-pair-a.webp"
+            },
+            {
+                "id": "b",
+                "correct": false,
+                "image": "images/6880a45e-pair-b.webp"
+            }
+        ],
+        "answer": "A",
+        "experience_level": "intermediate",
+        "category": "gi",
+        "subject": "submissions",
+        "types": [
+            "image_choice",
+            "minimal_pair"
+        ],
+        "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=178s",
+        "timestamp": 178
     }
 ]

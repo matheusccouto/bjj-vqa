@@ -624,3 +624,11 @@ immediately on a limited no-image run, no samples completed, credit
 still exhausted, so this pair, both 5ef41f13, 4327ee69, 4c332d26,
 and 928a290a gates, and the 914f0aa3 with-image gate all wait for
 credit to be restored.
+
+Gate check 2026-12-30, 93 pairs (sixteenth submissions pair added,
+feet apart and uncrossed while sprawled on top finishing): both gate
+runs pending. Hugging Face Inference Providers returned HTTP 402
+immediately on a limited no-image run, no samples completed, credit
+still exhausted, so this pair, both 5ef41f13, 4327ee69, 4c332d26,
+928a290a, and 03d980c1 gates, and the 914f0aa3 with-image gate all
+wait for credit to be restored.
