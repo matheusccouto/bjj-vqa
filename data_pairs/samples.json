@@ -2630,5 +2630,33 @@
         ],
         "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=227s",
         "timestamp": 227
+    },
+    {
+        "id": "16ba0d52-pair",
+        "image": null,
+        "context": "You are the red athlete on top, kneeling and stepping over the blue athlete, who lies on his side underneath you with one knee raised between your bodies. Your goal is to stay balanced on top and finish moving past his legs while he tries to off-balance you and recover his guard.",
+        "question": "Which visible configuration better serves that goal?",
+        "choices": [
+            {
+                "id": "a",
+                "correct": true,
+                "image": "images/16ba0d52-pair-a.webp"
+            },
+            {
+                "id": "b",
+                "correct": false,
+                "image": "images/16ba0d52-pair-b.webp"
+            }
+        ],
+        "answer": "A",
+        "experience_level": "intermediate",
+        "category": "gi",
+        "subject": "passing",
+        "types": [
+            "image_choice",
+            "minimal_pair"
+        ],
+        "source": "https://www.youtube.com/watch?v=jH06hsViwI4&t=45s",
+        "timestamp": 45
     }
 ]

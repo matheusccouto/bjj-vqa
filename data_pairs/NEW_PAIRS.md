@@ -2416,3 +2416,46 @@ and was a consistent double miss without.
   03d980c1, and 6880a45e gates are pending for the same reason. Run
   all pending gates when credit is restored, before treating any of
   these pairs as validated.
+
+## 16ba0d52-pair (passing, answer A, intermediate, gi)
+
+- Concept: near hand posted flat on the ground bracing the base while
+  stepping over, sixteenth passing pair. Changed feature: red top
+  athlete kneeling and stepping over the blue athlete with the near
+  hand posted flat and wide on the ground beside his raised knee (A),
+  versus the same hand lifted off the ground and resting idle on his
+  own red thigh above the knee, touching only his own cloth (B); the
+  collar grip, stepped-over leg, and blue raised knee are identical.
+  A first wrong-side edit rested the hand partly on the blue knee,
+  which reads as pinning it, and was redone with the hand clearly on
+  the red thigh only.
+- Why the wrong side is worse: the posted hand is the brace on that
+  side while one leg is committed over the partner, so a push or
+  sweep toward the posted side meets the arm; a hand resting on his
+  own thigh braces nothing, and the blue athlete can off-balance him
+  toward that side and recover guard.
+- Source: frame e7b85dba from data/,
+  https://www.youtube.com/watch?v=jH06hsViwI4&t=45s (source already
+  attributed in data_pairs/sources.json; the earlier pair from the
+  same frame changes the defender's knee wedge, not the passer's
+  hand).
+- Audit: pair_diff 1.6%. First render had a third blue foot fragment
+  at the left, removed by single-detail edit before deriving the
+  wrong side. Blind trace PASS on both sides, overlays viewed; two
+  red hands and two feet per athlete per render, one blue hand
+  visible posted beside the head with the far blue hand occluded
+  behind the red grip and blue torso, no extra or impossible part.
+  pose_check persons=1 on both sides, the detector merging the
+  entangled bodies; the chain audit decides. Both sides re-encoded
+  together, WebP q100, metadata stripped; correct side smaller file
+  (tell now 82/95).
+- Residuals: small blue cloth fragment visible between the red legs
+  on both sides, no fingers or foot shape, named in the traces; blue
+  far arm occluded.
+- Gate 2026-12-30: both runs pending. Hugging Face Inference
+  Providers returned HTTP 402 immediately on a limited no-image run,
+  no samples completed, credit still exhausted; the 914f0aa3
+  with-image gate and both 5ef41f13, 4327ee69, 4c332d26, 928a290a,
+  03d980c1, 6880a45e, and 391b7dc9 gates are pending for the same
+  reason. Run all pending gates when credit is restored, before
+  treating any of these pairs as validated.
