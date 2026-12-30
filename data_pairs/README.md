@@ -676,3 +676,23 @@ credit still exhausted, so this pair, both 5ef41f13, 4327ee69,
 4c332d26, 928a290a, 03d980c1, 6880a45e, 391b7dc9, 16ba0d52,
 37078772, and 7c251861 gates, and the 914f0aa3 with-image gate
 all wait for credit to be restored.
+
+Gate check 2026-12-30, 99 pairs (seventeenth submissions pair
+added, hand gripping the trapped arm across the center while the
+legs are raised around the bent-over partner): both gate runs
+pending. Hugging Face Inference Providers returned HTTP 402
+immediately on a limited no-image run, no samples completed,
+credit still exhausted, so this pair, both 5ef41f13, 4327ee69,
+4c332d26, 928a290a, 03d980c1, 6880a45e, 391b7dc9, 16ba0d52,
+37078772, 7c251861, and d4542700 gates, and the 914f0aa3
+with-image gate all wait for credit to be restored.
+
+Gate check 2026-12-30, 100 pairs (seventeenth takedowns pair
+added, near hand posted flat on the ground supporting the
+bent-over athlete under the sprawl, hundredth pair overall): both
+gate runs pending. Hugging Face Inference Providers returned HTTP
+402 immediately on a limited no-image run, no samples completed,
+credit still exhausted, so this pair, both 5ef41f13, 4327ee69,
+4c332d26, 928a290a, 03d980c1, 6880a45e, 391b7dc9, 16ba0d52,
+37078772, 7c251861, d4542700, and 089899b6 gates, and the
+914f0aa3 with-image gate all wait for credit to be restored.

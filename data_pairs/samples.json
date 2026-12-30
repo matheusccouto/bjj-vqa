@@ -2770,5 +2770,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=118s",
     "timestamp": 118
+  },
+  {
+    "id": "0c4b66a9-pair",
+    "image": null,
+    "context": "You are the blue athlete bent over at the waist with the red athlete kneeling over your back and holding your arm, your head lowered and your legs wide. Your goal is to keep your base under his weight so you can recover your posture instead of being flattened.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/0c4b66a9-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/0c4b66a9-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=575s",
+    "timestamp": 575
   }
 ]

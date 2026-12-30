@@ -2626,3 +2626,42 @@ and was a consistent double miss without.
   d4542700 gates are pending for the same reason. Run all pending
   gates when credit is restored, before treating any of these pairs
   as validated.
+
+## 0c4b66a9-pair (takedowns, answer B, intermediate, gi)
+
+- Concept: near hand posted flat on the ground supporting the
+  bent-over athlete under the sprawl, seventeenth takedowns pair,
+  hundredth pair overall. Changed feature: blue athlete bent over
+  with the red athlete kneeling over his back, near arm reaching
+  straight down with the hand planted flat on the ground in the
+  center foreground as a support post (B), versus the same arm
+  bent at the elbow with the hand lifted clear and hovering idle
+  in the air, touching nothing, empty ground below it (A). Heads,
+  legs, the red grip on the blue arm, and the blue far hand flat
+  on the ground are identical.
+- Why the wrong side is worse: the planted hand is the post that
+  carries the sprawl weight on that side and lets the bent-over
+  athlete keep his base and work back up to posture; with the hand
+  hovering nothing supports that shoulder, so the weight on his
+  back drives him down toward the unsupported side.
+- Source: frame 38f4ea97 from data/,
+  https://www.youtube.com/watch?v=isOH_Dipwnk&t=575s (source already
+  attributed in data_pairs/sources.json; the earlier pair from the
+  same frame changes the sprawler's sleeve grip, not the support
+  hand).
+- Audit: pair_diff 1.3%. Blind trace PASS on both sides without
+  correction, overlays viewed; one red hand and two red feet
+  visible per render, two blue hands and two blue feet, no extra
+  or impossible part. pose_check persons=2 on both sides. Both
+  sides re-encoded together, WebP q100, metadata stripped; correct
+  side smaller file (tell now 87/100).
+- Residuals: red far arm occluded behind the blue torso on both
+  sides, named in the traces.
+- Gate 2026-12-30: both runs pending. Hugging Face Inference
+  Providers returned HTTP 402 immediately on a limited no-image
+  run, no samples completed, credit still exhausted; the 914f0aa3
+  with-image gate and both 5ef41f13, 4327ee69, 4c332d26, 928a290a,
+  03d980c1, 6880a45e, 391b7dc9, 16ba0d52, 37078772, 7c251861,
+  d4542700, and 089899b6 gates are pending for the same reason.
+  Run all pending gates when credit is restored, before treating
+  any of these pairs as validated.
