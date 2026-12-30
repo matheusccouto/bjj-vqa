@@ -2714,5 +2714,33 @@
         ],
         "source": "https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=90s",
         "timestamp": 90
+    },
+    {
+        "id": "d4542700-pair",
+        "image": null,
+        "context": "You are the red athlete on top, lying across the blue athlete's chest with your head low beside his head while he lies on his back with his knees bent. Your goal is to keep your weight on him and stay balanced on top while he tries to roll you off and recover.",
+        "question": "Which visible configuration better serves that goal?",
+        "choices": [
+            {
+                "id": "a",
+                "correct": false,
+                "image": "images/d4542700-pair-a.webp"
+            },
+            {
+                "id": "b",
+                "correct": true,
+                "image": "images/d4542700-pair-b.webp"
+            }
+        ],
+        "answer": "B",
+        "experience_level": "beginner",
+        "category": "gi",
+        "subject": "controls",
+        "types": [
+            "image_choice",
+            "minimal_pair"
+        ],
+        "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=65s",
+        "timestamp": 65
     }
 ]

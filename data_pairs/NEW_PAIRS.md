@@ -2548,3 +2548,45 @@ and was a consistent double miss without.
   03d980c1, 6880a45e, 391b7dc9, and 16ba0d52 gates are pending for
   the same reason. Run all pending gates when credit is restored,
   before treating any of these pairs as validated.
+
+## d4542700-pair (controls, answer B, beginner, gi)
+
+- Concept: wide posted base leg while pinning across the chest,
+  seventeenth controls pair. Changed feature: red top athlete lying
+  across the blue athlete's chest with the near leg extended
+  diagonally away from the body and its foot planted far on the
+  ground, forming a wide base (B), versus the same athlete with
+  that leg pulled in and tucked under his hip, knee on the ground
+  beside the other knee and foot folded close behind it, both
+  knees together in a narrow base (A). Head position, chest
+  pressure, the hand gripping at the hip, and the blue athlete are
+  identical.
+- Why the wrong side is worse: a base leg posted far from the body
+  braces against the roll toward that side and keeps the top
+  athlete's weight settled through the chest; with both knees
+  tucked together under the hips the base is narrow, so a bridge
+  and turn toward the knees rolls the top athlete off the pin.
+- Source: frame e13bce46 from data/,
+  https://www.youtube.com/watch?v=66avj78ctR8&t=65s (source already
+  attributed in data_pairs/sources.json; the earlier pair from the
+  same frame changes the top athlete's head height, not the base
+  leg).
+- Audit: pair_diff 2.9%. Blind trace PASS on both sides without
+  correction, overlays viewed; one red hand visible gripping at the
+  hip and two red feet per render, no blue hand visible (both
+  occluded under the red torso) and two blue feet planted, no
+  extra or impossible part. pose_check persons=3 on the correct
+  side and 2 on the wrong side, the detector splitting the
+  entangled bodies; the chain audit decides. Both sides re-encoded
+  together, WebP q100, metadata stripped; correct side smaller
+  file (tell now 85/98).
+- Residuals: red far arm and both blue arms occluded under the red
+  torso on both sides, named in the traces.
+- Gate 2026-12-30: both runs pending. Hugging Face Inference
+  Providers returned HTTP 402 immediately on a limited no-image
+  run, no samples completed, credit still exhausted; the 914f0aa3
+  with-image gate and both 5ef41f13, 4327ee69, 4c332d26, 928a290a,
+  03d980c1, 6880a45e, 391b7dc9, 16ba0d52, 37078772, and 7c251861
+  gates are pending for the same reason. Run all pending gates
+  when credit is restored, before treating any of these pairs as
+  validated.
