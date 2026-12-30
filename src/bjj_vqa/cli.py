@@ -129,14 +129,24 @@ SIDE_LEAK_RE = re.compile(
     r"|\b(?:pick|choose|select)\s+the\s+(?:first|second)\b"
     r"|\b(?:first|second)\s+of\s+the\s+two\b"
     r"|\bthe\s+(?-i:[AB])\s+(?:configuration|image|option|photo|picture|"
-    r"choice|side|panel|version|variant)\b"
-    r"|\b(?-i:[AB])\s+is\s+(?:the\s+)?(?:correct|right|better)\b",
+    r"choice|side|panel|version|variant|one)\b"
+    r"|\b(?-i:[AB])\s+is\s+(?:the\s+)?(?:correct|right|better)\b"
+    r"|\b(?:presented|displayed|listed)\s+(?:first|second)\b"
+    r"|\b(?:first|second)\s+(?:presented|displayed|listed)\b"
+    r"|\b(?:prefer|choose|pick|select|take|go\s+with)\s+(?:the\s+)?"
+    r"(?:former|latter)\b"
+    r"|\b(?:winning|chosen|preferred|selected|correct|better)\s+"
+    r"(?:configuration|image|option|choice|photo|picture|one)\b"
+    r"|\b(?:first|second)\s+is\s+(?:the\s+)?(?:correct|right|better)\b"
+    r"|\b(?-i:[AB])\s+wins\b"
+    r"|\b(?:correct|right|better)\s+(?:choice|option|answer|image|"
+    r"configuration)\s+is\s+(?:the\s+)?(?-i:[AB])\b",
     re.IGNORECASE,
 )
 # A filename naming the verdict leaks wherever the dataset is browsed,
 # even when the prompt itself only embeds pixels.
 FILENAME_TELL_RE = re.compile(
-    r"correct|wrong|answer"
+    r"correct|wrong|answer|winning|chosen|preferred|selected"
     r"|(?<![a-z])(?:good|bad|better|worse|true|false|win|lose|winner|loser|"
     r"best|worst|ideal|proper|right|left|yes|no|pass|fail|valid|invalid|"
     r"keep|drop)(?![a-z])",
@@ -156,7 +166,7 @@ FILENAME_SIDE_RE = re.compile(
 # A record id naming the verdict leaks wherever the dataset is browsed,
 # like a filename does. "bad" stays out: a hex id can start with it.
 ID_TELL_RE = re.compile(
-    r"correct|wrong|answer"
+    r"correct|wrong|answer|winning|chosen|preferred|selected"
     r"|(?<![a-z])(?:good|better|worse|true|false|win|lose|winner|loser|"
     r"best|worst|ideal|proper|right|left|yes|no|pass|fail|valid|invalid|"
     r"keep|drop)(?![a-z])",

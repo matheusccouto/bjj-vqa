@@ -552,6 +552,26 @@ def test_validate_accepts_two_image_choices_without_main_image(
         _fake_end_marker_pair("PNG"),
         _fake_end_marker_pair("WEBP"),
         _fake_end_marker_pair("JPEG"),
+        # Planted 2026-12-29 21:37: verdict adjectives and bare
+        # former/latter references escaped validate.
+        _pair_mutation(context="You are red. The one presented first keeps base."),
+        _pair_mutation(context="You are red. Prefer the latter."),
+        _pair_mutation(context="You are red. Go with the former."),
+        _pair_mutation(context="You are red. The winning configuration keeps base."),
+        _pair_mutation(context="You are red. The chosen configuration keeps base."),
+        _pair_mutation(context="You are red. The second is correct."),
+        _pair_mutation(context="You are red. B wins."),
+        _pair_mutation(context="You are red. The A one keeps the base."),
+        _pair_mutation(context="You are red. The correct choice is B."),
+        _pair_mutation(context="You are red. The preferred option keeps base."),
+        _verdict_filename_pair("winning.jpg", "render-b.jpg"),
+        _verdict_filename_pair("chosen.jpg", "render-b.jpg"),
+        _verdict_filename_pair("preferred.jpg", "render-b.jpg"),
+        _verdict_filename_pair("selected.jpg", "render-b.jpg"),
+        _pair_mutation(types=["chosen"]),
+        _pair_mutation(types=["preferred"]),
+        _pair_mutation(types=["selected"]),
+        _pair_mutation(id="chosen-pair"),
     ],
 )
 def test_validate_rejects_broken_dataset(
