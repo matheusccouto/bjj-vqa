@@ -2826,5 +2826,33 @@
     ],
     "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=80s",
     "timestamp": 80
+  },
+  {
+    "id": "2fdde5fc-pair",
+    "image": null,
+    "context": "You are the red athlete on the bottom with the blue athlete on top, chest to chest, driving weight down through you while kneeling beside your hips. Your goal is to keep control of his upper body so he cannot flatten you and settle, and to start working your way out from underneath.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/2fdde5fc-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/2fdde5fc-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=zlKUG8Afb6A&t=179s",
+    "timestamp": 179
   }
 ]

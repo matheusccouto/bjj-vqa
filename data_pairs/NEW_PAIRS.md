@@ -2702,3 +2702,44 @@ and was a consistent double miss without.
   d4542700, and 089899b6 gates are pending for the same reason.
   Run all pending gates when credit is restored, before treating
   any of these pairs as validated.
+
+## 2fdde5fc-pair (escapes, answer B, intermediate, gi)
+
+- Concept: far arm wrapped around the top athlete's back with the
+  hand flat on the back while pinned underneath, seventeenth escapes
+  pair, closing the seventeenth round. Changed feature: red bottom
+  athlete chest to chest under the blue athlete with both red hands
+  on the blue back, the far arm reaching around the far side of the
+  blue shoulder (B), versus the same athlete with that far arm
+  withdrawn and extended flat on the ground beyond his own head,
+  hand open on the ground and touching nothing (A).
+- Why the wrong side is worse: the arm around the back is the
+  underhook connection that controls the top athlete's posture and
+  lets the bottom athlete turn in and come up; an arm extended flat
+  on the ground above the head controls nothing, leaves the chest
+  flattened under the weight, and isolates that arm for the top
+  athlete to attack.
+- Source: frame 9fbb4473 from data/,
+  https://www.youtube.com/watch?v=zlKUG8Afb6A&t=179s (source already
+  attributed in data_pairs/sources.json; the earlier pair from the
+  same frame changes the near forearm frame, not the far arm).
+- Audit: pair_diff 1.4%. Blind trace PASS on both sides without
+  correction, overlays viewed; exactly two red hands and two red
+  feet per render, one full blue foot plus the far blue toe tip
+  behind the red legs, no blue hand fully visible and no extra or
+  impossible part. pose_check persons=1 on both sides (detector
+  merges the entangled pose; the chain audit decides). Both sides
+  re-encoded together, WebP q100, metadata stripped; correct side
+  smaller file (tell now 89/102).
+- Residuals: the blue far arm is occluded behind the blue torso on
+  both sides, and the near red hand rests on the blue back rather
+  than framing into the chest as in the source frame, named in the
+  traces.
+- Gate 2026-12-30: both runs pending. Hugging Face Inference
+  Providers returned HTTP 402 immediately on a limited no-image run,
+  no samples completed, credit still exhausted; the 914f0aa3
+  with-image gate and both 5ef41f13, 4327ee69, 4c332d26, 928a290a,
+  03d980c1, 6880a45e, 391b7dc9, 16ba0d52, 37078772, 7c251861,
+  d4542700, 089899b6, and e31943bb gates are pending for the same
+  reason. Run all pending gates when credit is restored, before
+  treating any of these pairs as validated.
