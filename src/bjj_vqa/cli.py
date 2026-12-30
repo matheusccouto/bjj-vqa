@@ -110,7 +110,7 @@ PIXEL_DIFF_THRESHOLD = 40
 # a paid model run. Limb sides ("your left hand") stay allowed.
 SIDE_LEAK_RE = re.compile(
     r"\b(?:option|image|choice|photo|picture|configuration|side|panel|version|"
-    r"variant)\s*[:\-#]?\s*\(?['\"]?\s*(?:[ab]|one|two|1|2|left|right)\b"
+    r"variant)\s*[:\-#]?\s*\(?['\"]?\s*(?:[ab]|one|two|1|2|ii|i|left|right)\b"
     r"|\b(?:first|second|left|right|top|bottom|former|latter|upper|lower|"
     r"leftmost|rightmost|uppermost|lowermost|topmost|bottommost|earlier|"
     r"later|preceding|following|initial|final|previous|next)(?:\s+hand)?\s+"
@@ -177,7 +177,8 @@ FILENAME_TELL_RE = re.compile(
 # A filename naming an order or position ("first-image") leaks like a
 # verdict word; a bare side letter ("pair-a", "choice-b") is just a label.
 FILENAME_SIDE_RE = re.compile(
-    r"\b(?:first|second|former|latter|upper|lower|top|bottom|leftmost|"
+    r"\b(?:first|second|former|latter|one|two|1|2)\b"
+    r"|\b(?:first|second|former|latter|upper|lower|top|bottom|leftmost|"
     r"rightmost|uppermost|lowermost|topmost|bottommost|earlier|later|"
     r"initial|final|previous|next|1st|2nd)(?:\s+hand)?\s+"
     r"(?:image|option|choice|photo|picture|configuration|one|side|panel|"
@@ -186,11 +187,17 @@ FILENAME_SIDE_RE = re.compile(
     r"(?:on|at|to)\s+(?:the\s+)?(?:left|right)\b",
     re.IGNORECASE,
 )
+# Bare order words in metadata name a side; bare digits stay allowed
+# there, since generator XMP carries version numbers like "1.1".
+ORDER_WORD_RE = re.compile(
+    r"\b(?:first|second|former|latter|one|two)\b",
+    re.IGNORECASE,
+)
 # A record id naming the verdict leaks wherever the dataset is browsed,
 # like a filename does. "bad" stays out: a hex id can start with it.
 ID_TELL_RE = re.compile(
     r"correct|wrong|answer|winning|chosen|preferred|selected"
-    r"|(?<![a-z])(?:good|better|worse|true|false|win|lose|winner|loser|"
+    r"|(?<![a-z])(?:good|better|worse|true|false|win|lose|winner|loser|first|second|former|latter|one|two|"
     r"best|worst|ideal|proper|right|left|yes|no|pass|fail|valid|invalid|"
     r"keep|drop)(?![a-z])",
     re.IGNORECASE,
@@ -204,7 +211,19 @@ def _normalize_leak_text(text: str) -> str:
     and "left-hand image" read as the phrases they name.
     """
     folded = unicodedata.normalize("NFKC", text)
-    folded = "".join(ch for ch in folded if ch not in "\u200b\u200c\u200d\ufeff")
+    # Cyrillic and Greek lookalikes read as the Latin letters they mimic,
+    # so "option \u0410" and "corr\u0435ct" leak like the plain spelling.
+    folded = folded.translate(
+        str.maketrans(
+            "\u0430\u0435\u043e\u0440\u0441\u0443\u0445"
+            "\u0410\u0412\u0415\u041a\u041c\u041d\u041e\u0420\u0421\u0422\u0425"
+            "\u03b1\u0391\u0392",
+            "aeopcyxABEKMHOPCTXaAB",
+        ),
+    )
+    folded = "".join(
+        ch for ch in folded if ch not in "\u200b\u200c\u200d\ufeff\u00ad\u2060"
+    )
     return folded.replace("_", " ").replace("-", " ")
 
 
@@ -231,6 +250,10 @@ def _pair_errors(record: SampleRecord, root_dir: Path) -> list[str]:
     if [c.id for c in choices] != ["a", "b"]:
         errors.append(f"  {record.id}: minimal pair choice ids must be a, b")
     paths = [str(c.image) for c in choices]
+    if Path(paths[0]).suffix != Path(paths[1]).suffix:
+        errors.append(
+            f"  {record.id}: minimal pair image extensions differ, a visual tell",
+        )
     if len(set(paths)) != pair_size:
         errors.append(f"  {record.id}: minimal pair images must differ")
         return errors
@@ -434,7 +457,11 @@ def _pair_decoded_errors(
             if isinstance(value, (str, bytes))
         ),
     )
-    if SIDE_LEAK_RE.search(metadata_text) or FILENAME_TELL_RE.search(metadata_text):
+    if (
+        SIDE_LEAK_RE.search(metadata_text)
+        or FILENAME_TELL_RE.search(metadata_text)
+        or ORDER_WORD_RE.search(metadata_text)
+    ):
         errors.append(
             f"  {record_id}: minimal pair image metadata names the verdict",
         )

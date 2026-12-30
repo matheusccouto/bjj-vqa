@@ -594,6 +594,18 @@ def test_validate_accepts_two_image_choices_without_main_image(
         _pair_mutation(types=["previous"]),
         _verdict_filename_pair("previous.jpg", "render-b.jpg"),
         _verdict_filename_pair("next-image.jpg", "render-b.jpg"),
+        # Planted 2026-12-30 03:37: lookalike letters, roman numerals,
+        # bare order filenames and ids, and a mismatched extension
+        # escaped validate.
+        _pair_mutation(context="You are red. Option \u0410 keeps the base."),
+        _pair_mutation(context="You are red. Option \u0392 is wrong."),
+        _pair_mutation(question="Which serves you, option I or option II?"),
+        _verdict_filename_pair("first.jpg", "second.jpg"),
+        _verdict_filename_pair("render-one.jpg", "render-two.jpg"),
+        _verdict_filename_pair("render-1.jpg", "render-2.jpg"),
+        _pair_mutation(id="first-pair"),
+        _identical_metadata_pair("first"),
+        _verdict_filename_pair("render-a.jpg", "render-b.png"),
     ],
 )
 def test_validate_rejects_broken_dataset(
