@@ -2378,3 +2378,41 @@ and was a consistent double miss without.
   and 03d980c1 gates are pending for the same reason. Run all pending
   gates when credit is restored, before treating any of these pairs
   as validated.
+
+## 391b7dc9-pair (takedowns, answer B, intermediate, no_gi)
+
+- Concept: opponent's free foot kept off the standing athlete while
+  finishing with the other leg trapped, sixteenth takedowns pair.
+  Changed feature: blue athlete on his back with the far leg raised
+  and trapped against the red hip and the near leg extended low along
+  the ground, foot far from the red athlete with a clear gap (B),
+  versus the same near leg bent with the knee raised and the sole of
+  the blue foot pressed flat against the red near thigh (A); the
+  trapped leg, clasped hands, and wide staggered red base are
+  identical.
+- Why the wrong side is worse: a foot framed on the hip gives the
+  bottom athlete a post to push the standing athlete away, create
+  distance, and recover guard instead of being put down; with that
+  leg extended along the ground he has no frame and the finish
+  stays on him. Correct side has less contact, against the
+  more-contact-wins heuristic.
+- Source: frame 72023c65 from data/,
+  https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=227s (source already
+  attributed in data_pairs/sources.json; the earlier pair from the
+  same frame changes the red base width, not the blue free leg).
+- Audit: pair_diff 2.7%. Blind trace PASS on both sides, overlays
+  viewed; one red hand visible with the far arm occluded by the red
+  torso and blue leg, two blue hands and two feet per athlete per
+  render, no extra or impossible part. pose_check persons=2 on both
+  sides. Both sides re-encoded together, WebP q100, metadata
+  stripped; correct side smaller file (tell now 81/94).
+- Residuals: red far arm entirely occluded on both sides, named in
+  the traces; blue near foot rests low with heel raised on the
+  correct side.
+- Gate 2026-12-30: both runs pending. Hugging Face Inference
+  Providers returned HTTP 402 immediately on a limited no-image run,
+  no samples completed, credit still exhausted; the 914f0aa3
+  with-image gate and both 5ef41f13, 4327ee69, 4c332d26, 928a290a,
+  03d980c1, and 6880a45e gates are pending for the same reason. Run
+  all pending gates when credit is restored, before treating any of
+  these pairs as validated.

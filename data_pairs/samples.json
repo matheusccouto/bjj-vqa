@@ -2602,5 +2602,33 @@
         ],
         "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=178s",
         "timestamp": 178
+    },
+    {
+        "id": "391b7dc9-pair",
+        "image": null,
+        "context": "You are the red athlete standing bent over the blue athlete, who is on his back with one leg raised and trapped against your hip and your hands clasped under that thigh. Your goal is to finish putting him down and stay standing while he tries to off-balance you and recover his guard.",
+        "question": "Which visible configuration better serves that goal?",
+        "choices": [
+            {
+                "id": "a",
+                "correct": false,
+                "image": "images/391b7dc9-pair-a.webp"
+            },
+            {
+                "id": "b",
+                "correct": true,
+                "image": "images/391b7dc9-pair-b.webp"
+            }
+        ],
+        "answer": "B",
+        "experience_level": "intermediate",
+        "category": "no_gi",
+        "subject": "takedowns",
+        "types": [
+            "image_choice",
+            "minimal_pair"
+        ],
+        "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=227s",
+        "timestamp": 227
     }
 ]
