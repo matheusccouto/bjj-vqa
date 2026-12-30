@@ -2742,5 +2742,33 @@
         ],
         "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=65s",
         "timestamp": 65
-    }
+    },
+  {
+    "id": "089899b6-pair",
+    "image": null,
+    "context": "You are the red athlete on your back with both legs raised around the blue athlete, who is bent over you trying to posture up and pull free. Your goal is to keep him folded inside your legs and finish the attack from underneath.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/089899b6-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/089899b6-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=118s",
+    "timestamp": 118
+  }
 ]

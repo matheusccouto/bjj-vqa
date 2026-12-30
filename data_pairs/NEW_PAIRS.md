@@ -2590,3 +2590,39 @@ and was a consistent double miss without.
   gates are pending for the same reason. Run all pending gates
   when credit is restored, before treating any of these pairs as
   validated.
+
+## 089899b6-pair (submissions, answer A, intermediate, gi)
+
+- Concept: hand gripping the trapped arm across the center while the
+  legs are raised around the bent-over partner, seventeenth
+  submissions pair. Changed feature: red athlete on his back with
+  both legs raised around the blue athlete and one red fist gripping
+  the blue arm at the center of the frame, pulling it across (A),
+  versus the same athlete with that hand released and resting flat
+  and idle on his own belly, with a clear gap between the hand and
+  the blue arm (B). Legs, heads, and both blue hands are identical.
+- Why the wrong side is worse: gripping and pulling the trapped arm
+  across keeps the partner's posture broken and the arm isolated
+  inside the raised legs so the finish stays tight; with the hand
+  idle on the belly nothing holds the arm across, so he can posture
+  up, free the arm, and slip out of the legs.
+- Source: frame a3148b9e from data/,
+  https://www.youtube.com/watch?v=SzL_uObk8fk&t=118s (source already
+  attributed in data_pairs/sources.json).
+- Audit: pair_diff 1.2%. Blind trace PASS on both sides without
+  correction, overlays viewed; one red hand and two red feet visible
+  per render, two blue hands and no blue foot visible, no extra or
+  impossible part. pose_check persons=1 on both sides, the detector
+  merging the entangled bodies; the chain audit decides. Both sides
+  re-encoded together, WebP q100, metadata stripped; correct side
+  smaller file (tell now 86/99).
+- Residuals: the far red hand and both blue feet are occluded by the
+  torsos and red legs on both sides, named in the traces.
+- Gate 2026-12-30: both runs pending. Hugging Face Inference
+  Providers returned HTTP 402 immediately on a limited no-image run,
+  no samples completed, credit still exhausted; the 914f0aa3
+  with-image gate and both 5ef41f13, 4327ee69, 4c332d26, 928a290a,
+  03d980c1, 6880a45e, 391b7dc9, 16ba0d52, 37078772, 7c251861, and
+  d4542700 gates are pending for the same reason. Run all pending
+  gates when credit is restored, before treating any of these pairs
+  as validated.
