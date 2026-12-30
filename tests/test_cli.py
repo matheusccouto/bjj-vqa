@@ -572,6 +572,28 @@ def test_validate_accepts_two_image_choices_without_main_image(
         _pair_mutation(types=["preferred"]),
         _pair_mutation(types=["selected"]),
         _pair_mutation(id="chosen-pair"),
+        # Planted 2026-12-29 23:07: order synonyms, verdicts without a
+        # side noun, and bare order types escaped validate.
+        _pair_mutation(context="You are red. The previous image keeps base."),
+        _pair_mutation(context="You are red. The next configuration is wrong."),
+        _pair_mutation(context="You are red. The image shown earlier keeps base."),
+        _pair_mutation(context="You are red. Go with A to keep the base."),
+        _pair_mutation(context="You are red. Go with the second."),
+        _pair_mutation(context="You are red. The latter is correct."),
+        _pair_mutation(context="You are red. The better side is the left."),
+        _pair_mutation(context="You are red. The 1st image keeps the base."),
+        _pair_mutation(context="You are red. The other image is correct."),
+        _pair_mutation(context="You are red. The answer: the second."),
+        _pair_mutation(context="You are red. The above configuration keeps base."),
+        _pair_mutation(context="You are red. Prefer the second."),
+        _pair_mutation(context="You are red. The winning side keeps the base."),
+        _pair_mutation(context="You are red. B side is better."),
+        _pair_mutation(context="You are red. The first side keeps the base."),
+        _pair_mutation(context="You are red. The first wins."),
+        _pair_mutation(types=["earlier"]),
+        _pair_mutation(types=["previous"]),
+        _verdict_filename_pair("previous.jpg", "render-b.jpg"),
+        _verdict_filename_pair("next-image.jpg", "render-b.jpg"),
     ],
 )
 def test_validate_rejects_broken_dataset(

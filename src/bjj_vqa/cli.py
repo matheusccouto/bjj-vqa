@@ -113,8 +113,15 @@ SIDE_LEAK_RE = re.compile(
     r"variant)\s*[:\-#]?\s*\(?['\"]?\s*(?:[ab]|one|two|1|2|left|right)\b"
     r"|\b(?:first|second|left|right|top|bottom|former|latter|upper|lower|"
     r"leftmost|rightmost|uppermost|lowermost|topmost|bottommost|earlier|"
-    r"later|preceding|following|initial|final)(?:\s+hand)?\s+"
-    r"(?:image|option|choice|photo|picture|configuration|one)\b"
+    r"later|preceding|following|initial|final|previous|next)(?:\s+hand)?\s+"
+    r"(?:image|option|choice|photo|picture|configuration|one|side|panel|"
+    r"version|variant|answer)\b"
+    r"|\b(?:1st|2nd)\s+(?:image|option|choice|photo|picture|"
+    r"configuration|one|side|panel|version|variant)\b"
+    r"|\b(?:above|below)\s+(?:image|option|choice|photo|picture|"
+    r"configuration|one)\b"
+    r"|\b(?:image|option|choice|photo|picture|configuration)\s+shown\s+"
+    r"(?:above|below|earlier|later)\b"
     r"|\b(?:image|option|choice|photo|picture|configuration)\s+"
     r"(?:on|at|to)\s+(?:(?:the|your)\s+)?(?:left|right)\b"
     r"|\bone\s+(?:on|at|to)\s+(?:the\s+)?(?:left|right)\b"
@@ -124,8 +131,8 @@ SIDE_LEAK_RE = re.compile(
     r"|\b(?:image|option|choice|photo|picture|configuration)\s+number\s+"
     r"(?:one|two|1|2)\b"
     r"|\b(?:answer|pick|choose|select)(?:\s+is)?\s*[:\-]?\s*\(?['\"]?\s*[ab]\b"
-    r"|\b(?:first|second|initially|finally)\s+shown\b"
-    r"|\bshown\s+(?:first|second|initially|finally)\b"
+    r"|\b(?:first|second|initially|finally|earlier|later)\s+shown\b"
+    r"|\bshown\s+(?:first|second|initially|finally|earlier|later)\b"
     r"|\b(?:pick|choose|select)\s+the\s+(?:first|second)\b"
     r"|\b(?:first|second)\s+of\s+the\s+two\b"
     r"|\bthe\s+(?-i:[AB])\s+(?:configuration|image|option|photo|picture|"
@@ -136,8 +143,23 @@ SIDE_LEAK_RE = re.compile(
     r"|\b(?:prefer|choose|pick|select|take|go\s+with)\s+(?:the\s+)?"
     r"(?:former|latter)\b"
     r"|\b(?:winning|chosen|preferred|selected|correct|better)\s+"
-    r"(?:configuration|image|option|choice|photo|picture|one)\b"
-    r"|\b(?:first|second)\s+is\s+(?:the\s+)?(?:correct|right|better)\b"
+    r"(?:configuration|image|option|choice|photo|picture|one|side|panel|"
+    r"version|variant)\b"
+    r"|\b(?:first|second|former|latter)\s+is\s+(?:the\s+)?"
+    r"(?:correct|right|better)\b"
+    r"|\b(?:correct|better|right)\s+side\s+is\s+(?:the\s+)?"
+    r"(?:left|right|first|second|(?-i:[AB]))\b"
+    r"|\b(?:other|remaining)\s+(?:image|option|choice|photo|picture|"
+    r"configuration|one)\s+is\s+(?:the\s+)?(?:correct|right|better)\b"
+    r"|\b(?:first|second|left|right)\s+wins\b"
+    r"|\b(?-i:[AB])\s+(?:side|panel|version|variant)\s+is\s+"
+    r"(?:the\s+)?(?:correct|right|better)\b"
+    r"|\b(?:prefer|take|go\s+with)\s+(?:the\s+)?(?:first|second)"
+    r"(?:\s+(?:image|option|choice|photo|picture|configuration|one)\b"
+    r"|\s*(?:[.!?,;:]|$))"
+    r"|\b(?:prefer|take|go\s+with)\s+(?-i:[AB])\b"
+    r"|\banswer(?:\s+is)?\s*[:\-]?\s*(?:the\s+)?"
+    r"(?:first|second|former|latter)\b"
     r"|\b(?-i:[AB])\s+wins\b"
     r"|\b(?:correct|right|better)\s+(?:choice|option|answer|image|"
     r"configuration)\s+is\s+(?:the\s+)?(?-i:[AB])\b",
@@ -147,7 +169,7 @@ SIDE_LEAK_RE = re.compile(
 # even when the prompt itself only embeds pixels.
 FILENAME_TELL_RE = re.compile(
     r"correct|wrong|answer|winning|chosen|preferred|selected"
-    r"|(?<![a-z])(?:good|bad|better|worse|true|false|win|lose|winner|loser|"
+    r"|(?<![a-z])(?:good|bad|better|worse|true|false|win|lose|winner|loser|previous|next|"
     r"best|worst|ideal|proper|right|left|yes|no|pass|fail|valid|invalid|"
     r"keep|drop)(?![a-z])",
     re.IGNORECASE,
@@ -157,8 +179,9 @@ FILENAME_TELL_RE = re.compile(
 FILENAME_SIDE_RE = re.compile(
     r"\b(?:first|second|former|latter|upper|lower|top|bottom|leftmost|"
     r"rightmost|uppermost|lowermost|topmost|bottommost|earlier|later|"
-    r"initial|final)(?:\s+hand)?\s+"
-    r"(?:image|option|choice|photo|picture|configuration|one)\b"
+    r"initial|final|previous|next|1st|2nd)(?:\s+hand)?\s+"
+    r"(?:image|option|choice|photo|picture|configuration|one|side|panel|"
+    r"version|variant)\b"
     r"|\b(?:image|option|choice|photo|picture|configuration)\s+"
     r"(?:on|at|to)\s+(?:the\s+)?(?:left|right)\b",
     re.IGNORECASE,
@@ -263,6 +286,16 @@ def _pair_leak_errors(record: SampleRecord, choices: list[Choice]) -> list[str]:
         "rightmost",
         "topmost",
         "bottommost",
+        "earlier",
+        "later",
+        "previous",
+        "next",
+        "initial",
+        "final",
+        "preceding",
+        "following",
+        "one",
+        "two",
     }
     if any(value.strip().casefold() in side_words for value in record.types):
         errors.append(f"  {record.id}: minimal pair type names a side")
