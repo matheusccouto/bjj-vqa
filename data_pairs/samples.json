@@ -2686,5 +2686,33 @@
         ],
         "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=378s",
         "timestamp": 378
+    },
+    {
+        "id": "7c251861-pair",
+        "image": null,
+        "context": "You are the red athlete seated on the ground facing the standing blue athlete, who is bent over you reaching for your raised leg. Your goal is to stay mobile and keep him from settling his weight onto you and passing.",
+        "question": "Which visible configuration better serves that goal?",
+        "choices": [
+            {
+                "id": "a",
+                "correct": true,
+                "image": "images/7c251861-pair-a.webp"
+            },
+            {
+                "id": "b",
+                "correct": false,
+                "image": "images/7c251861-pair-b.webp"
+            }
+        ],
+        "answer": "A",
+        "experience_level": "beginner",
+        "category": "gi",
+        "subject": "guard",
+        "types": [
+            "image_choice",
+            "minimal_pair"
+        ],
+        "source": "https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=90s",
+        "timestamp": 90
     }
 ]

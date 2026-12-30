@@ -2502,3 +2502,49 @@ and was a consistent double miss without.
   03d980c1, 6880a45e, 391b7dc9, and 16ba0d52 gates are pending for
   the same reason. Run all pending gates when credit is restored,
   before treating any of these pairs as validated.
+
+## 7c251861-pair (guard, answer A, beginner, gi)
+
+- Concept: torso upright and tall while seated facing the standing
+  partner, seventeenth guard pair, opening the seventeenth round.
+  Changed feature: red seated athlete with back to the camera, torso
+  upright, head high, one hand posted flat on the ground behind him
+  and the raised foot pressed up against the blue athlete (A),
+  versus the same athlete with the torso slumped and folded forward
+  from the hips, back rounded, head sunk low toward the ground and
+  the posted arm bent at the elbow (B); both legs, the sleeve grip,
+  and the blue athlete are identical.
+- Why the wrong side is worse: sitting tall keeps the hips mobile
+  under the shoulders so the seated athlete can scoot, angle off,
+  and stand or attack, and keeps his head clear of the standing
+  athlete's hands; slumped forward his weight folds over his own
+  hips, his head drops within reach of a front headlock, and he
+  cannot move his hips until he rebuilds his posture.
+- Source: frame 4a7ed309 from data/,
+  https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=90s (source already
+  attributed in data_pairs/sources.json; the earlier pair from the
+  same frame changes the raised foot on the hip, not the torso).
+  Two earlier candidates this round were rejected before this one:
+  hips lifted hanging in the standing closed guard (0479f936) would
+  not edit down to the ground in three attempts, the lifted pelvis
+  being load-bearing in that pose, and flaring the near knee out of
+  the same guard either barely moved or grew a third red pant leg.
+- Audit: pair_diff 1.6%. First render's reaching red arm ended in an
+  empty sleeve cuff, blind trace FAIL; a single-detail edit
+  completed the red hand gripping the blue sleeve and the wrong
+  side was re-derived from the corrected render. Blind trace PASS
+  on both final sides, overlays viewed; two red hands and two feet
+  per athlete per render, one blue hand visible gripping the red
+  calf with the far blue hand occluded behind the raised red leg,
+  no extra or impossible part. pose_check persons=2 on both sides.
+  Both sides re-encoded together, WebP q100, metadata stripped;
+  correct side smaller file (tell now 84/97).
+- Residuals: far blue hand and wrist occluded behind the raised
+  red leg on both sides, named in the traces.
+- Gate 2026-12-30: both runs pending. Hugging Face Inference
+  Providers returned HTTP 402 immediately on a limited no-image run,
+  no samples completed, credit still exhausted; the 914f0aa3
+  with-image gate and both 5ef41f13, 4327ee69, 4c332d26, 928a290a,
+  03d980c1, 6880a45e, 391b7dc9, and 16ba0d52 gates are pending for
+  the same reason. Run all pending gates when credit is restored,
+  before treating any of these pairs as validated.
