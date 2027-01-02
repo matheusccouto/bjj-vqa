@@ -3,15 +3,21 @@
 from __future__ import annotations
 
 from pathlib import Path
-from typing import TYPE_CHECKING
+from typing import Any, cast
 
+import pytest
 from inspect_ai.model import ChatMessageUser, ContentImage, ContentText
+from inspect_ai.scorer import CORRECT, INCORRECT, MetricProtocol, SampleScore, Score
 
 from bjj_vqa.schema import SampleRecord
-from bjj_vqa.task import bjj_vqa, bjj_vqa_no_images, format_question, record_to_sample
-
-if TYPE_CHECKING:
-    import pytest
+from bjj_vqa.task import (
+    bjj_vqa,
+    bjj_vqa_no_images,
+    double_hit,
+    format_question,
+    pair_samples,
+    record_to_sample,
+)
 
 FIXTURES_DIR = Path(__file__).parent / "fixtures"
 
@@ -146,3 +152,63 @@ def test_format_question_includes_context_when_present() -> None:
         "\n"
         "Which configuration keeps distance?"
     )
+
+
+def _pair_record() -> dict[str, Any]:
+    return {
+        "id": "pair1",
+        "context": "Red is on bottom.",
+        "question": "Which configuration keeps posture broken?",
+        "choices": [
+            {"id": "a", "correct": True, "image": "images/a.webp"},
+            {"id": "b", "correct": False, "image": "images/b.webp"},
+        ],
+        "answer": "A",
+        "experience_level": "beginner",
+        "category": "gi",
+        "subject": "guard",
+        "types": [],
+        "source": "https://www.youtube.com/watch?v=x&t=1s",
+        "timestamp": 1,
+    }
+
+
+def test_pair_samples_swaps_sides_and_answer() -> None:
+    """Swapped variant flips image order and the answer letter."""
+    original, swapped = pair_samples(_pair_record())
+    assert original.target == "A"
+    assert swapped.target == "B"
+    assert swapped.id == "pair1-swapped"
+    assert original.metadata is not None
+    assert swapped.metadata is not None
+    assert original.metadata["pair_id"] == swapped.metadata["pair_id"] == "pair1"
+
+
+def test_pair_samples_rejects_text_choices() -> None:
+    """Minimal pairs require image choices."""
+    record = _pair_record()
+    record["choices"] = ["x", "y"]
+    with pytest.raises(ValueError, match="two image choices"):
+        pair_samples(record)
+
+
+def test_double_hit_requires_both_orders() -> None:
+    """A pair counts only when both side orders are correct."""
+
+    def score(pair: str, value: str) -> SampleScore:
+        return SampleScore(
+            score=Score(value=value),
+            sample_id=pair,
+            sample_metadata={"pair_id": pair},
+        )
+
+    compute = cast("MetricProtocol", double_hit())
+    scores = [
+        score("p1", CORRECT),
+        score("p1", CORRECT),
+        score("p2", CORRECT),
+        score("p2", INCORRECT),
+        # Planted mutation: one order missing must not count as a hit.
+        score("p3", CORRECT),
+    ]
+    assert compute(scores) == pytest.approx(1 / 3)

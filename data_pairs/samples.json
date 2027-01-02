@@ -1,0 +1,1934 @@
+[
+  {
+    "id": "c2304c11-choice",
+    "image": null,
+    "context": "You are the red athlete in a standing grappling stance facing the blue athlete, who may drive into you or pull you forward. Your goal is to keep a stable base that resists pressure along the line between you.",
+    "question": "Which visible configuration gives you the more stable base against forward and backward pressure?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/c2304c11-choice-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/c2304c11-choice-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "both",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "mannequin_pilot"
+    ],
+    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=50s",
+    "timestamp": 50
+  },
+  {
+    "id": "7e35504c-choice",
+    "image": null,
+    "context": "You are the red athlete who has captured one of the blue athlete's legs while standing. Your goal is to keep that leg secured so the blue athlete cannot pull it free and stand on it again.",
+    "question": "Which visible configuration keeps the captured leg more securely controlled?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/7e35504c-choice-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/7e35504c-choice-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "no_gi",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "mannequin_pilot"
+    ],
+    "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=74s",
+    "timestamp": 74
+  },
+  {
+    "id": "ad65d097-choice",
+    "image": null,
+    "context": "You are the red athlete on the bottom, with your shin framed across the blue athlete's torso as the blue athlete kneels over you. Your goal is to keep the blue athlete's posture broken down toward you.",
+    "question": "Which visible configuration better keeps the blue athlete's posture broken down?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/ad65d097-choice-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/ad65d097-choice-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "mannequin_pilot"
+    ],
+    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=60s",
+    "timestamp": 60
+  },
+  {
+    "id": "858c7bc9-choice",
+    "image": null,
+    "context": "You are the red athlete on the bottom in guard, with the blue athlete kneeling inside your legs. Your goal is to keep the blue athlete's weight off your chest and maintain distance between your hips and the blue athlete's hips.",
+    "question": "Which visible configuration better maintains that distance and keeps the blue athlete's weight off you?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/858c7bc9-choice-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/858c7bc9-choice-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "no_gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "mannequin_pilot"
+    ],
+    "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=80s",
+    "timestamp": 80
+  },
+  {
+    "id": "e3b867a7-choice",
+    "image": null,
+    "context": "You are the red athlete on the bottom with both legs raised around the blue athlete, who is standing bent over you. Your goal is to keep the blue athlete's posture pulled down so the blue athlete cannot stand tall and free the legs.",
+    "question": "Which visible configuration better keeps the blue athlete's posture pulled down?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/e3b867a7-choice-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/e3b867a7-choice-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "mannequin_pilot"
+    ],
+    "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=124s",
+    "timestamp": 124
+  },
+  {
+    "id": "3bd9b6f4-pair",
+    "image": null,
+    "context": "You are the red athlete seated on the mat with the blue athlete crouching over you from behind, pressuring into your back. Your goal is to stay upright and keep your base so the blue athlete cannot flatten you backward.",
+    "question": "Which visible configuration better keeps you upright with a stable base against that backward pressure?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/3bd9b6f4-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/3bd9b6f4-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=50s",
+    "timestamp": 50
+  },
+  {
+    "id": "9fbb4473-pair",
+    "image": null,
+    "context": "You are the red athlete on the bottom with the blue athlete on top, chest to chest, driving weight down through you. Your goal is to create space between your chest and the blue athlete so you can breathe and start escaping.",
+    "question": "Which visible configuration better creates that space against the blue athlete's pressure?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/9fbb4473-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/9fbb4473-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=zlKUG8Afb6A&t=179s",
+    "timestamp": 179
+  },
+  {
+    "id": "8f1c7fb5-pair",
+    "image": null,
+    "context": "You are the red athlete on top, lying across the blue athlete's torso after passing the legs. Your goal is to keep heavy pressure through your upper body so the blue athlete cannot turn in or recover guard.",
+    "question": "Which visible configuration keeps the heavier upper-body pressure on the blue athlete?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/8f1c7fb5-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/8f1c7fb5-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=378s",
+    "timestamp": 378
+  },
+  {
+    "id": "0d82e33c-pair",
+    "image": null,
+    "context": "You are the red athlete on the bottom, with one leg over the blue athlete's neck and holding that leg in place while the blue athlete kneels bent over you. Your goal is to keep the blue athlete from driving forward and stacking you while you set up the finish.",
+    "question": "Which visible configuration better keeps the blue athlete from driving forward into you?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/0d82e33c-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/0d82e33c-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=182s",
+    "timestamp": 182
+  },
+  {
+    "id": "63be037b-pair",
+    "image": null,
+    "context": "You are the red athlete on top, draped across the blue athlete's upper body with one arm trapped underneath you and one leg extended out for base. Your goal is to stay on top and keep the blue athlete from rolling you over toward the trapped-arm side.",
+    "question": "Which visible configuration better keeps you from being rolled over?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/63be037b-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/63be037b-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "advanced",
+    "category": "gi",
+    "subject": "controls",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=227s",
+    "timestamp": 227
+  },
+  {
+    "id": "8ed909b6-pair",
+    "image": null,
+    "context": "You are the red athlete standing over the blue athlete, who is on his back with both knees raised between you and him, trying to keep his legs in the way. Your goal is to get past his legs without letting him reinsert a foot or frame against you.",
+    "question": "Which visible configuration better keeps his raised leg from coming back into play?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/8ed909b6-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/8ed909b6-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=88s",
+    "timestamp": 88
+  },
+  {
+    "id": "41502134-pair",
+    "image": null,
+    "context": "You are the red athlete on top of the blue athlete, who is turtled underneath you with his head bowed to the ground. Your goal is to keep your weight driving forward over him and stay based so he cannot roll you or shake you off as you work to take his back.",
+    "question": "Which visible configuration better keeps your weight driving forward with a base he cannot roll?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/41502134-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/41502134-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "controls",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=NZInR7zw9A4&t=160s",
+    "timestamp": 160
+  },
+  {
+    "id": "002b95b9-pair",
+    "image": null,
+    "context": "You are the red athlete on top, seated over the blue athlete, who is on his side underneath you with one arm raised between your legs. Your goal is to keep that arm isolated so you can attack it before he retracts it and recovers his position.",
+    "question": "Which visible configuration better keeps his raised arm isolated for the attack?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/002b95b9-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/002b95b9-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "advanced",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=jH06hsViwI4&t=120s",
+    "timestamp": 120
+  },
+  {
+    "id": "7f6ea6ef-pair",
+    "image": null,
+    "context": "You are the red athlete on your back underneath the blue athlete, who is kneeling over you driving his weight down toward your head and shoulders. Your goal is to keep his weight off you and make space to escape before he settles his pressure.",
+    "question": "Which visible configuration better keeps his weight off you while you work to escape?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/7f6ea6ef-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/7f6ea6ef-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=zlKUG8Afb6A&t=391s",
+    "timestamp": 391
+  },
+  {
+    "id": "1ccd60e6-pair",
+    "image": null,
+    "context": "You are the red athlete on top, leaning over the blue athlete, who is on his back underneath you with one arm raised between you. Your goal is to keep control of his upper body and stop him driving underneath you while you work to get past his legs.",
+    "question": "Which visible configuration better keeps control of his upper body while you pass?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/1ccd60e6-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/1ccd60e6-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=jH06hsViwI4&t=75s",
+    "timestamp": 75
+  },
+  {
+    "id": "af300f3d-pair",
+    "image": null,
+    "context": "You are the red athlete standing on one leg. The blue athlete has captured your other leg, is bent forward against your chest holding it with both hands, and is trying to lift you and finish the takedown. Your goal is to break his posture and stop the lift so you can free your leg.",
+    "question": "Which visible configuration better breaks his posture and stops the lift?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/af300f3d-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/af300f3d-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "advanced",
+    "category": "gi",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=368s",
+    "timestamp": 368
+  },
+  {
+    "id": "8b34f47c-pair",
+    "image": null,
+    "context": "You are the red athlete seated behind the blue athlete, who leans back into your chest while your arms wrap around his torso and clasp at his chest. Your goal is to keep him from rotating away toward his escape side and freeing his shoulders.",
+    "question": "Which visible configuration better stops him rotating away and freeing his shoulders?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/8b34f47c-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/8b34f47c-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "advanced",
+    "category": "gi",
+    "subject": "controls",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=515s",
+    "timestamp": 515
+  },
+  {
+    "id": "7cbde59c-pair",
+    "image": null,
+    "context": "You are the red athlete on top, kneeling over the blue athlete, who lies on his back with one leg raised between you. Your goal is to keep his hips pinned flat so he cannot turn sideways and recover his guard while you pass.",
+    "question": "Which visible configuration better keeps his hips pinned flat while you pass?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/7cbde59c-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/7cbde59c-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=AybfgO8HO6o&t=73s",
+    "timestamp": 73
+  },
+  {
+    "id": "75896196-pair",
+    "image": null,
+    "context": "You are the red athlete lying behind the blue athlete, chest against his back, arms wrapped around his torso and clasped at his chest, both of you on your sides. Your goal is to keep control of his hips without giving him a counterattack on your own legs.",
+    "question": "Which visible configuration better keeps control of his hips without exposing your legs to a counterattack?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/75896196-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/75896196-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "advanced",
+    "category": "gi",
+    "subject": "controls",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=NZInR7zw9A4&t=311s",
+    "timestamp": 311
+  },
+  {
+    "id": "b2a18728-pair",
+    "image": null,
+    "context": "You are the red athlete standing bent forward facing the blue athlete, one hand cupped on the back of his lowered head, heads close together. Your goal is to keep control of his head without letting him reach your lead leg and take you down.",
+    "question": "Which visible configuration better protects your lead leg while you control his head?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/b2a18728-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/b2a18728-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "both",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=90s",
+    "timestamp": 90
+  },
+  {
+    "id": "240495ed-pair",
+    "image": null,
+    "context": "You are the red athlete on top, bent over the blue athlete underneath you, one hand gripping cloth beside his neck and your head pressed down over his chest. Your goal is to keep his head and shoulders pinned down so the grip stays tight and he cannot turn out from under you.",
+    "question": "Which visible configuration better keeps his head and shoulders pinned down under your grip?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/240495ed-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/240495ed-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "advanced",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=165s",
+    "timestamp": 165
+  },
+  {
+    "id": "b9f6cd3d-pair",
+    "image": null,
+    "context": "You are the red athlete underneath, on your back, with the blue athlete leaning over you and his weight loaded over your hips. Your goal is to unbalance him overhead so you can reverse the position and come out on top.",
+    "question": "Which visible configuration better lets you unbalance him overhead and reverse the position?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/b9f6cd3d-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/b9f6cd3d-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=zlKUG8Afb6A&t=405s",
+    "timestamp": 405
+  },
+  {
+    "id": "1e0c806c-pair",
+    "image": null,
+    "context": "You are the red athlete on top, kneeling over the blue athlete while he lies underneath holding his arms tucked in front of his chest. Your goal is to stay balanced on top and keep passing without being rolled or swept off.",
+    "question": "Which visible configuration better lets you stay balanced on top and keep passing without being swept off?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/1e0c806c-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/1e0c806c-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=jH06hsViwI4&t=29s",
+    "timestamp": 29
+  },
+  {
+    "id": "bb6f9f80-pair",
+    "image": null,
+    "context": "You are the red athlete on the bottom, lying on your side while the blue athlete kneels over you trying to get past your legs. Your goal is to keep him from settling his weight and completing the pass.",
+    "question": "Which visible configuration better keeps him from settling his weight and completing the pass?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/bb6f9f80-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/bb6f9f80-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=114s",
+    "timestamp": 114
+  },
+  {
+    "id": "8ee688ac-pair",
+    "image": null,
+    "context": "You are the red athlete on the bottom, lying on your back with your legs raised around the blue athlete's head and one of his arms while he kneels over you. Your goal is to keep him trapped there and finish the choke.",
+    "question": "Which visible configuration better keeps him trapped there so you can finish the choke?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/8ee688ac-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/8ee688ac-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "advanced",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=224s",
+    "timestamp": 224
+  },
+  {
+    "id": "8a47cb40-pair",
+    "image": null,
+    "context": "You are the red athlete crouched beside the blue athlete, who is on his hands and knees facing away from you. Your goal is to keep him pinned down there and stop him recovering his base or turning toward you.",
+    "question": "Which visible configuration better keeps him pinned down there so he cannot recover his base or turn toward you?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/8a47cb40-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/8a47cb40-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "controls",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=91s",
+    "timestamp": 91
+  },
+  {
+    "id": "a462d5f0-pair",
+    "image": null,
+    "context": "You are the red athlete standing bent over facing the blue athlete, who is also bent over facing you, foreheads close. Your goal is to control his posture from here so you can break him down toward the mat and set up your takedown.",
+    "question": "Which visible configuration better controls his posture so you can break him down toward the mat and set up your takedown?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/a462d5f0-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/a462d5f0-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "no_gi",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=46s",
+    "timestamp": 46
+  },
+  {
+    "id": "0420c8d3-pair",
+    "image": null,
+    "context": "You are the red athlete on top, leaning over the blue athlete, who lies on his back underneath you with his head turned toward you and his legs folded under your hips. Your goal is to keep his upper body controlled flat so he cannot turn in or recover his guard while you work past his legs.",
+    "question": "Which visible configuration better keeps his upper body controlled flat so he cannot turn in or recover his guard while you work past his legs?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/0420c8d3-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/0420c8d3-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=jH06hsViwI4&t=65s",
+    "timestamp": 65
+  },
+  {
+    "id": "21d89890-pair",
+    "image": null,
+    "context": "You are the red athlete on your knees underneath the blue athlete, who is leaning over your back with an arm wrapped around your neck, squeezing. Your goal is to stop the squeeze from tightening so you can escape before it finishes.",
+    "question": "Which visible configuration better stops the squeeze from tightening while you escape?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/21d89890-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/21d89890-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "no_gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=7fEGY0YnlQs&t=58s",
+    "timestamp": 58
+  },
+  {
+    "id": "f9ea4e86-pair",
+    "image": null,
+    "context": "You are the red athlete on the bottom on your side, with the blue athlete leaning over you and driving forward to get past your legs. Your goal is to keep the blue athlete from settling chest-to-chest past your guard.",
+    "question": "Which visible configuration better keeps the blue athlete from settling past your guard?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/f9ea4e86-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/f9ea4e86-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "advanced",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=194s",
+    "timestamp": 194
+  },
+  {
+    "id": "a7a07955-pair",
+    "image": null,
+    "context": "You are the red athlete on top, kneeling over the blue athlete, who is on his back with one leg raised high between you. Your goal is to keep your base and work past his legs while he tries to hook and off-balance you.",
+    "question": "Which visible configuration better lets you keep your base and work past his legs while he tries to hook and off-balance you?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/a7a07955-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/a7a07955-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "advanced",
+    "category": "no_gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=162s",
+    "timestamp": 162
+  },
+  {
+    "id": "aa4256f1-pair",
+    "image": null,
+    "context": "You are the red athlete on your back underneath the blue athlete, who is bent over you with his hips raised and his weight driving forward. Your goal is to stop him settling past your legs and recover your position.",
+    "question": "Which visible configuration better lets you stop him settling past your legs and recover?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/aa4256f1-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/aa4256f1-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "advanced",
+    "category": "gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=AybfgO8HO6o&t=34s",
+    "timestamp": 34
+  },
+  {
+    "id": "c7774475-pair",
+    "image": null,
+    "context": "You are the red athlete lying behind the blue athlete, holding him from behind while he lies on his back with his feet planted, ready to bridge and turn. Your goal is to keep his hips from turning so he cannot escape your control.",
+    "question": "Which visible configuration better keeps his hips from turning so he cannot escape?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/c7774475-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/c7774475-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "controls",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=NZInR7zw9A4&t=169s",
+    "timestamp": 169
+  },
+  {
+    "id": "38c5e246-pair",
+    "image": null,
+    "context": "You are the red athlete arched over the blue athlete, who lies on his back underneath you with his head turned sideways and your grips already set around his neck. Your goal is to keep his head from turning back so the tension you have built stays locked in while you finish.",
+    "question": "Which visible configuration better keeps his head from turning back so the tension stays locked in?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/38c5e246-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/38c5e246-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=66avj78ctR8&t=140s",
+    "timestamp": 140
+  },
+  {
+    "id": "2e043449-pair",
+    "image": null,
+    "context": "You are the red athlete standing bent forward, holding one of the blue athlete's legs up with both hands clasped under his thigh while he balances on his other leg and pushes down on your shoulder. Your goal is to keep your posture strong and finish putting him on the mat while he defends.",
+    "question": "Which visible configuration better keeps your posture strong enough to finish the takedown?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/2e043449-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/2e043449-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "no_gi",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=131s",
+    "timestamp": 131
+  },
+  {
+    "id": "858c7bc9-pair",
+    "image": null,
+    "context": "You are the red athlete kneeling inside the blue athlete's legs while he lies on his back with his legs wrapped around your waist and both hands gripping your arm. Your goal is to stay in control and work to open his legs so you can get past them.",
+    "question": "Which visible configuration better lets you stay in control and work past his legs?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/858c7bc9-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/858c7bc9-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "no_gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=80s",
+    "timestamp": 80
+  },
+  {
+    "id": "75bd4327-pair",
+    "image": null,
+    "context": "You are the red athlete on your side with the blue athlete behind you, chest against your back, one arm reaching around your neck and the other around your torso while both your hands grip his hand near your chin. Your goal is to keep him from settling his control behind you so you can work free.",
+    "question": "Which visible configuration better keeps him from settling his control behind you?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/75bd4327-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/75bd4327-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=534s",
+    "timestamp": 534
+  },
+  {
+    "id": "0528857d-pair",
+    "image": null,
+    "context": "You are the red athlete on your back with your head on the ground and your hips lifted, your legs wrapped around the standing blue athlete's waist while he bends over you gripping your wrist. Your goal is to keep him tied to you so he cannot step back, posture up, and free himself from your legs.",
+    "question": "Which visible configuration better keeps him tied to you?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/0528857d-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/0528857d-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=84s",
+    "timestamp": 84
+  },
+  {
+    "id": "8a79ccae-pair",
+    "image": null,
+    "context": "You are the red athlete across the blue athlete, who is seated and reclined underneath you with both knees bent up and one hand raised, while your head and arm are wrapped in at his neck. Your goal is to keep your weight driving through him so he cannot turn in, sit up, and escape the choke.",
+    "question": "Which visible configuration better keeps your weight driving through him so he cannot turn in and escape?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/8a79ccae-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/8a79ccae-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=wU3qK1BlL_Y&t=246s",
+    "timestamp": 246
+  },
+  {
+    "id": "d4b44176-pair",
+    "image": null,
+    "context": "You are the red athlete standing bent over the blue athlete, who lies on his back with his legs raised between you and him while one of his hands grips your collar. Your goal is to get past his legs and settle on top before he can use them to keep you away or off-balance you.",
+    "question": "Which visible configuration better lets you get past his legs and settle on top?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/d4b44176-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/d4b44176-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=130s",
+    "timestamp": 130
+  },
+  {
+    "id": "e7b85dba-pair",
+    "image": null,
+    "context": "You are the red athlete on your back underneath the blue athlete, who is leaning over you from above with one leg stepped through toward the camera and a grip on your collar while you grip his collar in return. Your goal is to keep him from settling his weight on top of you so you can recover space and get back to a safer position underneath.",
+    "question": "Which visible configuration better keeps him from settling on top of you?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/e7b85dba-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/e7b85dba-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=jH06hsViwI4&t=45s",
+    "timestamp": 45
+  },
+  {
+    "id": "4164dda0-pair",
+    "image": null,
+    "context": "You are the red athlete on your back in guard, with the blue athlete kneeling over you and your legs between you and him while you control his arms. Your goal is to unbalance him and reverse the position before he settles his weight past your legs.",
+    "question": "Which visible configuration better lets you drive that reversal before he settles on top?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/4164dda0-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/4164dda0-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "no_gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=155s",
+    "timestamp": 155
+  },
+  {
+    "id": "b64537db-pair",
+    "image": null,
+    "context": "You are the red athlete behind the blue athlete on the ground, holding him from behind while he curls up in front of you. Your goal is to keep him stretched out and unable to curl tighter or turn in to escape.",
+    "question": "Which visible configuration better keeps him stretched out so he cannot curl up and turn in?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/b64537db-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/b64537db-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "controls",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=256s",
+    "timestamp": 256
+  },
+  {
+    "id": "9c41f2a7-pair",
+    "image": null,
+    "context": "You are the red athlete lying on your side in front of the blue athlete, who is kneeling facing you and about to try to get past your legs. Your goal is to keep your legs between you and him as a barrier so he cannot come through the middle and settle past them.",
+    "question": "Which visible configuration better keeps him from coming through the middle?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/9c41f2a7-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/9c41f2a7-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=223s",
+    "timestamp": 223
+  },
+  {
+    "id": "0b0c4b28-pair",
+    "image": null,
+    "context": "You are the red athlete on your back underneath the blue athlete, who is kneeling and leaning over you with his weight driving forward. Your goal is to stop him from driving through and settling on top of you, and to keep your attack from underneath alive.",
+    "question": "Which visible configuration better stops him from driving through?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/0b0c4b28-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/0b0c4b28-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=92s",
+    "timestamp": 92
+  },
+  {
+    "id": "93f7809e-pair",
+    "image": null,
+    "context": "You are the red athlete kneeling in front of the blue athlete, who is lying on his side with one shin framed across your upper body and one hand gripping behind your shoulder. Your goal is to drive forward past his legs instead of being kept at distance.",
+    "question": "Which visible configuration better lets you drive forward?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/93f7809e-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/93f7809e-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=60s",
+    "timestamp": 60
+  },
+  {
+    "id": "4c9513c1-pair",
+    "image": null,
+    "context": "You are the red athlete standing bent over the blue athlete, who is lying on the mat with one leg raised over your back and shoulder line while you grip near his hips. Your goal is to stay standing and balanced instead of being pulled down and rolled over.",
+    "question": "Which visible configuration better keeps you standing?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/4c9513c1-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/4c9513c1-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=DDtR7gEI3hc&t=214s",
+    "timestamp": 214
+  },
+  {
+    "id": "3bb1d14c-pair",
+    "image": null,
+    "context": "You are the red athlete draped over the blue athlete, who is curled underneath you with his head down and both fists on the ground. Your goal is to drag him across and roll him onto your hips so you come out behind him, instead of staying parked on top of his back while he keeps his base.",
+    "question": "Which visible configuration better lets you pull him across onto your hips?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/3bb1d14c-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/3bb1d14c-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "controls",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=NZInR7zw9A4&t=104s",
+    "timestamp": 104
+  },
+  {
+    "id": "b5b17cdf-pair",
+    "image": null,
+    "context": "You are the red athlete underneath, squeezing around the blue athlete's head and neck while he bends over you with his hips high. Your goal is to keep him trapped in front of you so the squeeze keeps working, instead of letting him move around your body to relieve the pressure.",
+    "question": "Which visible configuration better keeps him trapped in front of you?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/b5b17cdf-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/b5b17cdf-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "no_gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=7fEGY0YnlQs&t=168s",
+    "timestamp": 168
+  },
+  {
+    "id": "7e35504c-pair",
+    "image": null,
+    "context": "You are the red athlete bent over holding the blue athlete's raised leg with both arms while he balances on his other leg and reaches over your back. Your goal is to keep your balance and drive through him to finish the takedown without being pushed or hopped off your base.",
+    "question": "Which visible configuration better keeps you balanced while you drive?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/7e35504c-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/7e35504c-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "no_gi",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=74s",
+    "timestamp": 74
+  },
+  {
+    "id": "dfc669cf-pair",
+    "image": null,
+    "context": "You are the red athlete seated on the mat in front of the standing blue athlete, who is bent over you. Your goal is to off-balance him forward and bring him down to the mat.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/dfc669cf-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/dfc669cf-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=aL8RfesQL5k&t=155s",
+    "timestamp": 155
+  },
+  {
+    "id": "b9c247c7-pair",
+    "image": null,
+    "context": "You are the red athlete behind the blue athlete, who is lying in front of you with his back to your chest. Your goal is to keep control of his upper body so he cannot turn to face you or escape.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/b9c247c7-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/b9c247c7-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "controls",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=9pt9nMWSeeQ&t=153s",
+    "timestamp": 153
+  },
+  {
+    "id": "e5f068b0-pair",
+    "image": null,
+    "context": "You are the red athlete lying on your back underneath the kneeling blue athlete, with your legs raised around his head and one of his arms. Your goal is to keep him from posturing up and slipping out before you finish.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/e5f068b0-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/e5f068b0-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=166s",
+    "timestamp": 166
+  },
+  {
+    "id": "49cb0561-pair",
+    "image": null,
+    "context": "You are the red athlete lying on your side with the blue athlete behind you, holding you around the upper body with his legs hooked around yours. Your goal is to keep him from finishing around your neck while you work to escape his control.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/49cb0561-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/49cb0561-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=L9Pl-4-fhvw&t=272s",
+    "timestamp": 272
+  },
+  {
+    "id": "7b8eb607-pair",
+    "image": null,
+    "context": "You are the red athlete on your back with both legs raised around the blue athlete, who is kneeling bent over you. Your goal is to keep the blue athlete's posture pulled down so the blue athlete cannot sit up tall, free the legs, and pass.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/7b8eb607-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/7b8eb607-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=54s",
+    "timestamp": 54
+  },
+  {
+    "id": "4ba5fa16-pair",
+    "image": null,
+    "context": "You are the red athlete on top, lying across the blue athlete's chest and shoulder line while he lies on his back underneath you. Your goal is to keep your weight driving through him so he stays flat and cannot turn in or recover guard.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/4ba5fa16-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/4ba5fa16-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=9pt9nMWSeeQ&t=52s",
+    "timestamp": 52
+  },
+  {
+    "id": "9c4e7a21-pair",
+    "image": null,
+    "context": "You are the red athlete standing in front of the blue athlete, holding one of his legs with both hands clasped while he balances on the other leg and pushes down on your shoulder. Your goal is to finish putting him on the mat while he defends.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/9c4e7a21-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/9c4e7a21-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "no_gi",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=131s",
+    "timestamp": 131
+  },
+  {
+    "id": "dc8d727a-pair",
+    "image": null,
+    "context": "You are the red athlete standing bent over the blue athlete, who is on his back with his legs raised between you. Your goal is to move past his legs while staying balanced against his attempts to off-balance you.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/dc8d727a-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/dc8d727a-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=-oE5O-a6hMI&t=88s",
+    "timestamp": 88
+  },
+  {
+    "id": "99dec474-pair",
+    "image": null,
+    "context": "You are the red athlete on top, angled across the blue athlete, who is underneath you with an arm wrapped around your neck and his hands clasped together. Your goal is to free your head and neck from the squeeze and settle your weight on top.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/99dec474-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/99dec474-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "advanced",
+    "category": "no_gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=507s",
+    "timestamp": 507
+  },
+  {
+    "id": "f7838b7e-pair",
+    "image": null,
+    "context": "You are the red athlete on your back underneath the blue athlete, who is bent over you on his feet with his weight coming forward. Your goal is to keep his weight loaded over your hips so he cannot step free and come around your legs.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/f7838b7e-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/f7838b7e-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "guard",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=b4Khpj4Hxg0&t=44s",
+    "timestamp": 44
+  },
+  {
+    "id": "914f0aa3-pair",
+    "image": null,
+    "context": "You are the red athlete on your back underneath the blue athlete, who is bent over you with his hips raised high and his head and one arm trapped against your chest. Your goal is to keep him folded over you so he cannot posture up and pull free.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/914f0aa3-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/914f0aa3-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "no_gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=7fEGY0YnlQs&t=84s",
+    "timestamp": 84
+  },
+  {
+    "id": "5ef41f13-pair",
+    "image": null,
+    "context": "You are the red athlete standing bent over facing the blue athlete, who is also bent over facing you, with your hand behind his head and your other hand gripping his wrist low between you. Your goal is to control his posture and the distance so you can set up your takedown and he cannot shoot under you.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/5ef41f13-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/5ef41f13-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "no_gi",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=46s",
+    "timestamp": 46
+  },
+  {
+    "id": "4327ee69-pair",
+    "image": null,
+    "context": "You are the red athlete kneeling over the blue athlete, who lies on his back with one leg raised between you and one arm raised toward you, and you hold his raised leg and his raised sleeve. Your goal is to keep your base heavy and stable so you can move past his legs without being pulled or lifted off balance.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/4327ee69-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/4327ee69-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=b4Khpj4Hxg0&t=64s",
+    "timestamp": 64
+  },
+  {
+    "id": "4c332d26-pair",
+    "image": null,
+    "context": "You are the red athlete bent over at the waist with your head lowered, the blue athlete kneeling beside you with his chest over your back and a hand gripping your arm, and your near hand posted on the ground. Your goal is to keep your base under his weight so he cannot flatten you or drive you over, and work your way out from underneath.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/4c332d26-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/4c332d26-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "escapes",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=575s",
+    "timestamp": 575
+  },
+  {
+    "id": "03d980c1-pair",
+    "image": null,
+    "context": "You are the red athlete lying behind the blue athlete on your sides, chest against his back and arms wrapped around his upper body while he grips your arm at his chin. Your goal is to stop him turning to face you or sliding his hips free while you work toward a finish.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/03d980c1-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/03d980c1-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "beginner",
+    "category": "gi",
+    "subject": "controls",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=NZInR7zw9A4&t=311s",
+    "timestamp": 311
+  },
+  {
+    "id": "391b7dc9-pair",
+    "image": null,
+    "context": "You are the red athlete standing bent over the blue athlete, who is on his back with one leg raised and trapped against your hip and your hands clasped under that thigh. Your goal is to finish putting him down and stay standing while he tries to off-balance you and recover his guard.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/391b7dc9-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/391b7dc9-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "no_gi",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=fwDHb2y6Xqw&t=227s",
+    "timestamp": 227
+  },
+  {
+    "id": "089899b6-pair",
+    "image": null,
+    "context": "You are the red athlete on your back with both legs raised around the blue athlete, who is bent over you trying to posture up and pull free. Your goal is to keep him folded inside your legs and finish the attack from underneath.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/089899b6-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/089899b6-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "submissions",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=SzL_uObk8fk&t=118s",
+    "timestamp": 118
+  },
+  {
+    "id": "0c4b66a9-pair",
+    "image": null,
+    "context": "You are the blue athlete bent over at the waist with the red athlete kneeling over your back and holding your arm, your head lowered and your legs wide. Your goal is to keep your base under his weight so you can recover your posture instead of being flattened.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": false,
+        "image": "images/0c4b66a9-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": true,
+        "image": "images/0c4b66a9-pair-b.webp"
+      }
+    ],
+    "answer": "B",
+    "experience_level": "intermediate",
+    "category": "gi",
+    "subject": "takedowns",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=isOH_Dipwnk&t=575s",
+    "timestamp": 575
+  },
+  {
+    "id": "e31943bb-pair",
+    "image": null,
+    "context": "You are the red athlete kneeling upright inside the blue athlete's legs, which are wrapped around your waist while he lies on his back holding your hands. Your goal is to open his legs and pass without giving him an isolated arm to attack.",
+    "question": "Which visible configuration better serves that goal?",
+    "choices": [
+      {
+        "id": "a",
+        "correct": true,
+        "image": "images/e31943bb-pair-a.webp"
+      },
+      {
+        "id": "b",
+        "correct": false,
+        "image": "images/e31943bb-pair-b.webp"
+      }
+    ],
+    "answer": "A",
+    "experience_level": "beginner",
+    "category": "no_gi",
+    "subject": "passing",
+    "types": [
+      "image_choice",
+      "minimal_pair"
+    ],
+    "source": "https://www.youtube.com/watch?v=cYXPvpmAmdk&t=80s",
+    "timestamp": 80
+  }
+]

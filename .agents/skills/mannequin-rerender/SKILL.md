@@ -47,16 +47,29 @@ Trace every visible segment from its parent joint to its end: shoulder to elbow 
 A segment passes when it connects to its parent joint, bends at each joint in the direction that joint bends, and ends in the hand or foot it leads to.
 An occluded segment passes when the shape occluding it is named and the segment re-emerges on the side and in the direction the chain predicts.
 Every visible segment, sleeve, pant leg, hand, and foot belongs to exactly one chain, so an unaccounted, duplicated, disconnected, or backward-bending part is a mismatch that sends the render back to step 5.
-Run pose detection as backpressure on the audit: `uv run scripts/pose_check.py <render>` draws the detected skeleton over the render and reports the person count and keypoint scores.
+Where a limb crosses the opponent's body, check color continuity across the crossing: renders merge the chains there, and a shin can change color mid-segment or end in the opponent's foot.
+Run pose detection as backpressure on the audit, from the repo root: `uv run .agents/skills/mannequin-rerender/scripts/pose_check.py <render>` draws the detected skeleton over the render and reports the person count and keypoint scores.
 View the skeleton overlay beside the render and trace each detected chain against the visible segments.
 A person count other than two, a skeleton line that leaves the segment it should follow, or a wrist or ankle keypoint landing away from its hand or foot sends the render back to step 5, unless the entanglement or occlusion hiding that athlete from the detector is named and the chain audit passes without the detector.
 Entangled ground poses can hide an athlete from the detector, and a clean count can still hide a wrong limb, so the detector flags and the chain audit decides.
-Trace the skeleton by hand as a second, independent audit: overlay the coordinate grid with `uv run scripts/trace_grid.py <render>` and have a fresh agent, blind to the expected pose, inventory the visible parts and report joint coordinates per athlete in 0-1000 grid units, naming the occluder for every null joint.
-Render that trace back over the render with `uv run scripts/trace_render.py <render> <trace.json>`, magenta on the red athlete and cyan on the blue athlete, and view the overlay.
+Trace the skeleton by hand as a second, independent audit: overlay the coordinate grid with `uv run .agents/skills/mannequin-rerender/scripts/trace_grid.py <render>` and have a fresh agent, blind to the expected pose, inventory the visible parts and report joint coordinates per athlete in 0-1000 grid units, naming the occluder for every null joint.
+The trace JSON holds `joints_red` and `joints_blue` objects mapping `head_center`, `neck`, `shoulder_l`, `elbow_l`, `wrist_l`, `hip_l`, `knee_l`, `ankle_l` and the `_r` counterparts to `[x, y]` or null, with left and right from the athlete's own perspective; ask the blind agent for exactly that schema.
+Render that trace back over the render with `uv run .agents/skills/mannequin-rerender/scripts/trace_render.py <render> <trace.json>`, magenta on the red athlete and cyan on the blue athlete, and view the overlay.
+Audit scripts write their PNGs beside the render, so audit a copy under `/tmp` or delete the grid, pose, and trace PNGs after viewing; none of them belongs in a dataset images directory.
 The trace passes when every line lies on the limb it claims, every dot lands on its joint, and every red or blue mass, sleeve, pant leg, hand, and foot is covered by exactly one chain.
 A disconnected dot, a line crossing empty space or the wrong athlete, a head dot on a knee, or a colored mass no chain covers sends the render back to step 5.
 The rendered overlay is the check, since a trace reported as text alone can rationalize an impossible part as occlusion; in a blind test on three rejected renders and three good ones, text traces caught one bad render, while the rendered trace exposed the rationalization in another.
 Hosted pose endpoints add nothing here: the Sapiens2 Space merges both athletes into one instance on entangled renders, so its skeleton crosses between bodies.
+Counting parts is not enough, since a render can close the count with impossible anatomy: two right feet, a mirrored hand, a dislocated shoulder, or a palm-to-palm hand hold between athletes.
+Run an adversarial anatomy audit by a fresh agent that assumes a defect exists and passes the render only when every part is accounted for, inspecting full size plus zoomed crops of hands, feet, and shoulders.
+The auditor labels every visible hand and foot left or right by thumb and big-toe side, then checks that label against the limb's identity from its shoulder or hip, since a left leg ending in a right foot is impossible however clean the count.
+The auditor checks each shoulder connects to the torso socket with the upper arm leaving the deltoid, not the ribs, and each joint bends within human range.
+The auditor checks grip ownership: a hand clasped to another hand is the same athlete locking their own hands, so a palm-to-palm hold on the opponent's hand, or a missing second hand where the lock should be, fails.
+In a blind test on 2026-12-30's rejected renders plus three pairs a black belt flagged in the quiz, this audit caught every defect, including two right feet and a mirrored hand the count-and-trace audit had passed.
+A decision-model noul battery on the same images discriminated poorly, scoring good renders low, so it flags at most and never gates.
+One visual auditor does not calibrate alone either: in a full re-audit of 202 renders on 2027-01-01, a strict pass failed 73 and an evidence-standard pass failed 19, with only 6 failing both, and spot checks found real defects and false positives on both sides.
+Gate on two independent adversarial audits with an evidence standard, where only a visible impossibility the auditor can point to fails, a limb occluded by a named body part passes, and ambiguous chirality is uncertain rather than failed.
+Adjudicate every disagreement and uncertain by viewing the render and its zooms directly, since chirality calls are where auditors diverge most.
 Check the style separately: featureless mannequins in solid red and blue, white cyclorama, smooth ground plane, tight framing.
 
 Done when every inventory item is marked as matching or as a named mismatch, and every visible body part is accounted for in exactly one athlete's skeleton chain.
